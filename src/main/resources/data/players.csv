@@ -236,7 +236,7 @@
 41606,Toti,Tote António Gomes,Defender,Portugal,토티,토티
 265782,D. Møller Wolfe,David Møller Wolfe,Defender,Norway,다비드 묄레르 올페,D. 묄레르 올페
 265784,André,André Trindade da Costa Neto,Midfielder,Brazil,안드레,안드레
-20665,J. Bellegarde,Jean-Ricner Bellegarde,Midfielder,France,장리크네 벨레가르드,J. 벨레가르드
+20665,J. Bellegarde,Jean-Ricner Bellegarde,Midfielder,France,장-리크네 벨레가르드,J. 벨레가르드
 546745,T. Edozie,Tom Edozie,Midfielder,England,톰 에도지,T. 에도지
 896,A. Gomes,Adilson Angel Abreu de Almeida Gomes,Midfielder,England,앤젤 고메스,Ad. 고메스
 195103,J. Gomes,João Victor Gomes da Silva,Midfielder,Brazil,주앙 고메스,Jo. 고메스
@@ -371,7 +371,7 @@
 1445,K. Mavropanos,Konstantinos Mavropanos,Defender,Greece,콘스탄디노스 마브로파노스,K. 마브로파노스
 553065,E. Mayers,Ezra Mayers,Defender,England,에즈라 메이어스,E. 메이어스
 327730,O. Scarles,Oliver Scarles,Defender,England,올리버 스칼스,O. 스칼스
-138,J. Todibo,Jean-Clair Dimitri Roger Todibo,Defender,France,장클레어 토디보,J. 토디보
+138,J. Todibo,Jean-Clair Dimitri Roger Todibo,Defender,France,장-클레어 토디보,J. 토디보
 171,K. Walker-Peters,Kyle Leonardus Walker-Peters,Defender,England,카일 워커피터스,K. 워커-피터스
 18846,A. Wan-Bissaka,Aaron Wan-Bissaka,Defender,DR Congo,아론 완비사카,A. 완비사카
 336585,M. Fernandes,Mateus Gonçalo Espanha Fernandes,Midfielder,Portugal,마테우스 페르난드스,Ma. 페르난드스
@@ -507,7 +507,7 @@
 129711,B. Johnson,Brennan Price Johnson,Attacker,Wales,브레넌 존슨,Br. 존슨
 2032,J. Strand Larsen,Jørgen Strand Larsen,Attacker,Norway,예르겐 스트란 라르센,J. 스트란 라르센
 557416,Z. Marsh,Zach Marsh,Attacker,England,잭 마시,Z. 마시
-25927,J. Mateta,Jean-Philippe Mateta,Attacker,France,장필리프 마테타,J. 마테타
+25927,J. Mateta,Jean-Philippe Mateta,Attacker,France,장-필리프 마테타,J. 마테타
 1468,E. Nketiah,Edward Keddar Nketiah,Attacker,England,에디 은케티아,E. 은케티아
 184226,Y. Pino,Yeremy Jesús Pino Santos,Midfielder,Spain,예레미 피노,Y. 피노
 2218,I. Sarr,Ismaïla Sarr,Attacker,Senegal,이스마일라 사르,I. 사르
@@ -614,7 +614,7 @@
 46815,P. Torres,Pau Francisco Torres,Defender,Spain,파우 토레스,P. 토레스
 2287,R. Barkley,Ross Barkley,Midfielder,England,로스 바클리,R. 바클리
 19071,E. Buendía,Emiliano Buendía Stati,Midfielder,Argentina,에밀리아노 부엔디아,E. 부엔디아
-453101,B. Burrows,Bradley-Paul Burrowes,Midfielder,England,브래들리폴 버로스,B. 버로스
+453101,B. Burrows,Bradley-Paul Burrowes,Midfielder,England,브래들리-폴 버로스,B. 버로스
 416250,T. Carroll,Theodore Carroll,Defender,England,시어도어 캐럴,Th. 캐럴
 47522,D. Luiz,Douglas Luiz Soares de Paulo,Midfielder,Brazil,도글라스 루이스,Do. 루이스
 19035,H. Elliott,Harvey Daniel James Elliott,Midfielder,England,하비 엘리엇,H. 엘리엇
@@ -629,7 +629,7 @@
 464004,Alysson,Alysson Edward Franco da Rocha dos Santos,Attacker,Brazil,알리송,알리송
 983,L. Bailey,Leon Patrick Bailey Butler,Midfielder,Jamaica,레온 베일리,L. 베일리
 514519,B. Madjo,Brian Djomeni Madjo,Attacker,England,브라이언 마조,B. 마조
-553848,T. Mulley,Trai-Varn Divinche Mulley,Attacker,England,트라이반 멀리,T. 멀리
+553848,T. Mulley,Trai-Varn Divinche Mulley,Attacker,England,트라이-반 멀리,T. 멀리
 18,J. Sancho,Jadon Malik Sancho,Midfielder,England,제이든 산초,J. 산초
 19366,O. Watkins,Oliver George Arthur Watkins,Attacker,England,올리 왓킨스,O. 왓킨스
 278454,M. Ellborg,Melker Åke Ellborg,Goalkeeper,Sweden,멜케르 엘보리,M. 엘보리
@@ -691,7 +691,7 @@
 43847,I. Vakhania,Ilya Vakhania,Defender,Russia,일리야 바하니야,I. 바하니야
 53703,D. Krugovoy,Danil Krugovoy,Defender,Russia,다닐 크루고보이,D. 크루고보이
 162504,A. Siljanov,Aleksandr Siljanov,Defender,Russia,알렉산드르 실리야노프,A. 실리야노프
-329267,T. Ibishev,Turpal-Ali Ibishev,Defender,Russia,투르팔알리 이비셰프,T. 이비셰프
+329267,T. Ibishev,Turpal-Ali Ibishev,Defender,Russia,투르팔-알리 이비셰프,T. 이비셰프
 362567,M. Lukin,Matvey Lukin,Defender,Russia,마트베이 루킨,M. 루킨
 43483,A. Soldatenkov,Aleksandr Soldatenkov,Defender,Russia,알렉산드르 솔다텐코프,A. 솔다텐코프
 43488,Y. Gorshkov,Yuri Gorshkov,Defender,Russia,유리 고르시코프,Y. 고르시코프
@@ -1181,7 +1181,7 @@
 47426,R. Blanco,Rubén Blanco Veiga,Goalkeeper,Spain,루벤 블랑코,R. 블랑코
 158,P. Gazzaniga,Paulo Dino Gazzaniga Farias,Goalkeeper,Argentina,파울로 가사니가,P. 가사니가
 432476,V. Krapyvtsov,Vladyslav Krapyvtsov,Goalkeeper,Ukraine,블라디슬라우 크라피우초우,V. 크라피우초우
-127,M. ter Stegen,Marc-André ter Stegen,Goalkeeper,Germany,마르크안드레 테어슈테겐,M. 테어슈테겐
+127,M. ter Stegen,Marc-André ter Stegen,Goalkeeper,Germany,마르크-안드레 테어슈테겐,M. 테어슈테겐
 429757,P. Arnau,Pol Arnau Camacho,Defender,Spain,폴 아르나우,P. 아르나우
 531,D. Blind,Daley Blind,Defender,Netherlands,데일리 블린트,D. 블린트
 162434,A. Francés,Alejandro Francés Torrijo,Defender,Spain,알레한드로 프란세스,A. 프란세스
@@ -1402,7 +1402,7 @@
 285909,P. Torre,Pablo Torre Carral,Midfielder,Spain,파블로 토레,P. 토레
 25375,T. Asano,Asano Takuma,Midfielder,Japan,아사노 타쿠마,T. 아사노
 313059,M. Joseph,Mateo Joseph Fernández-Regatillo,Midfielder,England,마테오 조세프,M. 조세프
-405074,J. Kalumba,Justin-Noël Kalumba Mwana Ngongo,Attacker,France,주스틴노엘 칼룸바,J. 칼룸바
+405074,J. Kalumba,Justin-Noël Kalumba Mwana Ngongo,Attacker,France,주스틴-노엘 칼룸바,J. 칼룸바
 293604,J. Llabrés,Javier Llabrés Exposito,Attacker,Spain,하비 야브레스,J. 야브레스
 140831,Z. Luvumbo,Zito André Sebastião Luvumbo,Midfielder,Angola,지투 루붐부,Z. 루붐부
 50048,V. Muriqi,Vedat Muriqi,Attacker,Kosovo,베다트 무리치,V. 무리치
@@ -1543,7 +1543,7 @@
 31390,P. Mazzocchi,Pasquale Mazzocchi,Defender,Italy,파스콸레 마초키,P. 마초키
 47254,M. Olivera,Mathías Olivera Miramontes,Defender,Uruguay,마티아스 올리베라,M. 올리베라
 1314,A. Rrahmani,Amir Rrahmani,Defender,Kosovo,아미르 라흐마니,Am. 라흐마니
-3406,A. Zambo Anguissa,André-Frank Zambo Anguissa,Midfielder,Cameroon,안드레프랑크 잠보앙귀사,A. 잠보앙귀사
+3406,A. Zambo Anguissa,André-Frank Zambo Anguissa,Midfielder,Cameroon,안드레-프랑크 잠보앙귀사,A. 잠보앙귀사
 579077,F. Baridó,Francisco Baridó,Midfielder,Argentina,프란시스코 바리도,F. 바리도
 629,K. De Bruyne,Kevin De Bruyne,Midfielder,Belgium,케빈 더브라위너,K. 더브라위너
 579072,E. De Chiara,Emmanuele De Chiara,Midfielder,Italy,엠마누엘레 데키아라,E. 데키아라
@@ -1816,7 +1816,7 @@
 153408,D. Oyegoke,Daniel Oladele Akinbiyi Oyegoke,Midfielder,England,다니엘 오예고케,D. 오예고케
 368129,T. Slotsager,Tobias Slotsager,Defender,Denmark,토비아스 슬로차거,T. 슬로차거
 311071,N. Valentini,Nicolás Valentini,Defender,Argentina,니콜라스 발렌티니,N. 발렌티니
-31678,J. Akpa Akpro,Jean-Daniel Dave Lewis Akpa Akpro,Midfielder,Côte d'Ivoire,장다니엘 아크파 아크프로,J. 아크파 아크프로
+31678,J. Akpa Akpro,Jean-Daniel Dave Lewis Akpa Akpro,Midfielder,Côte d'Ivoire,장-다니엘 아크파 아크프로,J. 아크파 아크프로
 42006,M. Al-Musrati,Al Moatasembellah Ali Mohamed Al Musrati,Midfielder,Libya,모아타셈 알무스라티,M. 알무스라티
 1090,A. Bernede,Antoine Joseph Emmanuel Bernede,Midfielder,France,앙투안 베르네드,A. 베르네드
 527889,F. Cham,Fallou Cham,Defender,Gambia,팔루 참,F. 참
@@ -1865,7 +1865,7 @@
 348205,P. Sučić,Petar Sučić,Midfielder,Bosnia and Herzegovina,페타르 수치치,P. 수치치
 367878,L. Topalović,Luka Topalović,Midfielder,Slovenia,루카 토팔로비치,L. 토팔로비치
 329,P. Zieliński,Piotr Sebastian Zieliński,Midfielder,Poland,피오트르 지엘린스키,P. 지엘린스키
-275651,A. Bonny,Ange-Yoan Bonny,Attacker,France,앙주요안 보니,A. 보니
+275651,A. Bonny,Ange-Yoan Bonny,Attacker,France,앙주-요안 보니,A. 보니
 461830,M. Lavelli,Matteo Lavelli,Attacker,Italy,마테오 라벨리,M. 라벨리
 10077,L. Henrique,Luis Henrique Tomaz de Lima,Attacker,Brazil,루이스 엔히키,Lu. 엔히키
 217,L. Martínez,Lautaro Javier Martínez,Attacker,Argentina,라우타로 마르티네스,La. 마르티네스
@@ -1923,7 +1923,7 @@
 362061,B. Cremaschi,Benjamin Cremaschi,Midfielder,USA,벤자 크레마스키,B. 크레마스키
 6409,N. Estévez,Nahuel Estévez Álvarez,Midfielder,Argentina,나우엘 에스테베스,N. 에스테베스
 308836,M. Keita,Lamine Mandela Keita,Midfielder,Belgium,만델라 케이타,M. 케이타
-595817,A. Konate,Abdou-Salam Konate,Midfielder,France,압두살람 코나테,A. 코나테
+595817,A. Konate,Abdou-Salam Konate,Midfielder,France,압두-살람 코나테,A. 코나테
 881,H. Nicolussi,Hans Nicolussi Caviglia,Midfielder,Italy,한스 니콜루시 카빌리아,H. 카빌리아
 191979,J. Ondrejka,Jacob Axel Per Ondrejka,Attacker,Sweden,야콥 온드레이카,J. 온드레이카
 362752,C. Ordoñez,Christian Nahuel Ordoñez,Midfielder,Argentina,크리스티안 오르도녜스,C. 오르도녜스
@@ -2315,7 +2315,7 @@
 533,R. Kristensen,Rasmus Nissen Kristensen,Defender,Denmark,라스무스 크리스텐센,R. 크리스텐센
 204043,A. Theate,Arthur Nicolas Theate,Defender,Belgium,아르튀르 테아트,A. 테아트
 496976,L. Arrhov,Paul Love Arrhov,Midfielder,Sweden,로베 아르호브,L. 아르호브
-369674,J. Bahoya,Jean-Mattéo Bahoya Négoce,Attacker,France,장마테오 바오야,J. 바오야
+369674,J. Bahoya,Jean-Mattéo Bahoya Négoce,Attacker,France,장-마테오 바오야,J. 바오야
 14,M. Dahoud,Mahmoud Dahoud,Midfielder,Syria,마흐무드 다후드,M. 다후드
 567987,M. Dills,Marvin Dills,Midfielder,Germany,마빈 딜스,M. 딜스
 2598,R. Dōan,Dōan Ritsu,Attacker,Japan,도안 리츠,R. 도안
@@ -2352,7 +2352,7 @@
 14395,K. Jakić,Kristijan Jakić,Midfielder,Croatia,크리스티얀 야키치,K. 야키치
 178093,Y. Keitel,Yannik Keitel,Midfielder,Germany,야니크 카이텔,Y. 카이텔
 348888,M. Kömür,Mert Kömür,Midfielder,Germany,메르트 쾨뮈르,M. 쾨뮈르
-110,H. Massengo,Han-Noah Massengo,Midfielder,France,한노아 마셍고,H. 마셍고
+110,H. Massengo,Han-Noah Massengo,Midfielder,France,한-노아 마셍고,H. 마셍고
 25413,E. Rexhbeçaj,Elvis Rexhbeçaj,Midfielder,Kosovo,엘비스 레즈베차이,E. 레즈베차이
 20634,A. Claude-Maurice,Alexis Claude-Maurice,Attacker,France,알렉시 클로드모리스,A. 클로드-모리스
 25297,M. Gregoritsch,Michael Gregoritsch,Attacker,Austria,미하엘 그레고리치,M. 그레고리치
@@ -2376,7 +2376,7 @@
 24806,N. Nartey,Nikolas Terkelsen Nartey,Attacker,Denmark,니콜라스 나티,Ni. 나티
 26244,P. Stenzel,Pascal Stenzel,Defender,Germany,파스칼 슈텐첼,P. 슈텐첼
 24868,J. Vagnoman,Josha Mamadou Karaboue Vagnoman,Defender,Germany,요샤 바뇨만,J. 바뇨만
-13,D. Zagadou,Dan-Axel Zagadou,Defender,France,단악셀 자가두,D. 자가두
+13,D. Zagadou,Dan-Axel Zagadou,Defender,France,단-악셀 자가두,D. 자가두
 388871,C. Andrés,Chema Andrés,Midfielder,Spain,체마 안드레스,C. 안드레스
 478610,M. Catovic,Mirza Catovic,Midfielder,Serbia,미르자 차토비치,M. 차토비치
 412704,N. Darvich,Noah Darvich,Midfielder,Germany,노아 다르비히,N. 다르비히
@@ -2445,7 +2445,7 @@
 260898,N. Remberg,Nicolai Remberg,Midfielder,Germany,니콜라이 렘베르크,N. 렘베르크
 41725,F. Vieira,Fábio Daniel Ferreira Vieira,Midfielder,Portugal,파비우 비에이라,F. 비에이라
 551352,F. Baldé,Fabio Baldé,Attacker,Portugal,파비우 발데,F. 발데
-8483,J. Dompé,Jean-Luc Mamadou Diarra Dompé,Attacker,France,장뤼크 동페,J. 동페
+8483,J. Dompé,Jean-Luc Mamadou Diarra Dompé,Attacker,France,장-뤼크 동페,J. 동페
 334362,D. Downs,Damion Lamar Downs,Attacker,Germany,데이미언 다운스,D. 다운스
 24914,R. Glatzel,Robert-Nesta Glatzel,Attacker,Germany,로베르트 글라첼,R. 글라첼
 24880,B. Jatta,Bakery Jatta,Midfielder,Gambia,바케리 자타,B. 자타
@@ -2537,13 +2537,13 @@
 474789,A. Ceesay,Abdoulie Ceesay,Attacker,Gambia,압둘리 시세이,A. 시세이
 32871,T. Hara,Hara Taichi,Attacker,Japan,하라 타이치,T. 하라
 178921,A. Hountondji,Andréas Hountondji,Attacker,Benin,안드레아스 운통지,A. 운통지
-138873,R. Jones,Ricky-Jade Jones,Attacker,England,리키제이드 존스,R. 존스
+138873,R. Jones,Ricky-Jade Jones,Attacker,England,리키-제이드 존스,R. 존스
 37759,M. Kaars,Martijn Kaars,Attacker,Netherlands,마르테인 카르스,M. 카르스
 6904,C. Metcalfe,Connor Isaac Metcalfe,Midfielder,Australia,코너 멧칼프,C. 멧칼프
 1672,D. Sinani,Danel Sinani,Attacker,Luxembourg,다니엘 시나니,D. 시나니
 24892,M. Köbbing,Matthias Köbbing,Goalkeeper,Germany,마티아스 쾨빙,M. 쾨빙
 15871,M. Schwäbe,Marvin Schwäbe,Goalkeeper,Germany,마르핀 슈베베,M. 슈베베
-26293,R. Zieler,Ron-Robert Zieler,Goalkeeper,Germany,론로베르트 칠러,R. 칠러
+26293,R. Zieler,Ron-Robert Zieler,Goalkeeper,Germany,론-로베르트 칠러,R. 칠러
 26237,D. Heintz,Dominique Heintz,Defender,Germany,도미니크 하인츠,D. 하인츠
 90641,T. Hübers,Timo Bernd Hübers,Defender,Germany,티모 휘베르스,T. 휘베르스
 162386,K. Lund,Kristoffer Lund Hansen,Defender,Denmark,크리스토퍼 룬트,K. 룬트
@@ -2673,7 +2673,7 @@
 568242,P. N'Zinga Pambani,Pladi N'Zinga Pambani,Defender,France,P. 은징가 팜바니,P. 은징가 팜바니
 2725,B. Pavard,Benjamin Jacques Marcel Pavard,Defender,France,벤자맹 파바르,B. 파바르
 20692,H. Abdelli,Himad Said Abdelli,Midfielder,Algeria,히마드 압델리,H. 압델리
-2735,P. Højbjerg,Pierre-Emile Kordt Højbjerg,Midfielder,Denmark,피에르에밀 호이비에르,P. 호이비에르
+2735,P. Højbjerg,Pierre-Emile Kordt Højbjerg,Midfielder,Denmark,피에르-에밀 호이비에르,P. 호이비에르
 926,G. Kondogbia,Geoffrey Edwin Kondogbia,Midfielder,Central African Republic,조프레 콩도그비아,G. 콩도그비아
 562661,T. Mmadi,Tadjidine Mmadi,Midfielder,France,T. 음마디,T. 음마디
 283216,B. Nadir,Bilal Nadir,Midfielder,France,빌랄 나디르,B. 나디르
@@ -2683,7 +2683,7 @@
 31057,H. Traorè,Hamed Junior Traorè,Attacker,Côte d'Ivoire,아메드 주니오르 트라오레,Ha. 트라오레
 340154,A. Vermeeren,Arthur Denis Vermeeren,Midfielder,Belgium,아르투르 페르메이런,A. 페르메이런
 1138,T. Weah,Timothy Tarpeh Weah,Midfielder,USA,티모시 웨아,T. 웨아
-1465,P. Aubameyang,Pierre-Emerick Emiliano Franço Aubameyang,Attacker,Gabon,피에르에메릭 오바메양,P. 오바메양
+1465,P. Aubameyang,Pierre-Emerick Emiliano Franço Aubameyang,Attacker,Gabon,피에르-에메릭 오바메양,P. 오바메양
 85041,A. Gouiri,Amine Ferid Gouiri,Attacker,France,아민 구이리,A. 구이리
 897,M. Greenwood,Mason Will John Greenwood,Midfielder,England,메이슨 그린우드,M. 그린우드
 606267,A. Lago,Ange Lago,Attacker,Côte d'Ivoire,앙주 라고,A. 라고
@@ -2729,7 +2729,7 @@
 407017,M. Lumpungu,Moïse Bombito Lumpungu,Defender,Canada,모이스 봄비토,M. 봄비토
 25008,J. Clauss,Jonathan Clauss,Defender,France,조나탕 클로스,J. 클로스
 22163,Dante,Dante Bonfim Costa Santos,Defender,Brazil,단치,단치
-611321,B. Mantsounga,Brad-Hamilton Mantsounga,Defender,Congo,브래드해밀턴 만충가,B. 만충가
+611321,B. Mantsounga,Brad-Hamilton Mantsounga,Defender,Congo,브래드-해밀턴 만충가,B. 만충가
 313937,A. Mendy,Antoine Mendy,Defender,France,안투앙 멘디,A. 멘디
 339620,L. Monteiro Alvarenga,Laurenzo Monteiro Alvarenga,Defender,France,로렌조 몬테이루 알바렝가,L. M. 알바렝가
 404172,K. Peprah Oppong,Kojo Peprah Oppong,Defender,Ghana,코조 페프라 오퐁,K. 페프라 오퐁
@@ -2749,13 +2749,13 @@
 637591,K. Ali,Kéfren Ali,Attacker,France,케프렌 알리,K. 알리
 603533,E. Bouard,Enguerrand Bouard,Attacker,France,앙게랑 부아르,E. 부아르
 405237,K. Boudache,Kaïl Boudache,Attacker,France,카일 부다슈,K. 부다슈
-274312,M. Cho,Mohamed-Ali Cho,Attacker,France,모하메드알리 초,M. 초
+274312,M. Cho,Mohamed-Ali Cho,Attacker,France,모하메드-알리 초,M. 초
 362470,Z. Diallo,Zoumana Diallo,Attacker,France,주마나 디알로,Z. 디알로
 107,S. Diop,Sofiane Diop,Midfielder,France,소피안 디오프,S. 디오프
 158065,T. Gouveia,Tiago Maria Antunes Gouveia,Attacker,Portugal,티아구 고베이아,T. 고베이아
 105154,I. Jansson,Isak Alexander Jansson,Attacker,Sweden,이삭 얀손,I. 얀손
 188319,K. Carlos,Kevin Carlos Omoruyi Benjamin,Attacker,Spain,케빈 카를로스,K. 카를로스
-607082,J. Telusson,Jah-Mason Telusson,Attacker,France,자메이슨 텔뤼송,J. 텔뤼송
+607082,J. Telusson,Jah-Mason Telusson,Attacker,France,자-메이슨 텔뤼송,J. 텔뤼송
 162707,E. Wahi,Sepe Elye Wahi,Attacker,France,엘리에 와히,E. 와히
 162453,L. Chevalier,Lucas Chevalier,Goalkeeper,France,뤼카 셰발리에,L. 셰발리에
 568266,M. James,Martin James,Goalkeeper,France,마르탱 제임스,Ma. 제임스
@@ -2847,7 +2847,7 @@
 15286,M. Tamari,Mousa Al Tamari,Midfielder,Jordan,무사 알타마리,M. 알타마리
 457101,Y. Zabiri,Mohamed Yassir Zabiri,Attacker,Morocco,야시르 자비리,Y. 자비리
 129673,S. Bajić,Stefan Bajić,Goalkeeper,France,스테판 바이치,S. 바이치
-2850,K. Johnsson,Karl-Johan Anton Johnsson,Goalkeeper,Sweden,카를요한 욘손,K. 욘손
+2850,K. Johnsson,Karl-Johan Anton Johnsson,Goalkeeper,Sweden,카를-요한 욘손,K. 욘손
 494590,G. Kerckaert,Gabriel Kerckaert,Goalkeeper,France,가브리엘 케르카르트,G. 케르카르트
 340151,M. Penders,Mike Louis Penders,Goalkeeper,Belgium,마이크 펜더르스,M. 펜더르스
 422780,A. Anselmino,Aaron Anselmino,Defender,Argentina,아론 안셀미노,A. 안셀미노
@@ -2873,7 +2873,7 @@
 358166,A. Ouattara,Abdoul Guemissongui Ouattara,Midfielder,France,압둘 와타라,Ab. 와타라
 303016,M. Oyedele,Maximillian Oyedele,Midfielder,Poland,막시밀리안 오예델레,M. 오예델레
 369544,G. Yassine,Gessime Yassine,Midfielder,France,제심 야신,G. 야신
-629148,J. Bosey,Jean-Baptiste Bosey,Attacker,France,장밥티스트 보세,J. 보세
+629148,J. Bosey,Jean-Baptiste Bosey,Attacker,France,장-밥티스트 보세,J. 보세
 203762,E. Emegha,Emanuel Esseh Emegha,Attacker,Netherlands,에마누엘 에메가,E. 에메가
 291476,D. Fofana,David Datro Fofana,Attacker,Côte d'Ivoire,다비드 다트로 포파나,D. 포파나
 359386,M. Godo,Becket Fabrice-Martial Godo,Midfielder,England,마르시알 고도,M. 고도
@@ -2885,7 +2885,7 @@
 571904,N. Said Mchindra,Naime Said Mchindra,Goalkeeper,Comoros,N. 음친드라,N. 음친드라
 584362,G. Bakhouche Piernas,Gaëtan Bakhouche Piernas,Defender,France,G. 바쿠슈 피에르나스,G. 바쿠슈 피에르나스
 278392,C. Cresswell,Charlie Richard Cresswell,Defender,England,찰리 크레스웰,C. 크레스웰
-449543,T. Garondo,Thibaud-Dorian Garondo,Defender,France,티보도리앙 가롱도,T. 가롱도
+449543,T. Garondo,Thibaud-Dorian Garondo,Defender,France,티보-도리앙 가롱도,T. 가롱도
 264383,W. Kamanzi,Warren Håkon Christofer Kamanzi,Defender,Norway,워렌 카만지,W. 카만지
 489905,S. Koumbassa,Seny Koumbassa,Defender,France,세니 쿰바사,S. 쿰바사
 50735,M. McKenzie,Mark Irwin Robert Alexander McKenzie,Defender,USA,마크 맥켄지,M. 맥켄지
@@ -2931,7 +2931,7 @@
 162018,B. Fadiga,Bandiougou Fadiga,Midfielder,France,반디우구 파디가,B. 파디가
 322865,D. Karim,Dermane Karim,Midfielder,Togo,데르만 카림,D. 카림
 174703,T. Le Bris,Théo Le Bris,Midfielder,France,테오 르 브리,T. 르 브리
-22171,J. Makengo,Jean-Victor Makengo,Attacker,France,장빅토르 마켕고,Je. 마켕고
+22171,J. Makengo,Jean-Victor Makengo,Attacker,France,장-빅토르 마켕고,Je. 마켕고
 486028,I. Monnier,Isaac Monnier,Defender,France,이자크 모니에,I. 모니에
 629869,D. Semedo,Daniel Semedo,Midfielder,Portugal,다니엘 세메두,D. 세메두
 200873,M. Bamba,Muhamad Bamba,Attacker,Côte d'Ivoire,무하마드 밤바,Mu. 밤바
@@ -3039,7 +3039,7 @@
 105,F. Ballo-Touré,Fodé Ballo-Touré,Defender,Senegal,포데 발로투레,F. 발로-투레
 19518,M. Colin,Maxime Jean-Yves Colin,Defender,France,막심 콜랭,M. 콜랭
 613215,M. Diop,Moustapha Diop,Defender,Senegal,무스타파 디오프,Mo. 디오프
-3240,J. Gbamin,Jean-Philippe Gbamin,Midfielder,Côte d'Ivoire,장필립 바맹,J. 바맹
+3240,J. Gbamin,Jean-Philippe Gbamin,Midfielder,Côte d'Ivoire,장-필립 바맹,J. 바맹
 96331,K. Kouao,Koffi Franck Kouao,Defender,Côte d'Ivoire,코피 프랑크 쿠아오,K. 쿠아오
 456867,Y. Lawson,Yannis Lawson,Defender,Belgium,야니스 로슨,Y. 로슨
 378353,M. Mboula,Urie-Michel Mboula,Defender,Gabon,마셸 음불라,M. 음불라
@@ -3086,11 +3086,11 @@
 120,W. Geubbels,Willem Davnis Louis Didier Geubbels,Attacker,France,윌렘 괴벨스,W. 괴벨스
 20704,A. Gory,Alimami Gory,Attacker,France,알리마미 고리,A. 고리
 23126,L. Gueye,Mamadou Lamine Gueye,Attacker,Senegal,라민 게이,L. 게이
-20647,P. Hamel,Pierre-Yves Hamel,Attacker,France,피에르이브 아멜,P. 아멜
+20647,P. Hamel,Pierre-Yves Hamel,Attacker,France,피에르-이브 아멜,P. 아멜
 22229,J. Ikoné,Nanitamo Jonathan Ikoné,Midfielder,France,조나탕 이코네,J. 이코네
 1863,C. Immobile,Ciro Immobile,Attacker,Italy,치로 임모빌레,C. 임모빌레
 359603,L. Koleosho,Luca Warrick Daeovie Koleosho,Attacker,Italy,루카 콜레오쇼,L. 콜레오쇼
-22842,J. Krasso,Jean-Philippe Krasso,Attacker,Côte d'Ivoire,장필립 크라소,J. 크라소
+22842,J. Krasso,Jean-Philippe Krasso,Attacker,Côte d'Ivoire,장-필립 크라소,J. 크라소
 20599,J. López,Julien Yves Rémi López Baila,Attacker,France,쥘리엥 로페즈,J. 로페즈
 2781,M. Simon,Moses Daddy-Ajala Simon,Midfielder,Nigeria,모지스 사이먼,M. 사이먼
 437143,A. Delplace,Adam Delplace,Goalkeeper,France,아담 델플라스,A. 델플라스
@@ -3138,7 +3138,7 @@
 286475,E. Bove,Edoardo Bove,Midfielder,Italy,에도아르도 보베,E. 보베
 8481,G. Chakvetadze,Giorgi Chakvetadze,Midfielder,Georgia,기오르기 차크베타제,G. 차크베타제
 162158,P. Dwomoh,Pierre Junior Dwomoh,Midfielder,Belgium,피에르 둬모,P. 둬모
-278232,P. Ekwah,Pierre-Emmanuel Ekwah Elimby,Midfielder,France,피에르에마뉘엘 에크와,P. 에크와
+278232,P. Ekwah,Pierre-Emmanuel Ekwah Elimby,Midfielder,France,피에르-에마뉘엘 에크와,P. 에크와
 19505,T. Ince,Thomas Christopher Ince,Midfielder,England,톰 인스,T. 인스
 1424,E. Kayembe,Edouard Kayembe Kayembe,Midfielder,Congo DR,에두아르 카옘베,E. 카옘베
 130856,H. Kyprianou,Hector Matthew Kyprianou,Midfielder,Cyprus,헥토르 키프리아누,H. 키프리아누
@@ -3397,7 +3397,7 @@
 430835,T. Bindon,Tyler Bindon,Defender,USA,타일러 빈든,T. 빈든
 19961,H. Burrows,Harrison Burrows,Defender,England,해리슨 버로우스,H. 버로우스
 297187,L. Hjelde,Leo Fuhr Hjelde,Defender,Norway,레오 푸르 히엘데,L. 히엘데
-285,K. Hoever,Ki-Jana Delano Hoever,Defender,Netherlands,키야나 후버르,K. 후버르
+285,K. Hoever,Ki-Jana Delano Hoever,Defender,Netherlands,키-야나 후버르,K. 후버르
 19989,S. McCallum,Sam Benjamin McCallum,Defender,England,샘 맥칼럼,S. 맥칼럼
 167655,M. McGuinness,Mark James McGuinness,Defender,Republic of Ireland,마크 맥기니스,M. 맥기니스
 18917,B. Mee,Benjamin Thomas Mee,Defender,England,벤 미,B. 미
@@ -3521,7 +3521,7 @@
 19485,B. Brereton,Benjamin Anthony Brereton Díaz,Midfielder,Chile,벤 브레레턴 디아스,B. 브레레턴 디아스
 303,R. Brewster,Rhian Joel Brewster,Midfielder,England,리안 브루스터,R. 브루스터
 19083,C. Morris,Carlton John Morris,Attacker,England,칼튼 모리스,C. 모리스
-2031,L. Salvesen,Lars-Jørgen Salvesen,Attacker,Norway,라르스예르겐 살베센,L. 살베센
+2031,L. Salvesen,Lars-Jørgen Salvesen,Attacker,Norway,라르스-예르겐 살베센,L. 살베센
 192346,S. Brynn,Solomon Brynn,Goalkeeper,England,솔로몬 브린,S. 브린
 19880,J. McLaughlin,Jonathan Peter McLaughlin,Goalkeeper,Scotland,존 맥러플린,J. 맥러플린
 19369,J. Wildsmith,Joseph Charles Wildsmith,Goalkeeper,England,조 윌드스미스,J. 윌드스미스
@@ -3655,7 +3655,7 @@
 311093,T. Simkin,Tommy Simkin,Goalkeeper,England,토미 심킨,T. 심킨
 580674,S. Agina,Sydney Agina,Defender,England,시드니 아지나,S. 아지나
 557457,J. Bickerton,Josh Bickerton,Defender,England,J. 비커턴,J. 비커턴
-174636,E. Bocat,Eric-Junior Bocat,Midfielder,France,에릭주니오르 보캇,E. 보캇
+174636,E. Bocat,Eric-Junior Bocat,Midfielder,France,에릭-주니오르 보캇,E. 보캇
 18813,A. Cresswell,Aaron William Cresswell,Defender,England,에런 크레스웰,A. 크레스웰
 18914,B. Gibson,Benjamin James Gibson,Defender,England,벤 깁슨,B. 깁슨
 344858,J. Griffin,Jake Griffin,Defender,Republic of Ireland,제이크 그리핀,J. 그리핀
@@ -4570,7 +4570,7 @@
 569047,M. Tsipushtanov,Mikhail Tsipushtanov,Midfielder,Russia,미하일 치푸시타노프,M. 치푸시타노프
 116132,S. Aliyev,Said Aliyev,Attacker,Russia,사이트 알리예프,S. 알리예프
 459650,I. Aznaurov,Imran Aznaurov,Attacker,Russia,임란 아즈나우로프,I. 아즈나우로프
-140991,A. Eldarushev,Abu-Said Eldarushev,Midfielder,Russia,아부사이트 엘다루셰프,A. 엘다루셰프
+140991,A. Eldarushev,Abu-Said Eldarushev,Midfielder,Russia,아부-사이트 엘다루셰프,A. 엘다루셰프
 116112,A. Khokhlachyov,Aleksandr Khokhlachyov,Attacker,Russia,알렉산드르 호흘라초프,A. 호흘라초프
 43804,I. Safronov,Ilya Safronov,Attacker,Russia,일리야 사프로노프,I. 사프로노프
 430820,S. Fadeyev,Semyon Fadeyev,Goalkeeper,Russia,세묜 파데예프,S. 파데예프
@@ -4919,7 +4919,7 @@
 563400,F. Pascoal,Fodé Carlos Gaspar Pascoal,Defender,Guinea-Bissau,포데 파스코알,F. 파스코알
 380434,M. Dorgeles,Maho Yepie Dorgeles Guy-Mario Bocha,Midfielder,Côte d'Ivoire,마리오 도르젤레스,M. 도르젤레스
 415089,G. Moscardo de Salles,Gabriel Silva Moscardo de Salles,Midfielder,Brazil,가브리에우 모스카르두,G. 모스카르두
-330722,J. Gorby,Jean-Baptiste Gorby,Midfielder,France,장밥티스트 고르비,J. 고르비
+330722,J. Gorby,Jean-Baptiste Gorby,Midfielder,France,장-밥티스트 고르비,J. 고르비
 719,F. Grillitsch,Florian Grillitsch,Midfielder,Austria,플로리안 그릴리치,F. 그릴리치
 2677,J. Iria Santos Moutinho,João Filipe Iria Santos Moutinho,Midfielder,Portugal,주앙 무티뉴,J. 무티뉴
 361371,D. Oliveira Rodrigues,Diego Henrique Oliveira Rodrigues,Attacker,Portugal,디에구 호드리게스,D. 호드리게스
@@ -5415,7 +5415,7 @@
 138753,O. Edvardsen,Oliver Edvardsen,Attacker,Norway,올리버 에드바르센,O. 에드바르센
 340153,M. Godts,Mika Godts,Attacker,Belgium,미카 고츠,M. 고츠
 582072,M. Ibrahimović,Maximilian Ibrahimović,Attacker,Sweden,막시밀리안 이브라히모비치,M. 이브라히모비치
-474378,D. Konadu,Don-Angelo Konadu,Attacker,Netherlands,돈안젤로 코나두,D. 코나두
+474378,D. Konadu,Don-Angelo Konadu,Attacker,Netherlands,돈-안젤로 코나두,D. 코나두
 546756,P. Nash,Pharell Nash,Attacker,Netherlands,파렐 내시,P. 내시
 462186,E. Ünüvar,Emre Ünüvar,Attacker,Netherlands,엠레 위뉘바르,E. 위뉘바르
 25416,W. Weghorst,Wout Weghorst,Attacker,Netherlands,바우트 베호르스트,W. 베호르스트
@@ -5497,7 +5497,7 @@
 388786,K. Smit,Kees Smit,Midfielder,Netherlands,케이스 스밋,K. 스밋
 312839,N. Twisk,Nick Twisk,Midfielder,Netherlands,닉 트비스크,N. 트비스크
 443587,W. Bouziane,Wassim Bouziane,Attacker,Netherlands,와심 부지안,W. 부지안
-338840,R. Daal,Ro-Zangelo Daal,Attacker,Netherlands,로장엘로 달,R. 달
+338840,R. Daal,Ro-Zangelo Daal,Attacker,Netherlands,로-장엘로 달,R. 달
 36985,J. Hornkamp,Jizz Hornkamp,Attacker,Netherlands,지즈 호릉캄프,J. 호릉캄프
 289670,I. Jensen,Isak Jensen,Attacker,Denmark,이사크 옌센,I. 옌센
 342954,M. Meerdink,Mexx Meerdink,Attacker,Netherlands,멕스 메이르딩크,M. 메이르딩크
@@ -5552,7 +5552,7 @@
 39094,F. Jensen,Fredrik Oldrup Jensen,Defender,Norway,프레드릭 올드루프 옌센,F. 옌센
 327874,R. Paula,Raul Paula,Midfielder,Germany,라울 파울라,R. 파울라
 1370,A. Ayew,Andre Ayew,Attacker,Ghana,안드레 아이유,A. 아이유
-129788,C. Brym,Charles-Andreas Brym,Midfielder,Canada,샤를안드레아스 브림,C. 브림
+129788,C. Brym,Charles-Andreas Brym,Midfielder,Canada,샤를-안드레아스 브림,C. 브림
 340082,B. Ghalidi,Brahim Ghalidi,Attacker,Belgium,브라힘 갈리디,B. 갈리디
 528300,P. Reulen,Pepijn Reulen,Attacker,Netherlands,페페인 뢸런,P. 뢸런
 352990,A. Salama,Amine Salama,Attacker,France,아민 살라마,A. 살라마
@@ -5596,7 +5596,7 @@
 524230,L. Zeevalkink,Leco Zeevalkink,Goalkeeper,Netherlands,레코 제이팔킹크,L. 제이팔킹크
 92975,F. de Keijzer,Fabian de Keijzer,Goalkeeper,Netherlands,파비안 더 케이저르,F. 케이저르
 322868,M. Benita,Mimeirhel Benita,Defender,Netherlands,미메이르헐 베니타,M. 베니타
-203153,S. Cestic,Sava-Arangel Cestic,Defender,Serbia,사바아랑겔 체스티치,S. 체스티치
+203153,S. Cestic,Sava-Arangel Cestic,Defender,Serbia,사바-아랑겔 체스티치,S. 체스티치
 1393,I. Mesik,Ivan Mesik,Defender,Slovakia,이반 메시크,I. 메시크
 37670,D. Mirani,Damon Mirani,Defender,Netherlands,데이먼 미라니,D. 미라니
 470471,J. Tijink,Jop Tijink,Defender,Netherlands,욥 테잉크,J. 테잉크
@@ -5841,7 +5841,7 @@
 405664,B. Pauwels,Benjamin Pauwels,Attacker,Belgium,벤자민 파우얼스,B. 파우얼스
 525882,J. Tielemans,Jesper Tielemans,Attacker,Netherlands,예스퍼르 틸레만스,J. 틸레만스
 24949,H. Veerman,Henk Veerman,Attacker,Netherlands,헹크 페이르만,H. 페이르만
-503553,K. Wong-A-Soij,Key-Shawn Wong-A-Soij,Attacker,Netherlands,케이스하븐 웡아소이,K. 웡아소이
+503553,K. Wong-A-Soij,Key-Shawn Wong-A-Soij,Attacker,Netherlands,케이-스하븐 웡아소이,K. 웡아소이
 36964,F. Bednarek,Filip Bednarek,Goalkeeper,Poland,필리프 베드나레크,F. 베드나레크
 36828,J. Drommel,Joël Drommel,Goalkeeper,Netherlands,요엘 드로멀,J. 드로멀
 280671,P. Kuiper,Pascal Kuiper,Goalkeeper,Netherlands,파스칼 카위퍼르,P. 카위퍼르
@@ -6331,7 +6331,7 @@
 61993,T. Sanuç,Tayyip Talha Sanuç,Defender,Türkiye,타이프 탈하 사누치,T. 사누치
 91424,D. Camara,Drissa Camara,Midfielder,Côte d'Ivoire,드리사 카마라,D. 카마라
 408471,K. Gassama,Karamba Gassama,Midfielder,Gambia,카람바 가사마,K. 가사마
-554140,V. Gidado,Victor Ntino-Emo Gidado,Midfielder,Nigeria,빅토르 은티노에모 기다도,V. 기다도
+554140,V. Gidado,Victor Ntino-Emo Gidado,Midfielder,Nigeria,빅토르 은티노-에모 기다도,V. 기다도
 158431,M. Kabasakal,Melih Kabasakal,Midfielder,Türkiye,멜리흐 카바사칼,M. 카바사칼
 64304,K. Kozłowski,Kacper Kozłowski,Midfielder,Poland,카츠페르 코즈워프스키,K. 코즈워프스키
 25921,A. Maxim,Alexandru Maxim,Attacker,Romania,알렉산드루 막심,A. 막심
@@ -6373,7 +6373,7 @@
 371932,B. Gezek,Baran Gezek,Midfielder,Türkiye,바란 게제크,B. 게제크
 626940,B. Omer,Bedri Omer,Defender,Türkiye,베드리 오메르,B. 오메르
 301772,M. Łęgowski,Mateusz Łęgowski,Midfielder,Poland,마테우시 웽고프스키,M. 웽고프스키
-333168,C. Yao,Charles-André Yao,Midfielder,France,샤를앙드레 야오,C. 야오
+333168,C. Yao,Charles-André Yao,Midfielder,France,샤를-앙드레 야오,C. 야오
 614411,C. Sadia,Christ Sadia,Midfielder,Ivory Coast,크리스트 사디아,C. 사디아
 47263,S. Sáiz,Samuel Sáiz,Midfielder,Spain,사무엘 사이스,S. 사이스
 62285,T. İlter,Taşkın İlter,Midfielder,Azerbaijan,타쉬킨 일테르,T. 일테르
@@ -6591,7 +6591,7 @@
 38745,E. Llansana,Enric Llansana Beuse,Midfielder,Netherlands,엔리크 얀사나,E. 얀사나
 401367,A. Maamar,Ali Maamar,Defender,Belgium,알리 마마르,A. 마마르
 77,M. Rits,Mats Rits,Midfielder,Belgium,마츠 리츠,M. 리츠
-294824,N. Saliba,Nathan-Dylan Saliba,Midfielder,Canada,네이선딜런 살리바,N. 살리바
+294824,N. Saliba,Nathan-Dylan Saliba,Midfielder,Canada,네이선-딜런 살리바,N. 살리바
 296455,M. Stroeykens,Mario Stroeykens,Midfielder,Belgium,마리오 스트루이컨스,M. 스트루이컨스
 409011,A. Tajaouart,Anas Tajaouart,Midfielder,Belgium,아나스 타자와르트,A. 타자와르트
 1429,Y. Verschaeren,Yari Verschaeren,Midfielder,Belgium,야리 페르스하런,Y. 페르스하런
@@ -6670,7 +6670,7 @@
 161935,T. Alves Araújo,Tiago Filipe Alves Araújo,Midfielder,Portugal,티아고 아라우주,Ti. 아라우주
 436990,A. Ayindé,Abdul Rachid Ayindé,Defender,Burkina Faso,압둘 아인데,A. 아인데
 396200,G. De Meyer,Gilles De Meyer,Defender,Belgium,질 드메이어,G. 드메이어
-20655,J. Duverne,Jean-Kévin Duverne,Defender,France,장케빈 뒤베른,J. 뒤베른
+20655,J. Duverne,Jean-Kévin Duverne,Defender,France,장-케빈 뒤베른,J. 뒤베른
 269453,H. Essaoubi,Hatim Essaoubi,Defender,Morocco,하팀 에사우비,H. 에사우비
 33095,D. Hashioka,Hashioka Daiki,Defender,Japan,하시오카 다이키,D. 하시오카
 60353,M. Paskotši,Maksim Paskotši,Defender,Estonia,막심 파스코치,M. 파스코치
@@ -6718,7 +6718,7 @@
 629231,Ch. Spoden,Charli Spoden,Midfielder,Belgium,샤를리 스포던,Ch. 스포던
 8966,T. Teuma,Teddy Teuma,Midfielder,Malta,테디 토마,T. 토마
 342945,A. Abid,Adnane Abid,Attacker,Belgium,아드난 아비드,A. 아비드
-37892,D. Eckert Ayensa,Dennis-Yerai Eckert Ayensa,Attacker,Germany,데니스예라이 에케르트 아옌사,D. 에케르트
+37892,D. Eckert Ayensa,Dennis-Yerai Eckert Ayensa,Attacker,Germany,데니스-예라이 에케르트 아옌사,D. 에케르트
 38128,M. El Hankouri,Mohammed El Hankouri,Attacker,Morocco,모하메드 엘 한쿠리,M. 한쿠리
 551237,Y. Gboua,Yann Patrick Gboua,Attacker,Belgium,얀 흐바우아,Y. 흐바우아
 8793,T. Henry,Thomas Michel David Henry,Attacker,France,토마 앙리,T. 앙리
@@ -6750,7 +6750,7 @@
 425828,A. Nhaili,Adam Nhaili,Attacker,Belgium,아담 은하일리,A. 은하일리
 342652,I. Sebaoui,Ilias Sebaoui,Midfielder,Morocco,일리아스 세바위,I. 세바위
 510415,Sh. Shinkawa,Shinkawa Shion,Attacker,Japan,신카와 시온,Sh. 신카와
-381316,R. Vanwesemael,Robert-Jan Vanwesemael,Defender,Belgium,로버르트얀 판베세말,R. 판베세말
+381316,R. Vanwesemael,Robert-Jan Vanwesemael,Defender,Belgium,로버르트-얀 판베세말,R. 판베세말
 383073,N. Closset,Nicolas Closset,Goalkeeper,Belgium,니콜라스 클로세,N. 클로세
 620808,M. Delavallee,Martin Delavallée,Goalkeeper,Belgium,마르탱 들라발레,M. 들라발레
 277046,M. Koné,Mohamed Koné,Goalkeeper,Côte d'Ivoire,모하메드 코네,Mo. 코네
@@ -8297,7 +8297,7 @@
 45175,L. Shankland,Lawrence Shankland,Attacker,Scotland,로렌스 샹클랜드,L. 샹클랜드
 53517,D. Hadžikadunić,Dennis Hadžikadunić,Defender,Bosnia and Herzegovina,데니스 하지카두니치,D. 하지카두니치
 667,M. Depay,Memphis Depay,Attacker,Netherlands,멤피스 데파이,M. 데파이
-30393,A. Lafont,Alban-Marc Lafont,Goalkeeper,France,알방마르크 라퐁,A. 라퐁
+30393,A. Lafont,Alban-Marc Lafont,Goalkeeper,France,알방-마르크 라퐁,A. 라퐁
 291999,A. Zohouri,Armel Junior Zohouri,Defender,Côte d'Ivoire,아르멜 조우리,A. 조우리
 1642,F. Kessié,Franck Yannick Kessié,Midfielder,Côte d'Ivoire,프랑크 케시에,F. 케시에
 3243,J. Seri,Jean Michaël Seri,Midfielder,Côte d'Ivoire,장 미카엘 세리,J. 세리
@@ -8314,7 +8314,7 @@
 411800,C. Bonsu,Christopher Bonsu Baah,Midfielder,Ghana,크리스토퍼 본수 바,C. 바
 435776,K. Nkrumah,Kelvin Nkrumah,Attacker,Ghana,켈빈 은크루마,K. 은크루마
 526524,P. Owusu,Prince Owusu,Midfielder,Ghana,프린스 오우수,Pr. 오우수
-26140,P. Owusu,Prince-Osei Owusu,Attacker,Germany,프린스오세이 오우수,Pr. 오우수
+26140,P. Owusu,Prince-Osei Owusu,Attacker,Germany,프린스-오세이 오우수,Pr. 오우수
 1944,J. Paintsil,Joseph Martin Paintsil,Midfielder,Ghana,조세프 페인칠,J. 페인칠
 48501,T. Fayulu,Timothy Bruce Fayulu,Goalkeeper,Switzerland,티모시 파율루,T. 파율루
 8445,D. Batubinsika,Buduka Dylan Batubinsika,Defender,Congo DR,딜란 바투빈시카,D. 바투빈시카
@@ -8556,7 +8556,7 @@
 1411,H. Delcroix,Hannes Delcroix,Defender,Belgium,안네스 델크루아,H. 델크루아
 190747,M. Expérience,Martin Yves Expérience,Defender,Haiti,마르탱 엑스페리앙스,M. 엑스페리앙스
 102505,D. Lacroix,Markhus Lacroix,Defender,Haiti,뒤크 라크루아,D. 라크루아
-318930,G. Métusala,Garven-Michée Métusala,Defender,Haiti,가르벤미체 메투살라,G. 메투살라
+318930,G. Métusala,Garven-Michée Métusala,Defender,Haiti,가르벤-미체 메투살라,G. 메투살라
 573613,K. Thermoncy,Keeto Thermoncy,Defender,Haiti,케토 테르몽시,K. 테르몽시
 162129,C. Attys,Christopher Attys,Midfielder,Haiti,크리스토페르 아티스,C. 아티스
 338367,D. Jean-Jacques,Danley Jean-Jacques,Midfielder,Haiti,단레이 장자크,D. 하케스
@@ -8690,16 +8690,16 @@
 32621,N. Campbell,Norman Campbell,Midfielder,Jamaica,노먼 캠벨,N. 캠벨
 540615,D. Merrick,Dwight Merrick,Midfielder,Jamaica,드와이트 메릭,D. 메릭
 124333,R. Nyikeine,Rocky Nyikeine,Goalkeeper,New Caledonia,로키 니케인,R. 니케인
-360173,J. Hnamuko,Jean-Gilles Hnamuko,Goalkeeper,New Caledonia,장질 흐나무코,J. 나무코
+360173,J. Hnamuko,Jean-Gilles Hnamuko,Goalkeeper,New Caledonia,장-질 흐나무코,J. 나무코
 140742,M. Ulile,Mickaël Ulile,Goalkeeper,New Caledonia,미카엘 울릴레,M. 울릴레
 168431,T. Schmidt,Thomas Schmidt,Goalkeeper,New Caledonia,토마 슈미트,T. 슈미트
-199416,J. Décoiré,Jean-Luc Décoiré,Defender,New Caledonia,장뤼크 데쿠아레,J. 데쿠아레
+199416,J. Décoiré,Jean-Luc Décoiré,Defender,New Caledonia,장-뤼크 데쿠아레,J. 데쿠아레
 85262,F. Ranchain,Fonzy Ranchain,Midfielder,New Caledonia,폰지 랑샹,F. 랑샹
 124334,É. Béaruné,Émile Béaruné,Defender,New Caledonia,에밀 베아뤼네,É. 베아뤼네
 124336,J. Wakanumuné,Joël Wakanumuné,Defender,New Caledonia,조엘 와카누무네,J. 와카누무네
 168433,J. Mene,Jorys Mene,Defender,New Caledonia,조리스 메네,J. 메네
 86264,P. Kauma,Pierre Kauma,Defender,New Caledonia,피에르 카우마,P. 카우마
-22855,J. Wadriako,Jean-Brice Wadriako,Defender,New Caledonia,장브리스 와드리아코,J. 와드리아코
+22855,J. Wadriako,Jean-Brice Wadriako,Defender,New Caledonia,장-브리스 와드리아코,J. 와드리아코
 84287,J. Athale,Joseph Athale,Defender,New Caledonia,조세프 아탈,J. 아탈
 360174,L. Piaa,Louis Piaa,Defender,New Caledonia,루이 피아,L. 피아
 360176,V. Vakie,Vincent Vakie,Defender,New Caledonia,뱅상 바키,V. 바키
@@ -8715,7 +8715,7 @@
 22863,D. Simane,Didier Simane,Midfielder,New Caledonia,디디에 시만,D. 시만
 165960,M. Mathelon,Morgan Mathelon,Midfielder,New Caledonia,모르강 마틀롱,M. 마틀롱
 22864,S. Wélépane,Shene Wélépane,Attacker,New Caledonia,셴 웰레판,S. 웰레판
-22982,J. Saïko,Jean-Philippe Saïko,Attacker,New Caledonia,장필리프 사이코,J. 사이코
+22982,J. Saïko,Jean-Philippe Saïko,Attacker,New Caledonia,장-필리프 사이코,J. 사이코
 360172,G. Haewegene,Germain Haewegene,Attacker,New Caledonia,제르맹 하에웨게네,G. 하에웨게네
 360322,L. Waya,Lues Waya,Attacker,New Caledonia,루에스 와야,L. 와야
 24203,G. Gope-Fenepej,Georges Gope-Fenepej,Midfielder,New Caledonia,조르주 고프페네페이,G. 고프-페네페이
@@ -8731,9 +8731,9 @@
 37144,R. Haps,Ridgeciano Haps,Midfielder,Suriname,리제시아노 합스,R. 합스
 37925,S. Pinas,Shaquille Pinas,Defender,Suriname,샤킬 피나스,S. 피나스
 38742,L. van Gelderen,Liam van Gelderen,Defender,Suriname,리암 판헬데런,L. 판헬데런
-25925,J. Boëtius,Jean-Paul Boëtius,Midfielder,Suriname,장폴 보에티우스,J. 보에티우스
+25925,J. Boëtius,Jean-Paul Boëtius,Midfielder,Suriname,장-폴 보에티우스,J. 보에티우스
 161923,I. Pherai,Immanuel Pherai,Midfielder,Suriname,이마뉘엘 페라이,I. 페라이
-37787,J. Grot,Jay-Roy Grot,Attacker,Suriname,제이로이 그로트,J. 그로트
+37787,J. Grot,Jay-Roy Grot,Attacker,Suriname,제이-로이 그로트,J. 그로트
 8730,D. Jubitana,Denzel Jubitana,Midfielder,Suriname,덴절 주비타나,D. 주비타나
 214007,G. Vlijter,Gleofilo Vlijter,Attacker,Suriname,글레오필로 플레이터르,G. 플레이터르
 394902,R. Kpakio,Ronan Kpakio,Defender,Wales,로넌 크파키오,R. 크파키오
@@ -9077,7 +9077,7 @@
 542157,J. Nolan,Jahmarie Nolan,Midfielder,Jamaica,자마리 놀런,J. 놀런
 51272,D. Sallói,Dániel Sallói,Attacker,Hungary,셜로이 다니엘,D. 셜로이
 25332,J. Sargent,Josh Sargent,Attacker,USA,조시 사전트,J. 사전트
-322861,J. Vilsaint,Jules-Anthony Vilsaint,Attacker,Canada,쥘안토니 빌생,J. 빌생
+322861,J. Vilsaint,Jules-Anthony Vilsaint,Attacker,Canada,쥘-안토니 빌생,J. 빌생
 62,E. Horvath,Ethan Horvath,Goalkeeper,USA,이선 호바스,E. 호바스
 71006,J. McCarthy,John McCarthy,Goalkeeper,USA,존 맥카시,J. 맥카시
 407909,J. Bazán,Julián Bazán,Defender,Colombia,훌리안 바산,J. 바산
@@ -9096,7 +9096,7 @@
 418310,R. Donkor,Ronald Donkor,Midfielder,Ghana,로널드 동커,R. 동커
 461645,A. Mehmeti,Adri Mehmeti,Midfielder,USA,아드리 메흐메티,Ad. 메흐메티
 487304,M. Morigi,Marco Morigi,Midfielder,Venezuela,마르코 모리기,M. 모리기
-275,E. Choupo-Moting,Eric-Maxim Choupo-Moting,Attacker,Cameroon,에릭막심 추포모팅,E. 추포-모팅
+275,E. Choupo-Moting,Eric-Maxim Choupo-Moting,Attacker,Cameroon,에릭-막심 추포모팅,E. 추포-모팅
 51186,C. Cowell,Cade Cowell,Attacker,USA,케이드 카월,C. 카월
 1152,E. Forsberg,Emil Forsberg,Midfielder,Sweden,에밀 포르스베리,E. 포르스베리
 418618,J. Hall,Julian Hall,Attacker,USA,줄리안 홀,Ju. 홀
@@ -9346,7 +9346,7 @@
 180748,Capita,Capita,Attacker,Angola,카피타,카피타
 94341,C. Harris,Calvin Harris,Attacker,England,칼빈 해리스,C. 해리스
 364,D. Joveljić,Dejan Joveljić,Attacker,Serbia,데얀 요벨리치,D. 요벨리치
-2095,Shapi,Magomed-Shapi Suleymanov,Attacker,Russia,마고메트샤피 술레이마노프,M. 술레이마노프
+2095,Shapi,Magomed-Shapi Suleymanov,Attacker,Russia,마고메트-샤피 술레이마노프,M. 술레이마노프
 201715,D. Callender,Drake Callender,Goalkeeper,USA,드레이크 캘린더,D. 캘린더
 71765,A. Smir,Alec Smir,Goalkeeper,USA,알렉 스미르,A. 스미르
 511385,K. Chandler,Kieran Chandler,Defender,USA,키어런 챈들러,K. 챈들러
@@ -9535,7 +9535,7 @@
 216520,T. Williams,Thomas Williams,Defender,USA,토마스 윌리엄스,T. 윌리엄스
 128762,M. Woledzi,Maxwell Woledzi,Defender,Ghana,맥스웰 월레지,M. 월레지
 51129,B. Acosta,Bryan Acosta,Midfielder,Honduras,브리안 아코스타,B. 아코스타
-642167,C. Brunet,Charles-Emile Brunet,Midfielder,Canada,샤를에밀 브뤼네,C. 브뤼네
+642167,C. Brunet,Charles-Emile Brunet,Midfielder,Canada,샤를-에밀 브뤼네,C. 브뤼네
 312290,M. Corcoran,Matthew Corcoran,Midfielder,USA,매튜 코코런,M. 코코런
 15885,H. Mukhtar,Hany Mukhtar,Attacker,Germany,하니 무크타르,H. 무크타르
 131494,E. Tagseth,Edvard Tagseth,Midfielder,Norway,에드바르드 타그세트,E. 타그세트
@@ -9965,7 +9965,7 @@
 400740,C. Deeming,Cole Deeming,Midfielder,England,콜 디밍,C. 디밍
 387120,R. Nzingoula,Rabby Nzingoula,Midfielder,France,라비 은징굴라,R. 은징굴라
 459252,J. Bray,Jack Bray,Attacker,England,잭 브레이,J. 브레이
-544659,J. Morgan,Jimmy-Jay Morgan,Attacker,England,지미제이 모건,J. 모건
+544659,J. Morgan,Jimmy-Jay Morgan,Attacker,England,지미-제이 모건,J. 모건
 539152,B. Stewart,Barney Stewart,Attacker,England,바니 스튜어트,B. 스튜어트
 659241,T. Betts,Tommy Betts,Goalkeeper,England,토미 베츠,T. 베츠
 171059,J. Baptiste,Jamal Marcus Baptiste,Defender,England,자말 밥티스트,J. 밥티스트
@@ -10587,7 +10587,7 @@
 18976,M. Sanders,Max Sanders,Midfielder,England,맥스 샌더스,M. 샌더스
 169224,N. Tsaroulla,Nick Tsaroulla,Defender,Cyprus,닉 차룰라,N. 차룰라
 20346,E. Acquah,Emile Acquah,Attacker,England,에밀 아쿠아,E. 아쿠아
-460966,B. Enoru,Beck-Ray Enoru,Attacker,Cameroon,베크라이 에노루,B. 에노루
+460966,B. Enoru,Beck-Ray Enoru,Attacker,Cameroon,베크-라이 에노루,B. 에노루
 118689,L. Ndlovu,Lindokuhle Ndlovu,Attacker,Zimbabwe,리 은들로부,L. 은들로부
 17585,C. Roberts,Callum Roberts,Attacker,England,칼럼 로버츠,C. 로버츠
 365803,L. Smyth,Luka Smyth,Attacker,Australia,루카 스미스,L. 스미스
@@ -10693,7 +10693,7 @@
 362813,D. Puczka,David Puczka,Defender,Austria,다비트 푸치카,D. 푸치카
 626523,M. Vaz,Marcelo Vaz,Defender,Guinea-Bissau,마르셀루 바스,M. 바스
 393926,G. Lafont,Gaël Lafont,Midfielder,France,가엘 라퐁,G. 라퐁
-475672,F. Meichtry,Franz-Ethan Meichtry,Midfielder,Switzerland,프란츠에탄 마이히트리,F. 마이히트리
+475672,F. Meichtry,Franz-Ethan Meichtry,Midfielder,Switzerland,프란츠-에탄 마이히트리,F. 마이히트리
 162561,E. Havel,Elias Havel,Attacker,Austria,엘리아스 하펠,E. 하펠
 616229,E. Spicuglia,Elia Spicuglia,Attacker,Italy,엘리아 스피쿨리아,E. 스피쿨리아
 611384,S. Wiafe,Samuel Wiafe,Midfielder,Italy,사무엘 위아페,S. 위아페
@@ -11052,7 +11052,7 @@
 548539,T. Yamazaki,Taiyu Yamazaki,Midfielder,Japan,다이유 야마자키,T. 야마자키
 606691,A. Haidara,Alynho Haidara,Attacker,Ivory Coast,알리뇨 아이다라,A. 아이다라
 676939,E. dos Santos,Enzo dos Santos,Defender,Luxembourg,엔주 두스 산투스,E. 두스 산투스
-409215,K. Gadou,Joane Gadou,Defender,France,조안 가두,K. 가두
+409215,J. Gadou,Joane Gadou,Defender,France,조안 가두,J. 가두
 507692,K. de Almeida,Kauã Prates de Almeida,Defender,Brazil,카우앙 프라치스,K. 프라치스
 158053,A. Azhil,Ayman Azhil,Midfielder,Morocco,아이만 아질,A. 아질
 162410,G. Konstantelias,Giannis Konstantelias,Attacker,Greece,야니스 코스탄델리아스,G. 코스탄델리아스
@@ -11343,7 +11343,7 @@
 40345,L. Musonda,Lubambo Musonda,Defender,Zambia,루밤보 무손다,L. 무손다
 280459,P. Nadjombe,Pierre Nadjombe,Defender,Germany,피에르 나좀베,P. 나좀베
 328213,L. Hyryläinen,Luka Hyryläinen,Midfielder,Finland,루카 휘륄레이넨,L. 휘륄레이넨
-145059,M. Kwarteng,Moritz-Broni Kwarteng,Midfielder,Germany,모리츠브로니 콰르텡,M. 콰르텡
+145059,M. Kwarteng,Moritz-Broni Kwarteng,Midfielder,Germany,모리츠-브로니 콰르텡,M. 콰르텡
 625278,L. Mergner,Leon Mergner,Midfielder,Germany,레온 메르그너,L. 메르그너
 25645,T. Müsel,Torben Müsel,Midfielder,Germany,토르벤 뮈젤,T. 뮈젤
 334114,T. Reitz,Tony Reitz,Midfielder,Germany,토니 라이츠,T. 라이츠
@@ -11485,7 +11485,7 @@
 424,S. Skrzybski,Steven Skrzybski,Midfielder,Germany,슈테벤 스크집스키,S. 스크집스키
 657957,N. Bodon,Nick Bodon,Goalkeeper,Germany,니크 보돈,N. 보돈
 478862,L. Herdes,Leon Herdes,Goalkeeper,Germany,레온 헤르데스,L. 헤르데스
-496,R. Hoffmann,Ron-Thorben Hoffmann,Goalkeeper,Germany,론토르벤 호프만,R. 호프만
+496,R. Hoffmann,Ron-Thorben Hoffmann,Goalkeeper,Germany,론-토르벤 호프만,R. 호프만
 26087,B. Uphoff,Benjamin Uphoff,Goalkeeper,Germany,벤야민 우포프,B. 우포프
 203018,M. Aydın,Mehmet Can Aydın,Defender,Türkiye,메흐메트 잔 아이든,M. 아이든
 327805,S. Ba,Sanoussy Ba,Defender,Germany,사누시 바,S. 바
@@ -11600,7 +11600,7 @@
 7737,B. Henning,Bryan Henning,Midfielder,Germany,브뤼안 헤닝,B. 헤닝
 15645,B. Jacobsen,Bjarke Jacobsen,Midfielder,Denmark,뱌르케 야콥센,B. 야콥센
 26310,D. Kopacz,David Kopacz,Attacker,Poland,다비트 코파치,D. 코파치
-25530,D. Kyereh,Daniel-Kofi Kyereh,Midfielder,Ghana,다니엘코피 체레,D. 체레
+25530,D. Kyereh,Daniel-Kofi Kyereh,Midfielder,Ghana,다니엘-코피 체레,D. 체레
 191101,T. Lesueur,Tony Lesueur,Attacker,France,토니 르수외르,T. 르수외르
 202767,L. Münst,Leonhard Münst,Attacker,Germany,레온하르트 뮌스트,L. 뮌스트
 363638,L. Opitz,Leon Opitz,Midfielder,Germany,레온 오피츠,L. 오피츠
@@ -11685,7 +11685,7 @@
 674510,M. Coulibaly,Mohamed Coulibaly,Defender,France,모하메드 쿨리발리,M. 쿨리발리
 669875,S. Danfakha,Salimou Danfakha,Defender,France,살리무 당파카,S. 당파카
 193505,S. Fofana,Sékou Fofana,Defender,France,세쿠 포파나,S. 포파나
-568137,A. Zoukrou,Ackah-Tidiane Zoukrou,Defender,France,아카티디안 주크루,A. 주크루
+568137,A. Zoukrou,Ackah-Tidiane Zoukrou,Defender,France,아카-티디안 주크루,A. 주크루
 604390,E. Saidi,Elyes Saidi,Midfielder,France,엘리에스 사이디,E. 사이디
 669876,K. Assougrou,Kiliane Assougrou,Attacker,France,킬리안 아수그루,K. 아수그루
 535436,R. Mandengue,Rayan Mandengue,Attacker,Cameroon,라얀 망댕그,R. 망댕그
@@ -11693,7 +11693,7 @@
 490095,A. Zossou,Aristide Zossou,Midfielder,Côte d'Ivoire,아리스티드 조수,A. 조수
 21135,Z. Boucher,Zacharie Boucher,Goalkeeper,France,자카리 부셰,Z. 부셰
 20873,H. Konaté,Hillel Konaté,Goalkeeper,Burkina Faso,일렐 코나테,H. 코나테
-641621,M. Nkoumouck,Marc-Anthony Nkoumouck,Goalkeeper,France,마르크앙토니 은쿠무크,M. 은쿠무크
+641621,M. Nkoumouck,Marc-Anthony Nkoumouck,Goalkeeper,France,마르크-앙토니 은쿠무크,M. 은쿠무크
 174596,I. Boura,Ismaël Boura,Defender,Comoros,이스마엘 부라,I. 부라
 613201,N. Donkor,Noah Donkor,Defender,France,노아 동코르,N. 동코르
 859,P. Gozzi,Paolo Gozzi,Defender,Italy,파올로 고치,P. 고치
@@ -11720,7 +11720,7 @@
 395765,I. Bouneb,Ismail Bouneb,Midfielder,France,이스마일 부네브,I. 부네브
 670669,E. Gnoan,Ebroni Gnoan,Midfielder,France,에브로니 그노앙,E. 그노앙
 314231,A. Richardson,Amir Richardson,Midfielder,Morocco,아미르 리샤르드송,A. 리샤르드송
-451961,G. Zohouri,Guy-Noël Zohouri,Midfielder,France,기노엘 조우리,G. 조우리
+451961,G. Zohouri,Guy-Noël Zohouri,Midfielder,France,기-노엘 조우리,G. 조우리
 273142,K. Mizuta,Mizuta Kaito,Attacker,Japan,미즈타 카이토,K. 미즈타
 508070,S. Nakamura,Nakamura Sota,Attacker,Japan,나카무라 소타,S. 나카무라
 419584,J. Tincres,Joan Tincres,Attacker,France,조안 탱크르,J. 탱크르
@@ -13601,7 +13601,7 @@
 511959,N. Kane,Naël Mamadou Lamine Kane,Midfielder,Canada,나엘 칸,N. 칸
 367672,M. Usor,Moses Usor,Attacker,Nigeria,모지스 우소르,M. 우소르
 204996,Ľ. Belko,Ľubomír Belko,Goalkeeper,Slovakia,류보미르 벨코,Ľ. 벨코
-576939,A. Escobar,Arn-Sebastian Wiik Escobar,Goalkeeper,Norway,아른세바스티안 에스코바르,A. 에스코바르
+576939,A. Escobar,Arn-Sebastian Wiik Escobar,Goalkeeper,Norway,아른-세바스티안 에스코바르,A. 에스코바르
 676708,E. Jacobsen,Erlend Jacobsen,Goalkeeper,Norway,엘렌 야콥센,E. 야콥센
 1170,A. Østbø,Arild Østbø,Goalkeeper,Norway,아릴 외스트뵈,A. 외스트뵈
 531303,V. Auklend,Vetle Auklend,Defender,Norway,베틀레 에우클렌,V. 에우클렌
@@ -13680,7 +13680,7 @@
 328186,R. Rüstəmli,Rauf Rüstəmli,Midfielder,Azerbaijan,라우프 뤼스탬리,R. 뤼스탬리
 348230,X. Əliyev,Xəyal Əliyev,Attacker,Azerbaijan,해얄 앨리예프,X. 앨리예프
 191322,O. Mbina,Patrick Orphé Mbina,Attacker,Gabon,오프레 음비나,O. 음비나
-127602,J. Mickels,Joy-Lance Mickels,Attacker,Rwanda,조이랜스 미켈스,J. 미켈스
+127602,J. Mickels,Joy-Lance Mickels,Attacker,Rwanda,조이-랜스 미켈스,J. 미켈스
 461130,C. Nwachukwu,Christian Nwachukwu,Midfielder,Nigeria,크리스티안 은와추쿠,C. 은와추쿠
 32397,K. Parris,Kaheem Anthony Parris,Midfielder,Jamaica,카힘 패리스,K. 패리스
 360,V. Simić,Veljko Simić,Midfielder,Serbia,벨코 시미치,V. 시미치
@@ -13886,7 +13886,7 @@
 339162,F. Topić,Fran Topić,Attacker,Croatia,프란 토피치,F. 토피치
 108460,Ž. Frelih,Žiga Frelih,Goalkeeper,Slovenia,지가 프렐리흐,Ž. 프렐리흐
 348848,L. Kolar,Luka Kolar,Goalkeeper,Slovenia,루카 콜라르,L. 콜라르
-284326,Ž. Leban,Žan-Luk Leban,Goalkeeper,Slovenia,잔루크 레반,Ž. 레반
+284326,Ž. Leban,Žan-Luk Leban,Goalkeeper,Slovenia,잔-루크 레반,Ž. 레반
 2759,S. Sluga,Simon Sluga,Goalkeeper,Croatia,시몬 슬루가,S. 슬루가
 163053,Ł. Bejger,Łukasz Bejger,Defender,Poland,우카시 베이게르,Ł. 베이게르
 144730,A. Diounkou,Alpha Richard Diounkou Tecagne,Defender,Senegal,알파 디운쿠,A. 디운쿠
@@ -14268,12 +14268,12 @@
 352928,S. Figueredo,Sebastián María Figueredo Vilar del Valle,Defender,Uruguay,세바스티안 피게이레도,S. 피게이레도
 342481,T. Gobeshia,Tengo Gobeshia,Defender,Georgia,텐고 고베시아,T. 고베시아
 423227,G. Gogsadze,Giorgi Gogsadze,Midfielder,Georgia,기오르기 고그사제,G. 고그사제
-24550,J. Jinjolava,Jemali-Giorgi Jinjolava,Defender,Georgia,제말리기오르기 진졸라바,J. 진졸라바
+24550,J. Jinjolava,Jemali-Giorgi Jinjolava,Defender,Georgia,제말리-기오르기 진졸라바,J. 진졸라바
 24461,G. Kobuladze,Giorgi Kobuladze,Defender,Georgia,기오르기 코불라제,G. 코불라제
 665806,L. Mamulashvili,Luka Mamulashvili,Defender,Georgia,루카 마물라슈빌리,L. 마물라슈빌리
 112862,V. Mudrac,Victor Mudrac,Defender,Moldova,빅토르 무드라크,V. 무드라크
 1875,V. Selimović,Vahid Selimović,Defender,Luxembourg,바히드 셀리모비치,V. 셀리모비치
-163530,J. Tiboué,Jean-Marc Tiboué,Defender,Côte d'Ivoire,장마르크 티부에,J. 티부에
+163530,J. Tiboué,Jean-Marc Tiboué,Defender,Côte d'Ivoire,장-마르크 티부에,J. 티부에
 41467,I. Alhassan,Abdullahi Ibrahim Alhassan,Midfielder,Nigeria,이브라힘 알하산,I. 알하산
 619520,S. Avdoevi,Saba Avdoevi,Midfielder,Georgia,사바 아브도에비,S. 아브도에비
 410304,N. Dadiani,Nikoloz Dadiani,Midfielder,Georgia,니콜로즈 다디아니,N. 다디아니
@@ -14807,7 +14807,7 @@
 66390,L. Jawo,Lamin Jawo,Attacker,Gambia,라민 자워,L. 자워
 349987,G. Kuol,Garang Mawien Kuol,Midfielder,Australia,가랑 쿠올,G. 쿠올
 366835,M. Malenšek,Matej Malenšek,Attacker,Slovenia,마테이 말렌셰크,M. 말렌셰크
-303095,K. Milla,Kevin-Prince Milla,Attacker,Cameroon,케빈프린스 미야,K. 미야
+303095,K. Milla,Kevin-Prince Milla,Attacker,Cameroon,케빈-프린스 미야,K. 미야
 66410,A. Růsek,Antonín Růsek,Attacker,Czechia,안토닌 루세크,A. 루세크
 72075,F. Vecheta,Filip Vecheta,Attacker,Czechia,필리프 베헤타,F. 베헤타
 37599,J. Gorter,Jay Gorter,Goalkeeper,Netherlands,제이 호르터르,J. 호르터르
@@ -14900,7 +14900,7 @@
 389303,A. Cresswell,Alfie Cresswell,Defender,England,알피 크레스웰,A. 크레스웰
 449237,F. Lane,Freddie Lane,Midfielder,England,프레디 레인,F. 레인
 444508,G. McDonnell,Grady McDonnell,Midfielder,Republic of Ireland,그레이디 맥도널,G. 맥도널
-408124,T. Mulley,Trai-Varn Mulley,Midfielder,England,트라이반 머리,T. 머리
+408124,T. Mulley,Trai-Varn Mulley,Midfielder,England,트라이-반 머리,T. 머리
 144753,T. Laplacette,Tess Laplacette,Defender,France,테스 라플라세트,T. 라플라세트
 492528,J. Bi,Djiamgone Jocelin Ta Bi,Midfielder,Côte d'Ivoire,조셀린 타 비,J. 타 비
 646252,J. Angulo,Juan Riquelme Angulo,Midfielder,Ecuador,후안 리켈메 앙굴로,J.R. 앙굴로
@@ -15192,7 +15192,7 @@
 392888,C. Songa,Chipyoka Songa,Attacker,Zambia,치표카 송가,C. 송가
 281933,L. Vonić,Leonardo Vonić,Attacker,Germany,레오나르도 보니치,L. 보니치
 441512,J. Noro,Jónatas Xavier Zamith Oliveira Noro,Defender,Portugal,조나타스 노루,J. 노루
-330295,J. Gorby,Jean-Baptiste Gorby,Midfielder,France,장바티스트 고르비,J. 고르비
+330295,J. Gorby,Jean-Baptiste Gorby,Midfielder,France,장-바티스트 고르비,J. 고르비
 606182,S. Sodikov,Sayfiddin Sodikov,Midfielder,Uzbekistan,사이피딘 소디코프,S. 소디코프
 579857,J. Trovisco,João Trovisco,Midfielder,Portugal,주앙 트로비스쿠,J. 트로비스쿠
 405161,L. Furtado,Lucas Furtado dos Santos,Goalkeeper,Brazil,루카스 푸르타두,L. 푸르타두
@@ -15268,7 +15268,7 @@
 407302,M. Hamdoune,Mohamed Hamdoune,Defender,Morocco,모하메드 함둔,M. 함둔
 384394,N. Korets,Nikita Korets,Goalkeeper,Russia,니키타 코레츠,N. 코레츠
 402467,A. Eames,Albert Eames,Defender,England,앨버트 임즈,A. 임즈
-267728,M. Balikwisha,Michel-Ange Balikwisha,Attacker,Belgium,미셸앙주 발리크위샤,M. 발리크위샤
+267728,M. Balikwisha,Michel-Ange Balikwisha,Attacker,Belgium,미셸-앙주 발리크위샤,M. 발리크위샤
 339986,M. Ibrahimoglu,Mücahit Ibrahimoglu,Midfielder,Austria,뮈자히트 이브라히몰루,M. 이브라히몰루
 133391,S. Eraković,Strahinja Eraković,Defender,Serbia,스트라히냐 에라코비치,S. 에라코비치
 394,M. Mouandilmadji,Marius Mouandilmadji,Attacker,Chad,마리우스 무안딜마지,M. 무안딜마지
@@ -15352,7 +15352,7 @@
 677548,K. Erener,Kerem Erener,Forward,Turkey,케렘 에레네르,K. 에레네르
 50216,A. Dadakdeniz,Mehmet Ataberk Dadakdeniz,Goalkeeper,Türkiye,아타베르크 다다크데니즈,A. 다다크데니즈
 359365,E. Sarıkaya,Efe Sarıkaya,Defender,Türkiye,에페 사르카야,E. 사르카야
-451178,V. Gidado,Victor Ntino-Emo Gidado,Midfielder,Nigeria,빅토르 은티노에모 기다도,V. 기다도
+451178,V. Gidado,Victor Ntino-Emo Gidado,Midfielder,Nigeria,빅토르 은티노-에모 기다도,V. 기다도
 677563,K. Gumus,Kadir Gümüş,Forward,Turkey,카디르 귀뮈쉬,K. 귀뮈쉬
 522647,A. Kalın,Ali Osman Kalın,Attacker,Türkiye,알리 오스만 칼른,A. 칼른
 625854,Y. Girisen,Yakup Girişen,Goalkeeper,Türkiye,야쿠프 기리셴,Y. 기리셴
@@ -15915,7 +15915,7 @@
 2824,N. Maksimović,Nemanja Maksimović,Midfielder,Serbia,네마냐 막시모비치,N. 막시모비치
 395040,G. Ilenikhena,George Ilenikhena,Forward,France,조지 일레니케나,G. 일레니케나
 2814,P. Rajković,Predrag Rajković,Goalkeeper,Serbia,프레드라그 라이코비치,P. 라이코비치
-371910,J. Šimić,Jan-Carlo Šimić,Defender,Serbia,얀카를로 시미치,J. 시미치
+371910,J. Šimić,Jan-Carlo Šimić,Defender,Serbia,얀-카를로 시미치,J. 시미치
 381,D. Pereira,Danilo Luís Hélio Pereira,Defender,Portugal,다닐루 페레이라,D. 페레이라
 244,S. Bergwijn,Steven Bergwijn,Midfielder,Netherlands,스티븐 베르흐베인,S. 베르흐베인
 300,G. Wijnaldum,Georginio Wijnaldum,Midfielder,Netherlands,조르지뇨 베이날둠,G. 베이날둠
@@ -15925,7 +15925,7 @@
 912,Neto,Norberto Murara Neto,Goalkeeper,Brazil,네투,네투
 560932,G. Milla,Germain Milla,Defender,Cameroon,제르맹 미야,G. 미야
 668,N. Fekir,Nabil Fekir,Midfielder,Algeria,나빌 페키르,N. 페키르
-113,G. Nkoudou,Georges-Kévin Nkoudou,Midfielder,Cameroon,조르주케빈 은쿠두,G. 은쿠두
+113,G. Nkoudou,Georges-Kévin Nkoudou,Midfielder,Cameroon,조르주-케빈 은쿠두,G. 은쿠두
 401395,Ji M.K.,Ji Min-Kyu,Forward,Korea Republic,지민규,지민규
 166839,A. Balakhonov,Aleksandr Balakhonov,Midfielder,Russia,알렉산드르 발라호노프,A. 발라호노프
 417860,A. Fall,Abdou Aziz Fall,Midfielder,Senegal,압두 아지즈 폴,A. 폴
@@ -15968,3 +15968,466 @@
 226761,P. Nwadike,Patrick Nwadike,Defender,Haiti,파트릭 은와디케,P. 은와디케
 371083,F. Cicéron,Fernando Cicéron,Defender,Haiti,페르난도 시세롱,F. 시세롱
 243817,F. Dulysse,François André Dulysse,Defender,Haiti,프랑수아 뒬리스,F. 뒬리스
+135842,S. Alexandropoulos,Sotirios Alexandropoulos,Midfielder,Greece,소티리스 알렉산드로풀로스,S. 알렉산드로풀로스
+124313,A. Clarke,Akel Clarke,Goalkeeper,Guyana,아켈 클라크,A. 클라크
+684229,E. Lewis,Emmanuel Lewis,Goalkeeper,Guyana,이매뉴얼 루이스,E. 루이스
+78474,Q. Roberts,Quillan Roberts,Goalkeeper,Guyana,퀼리안 로버츠,Q. 로버츠
+276127,I. Barker,Imani Barker,Defender,Guyana,이마니 바커,I. 바커
+18523,L. Gordon,Liam Spencer Gordon,Defender,Guyana,리엄 고든,Li. 고든
+554337,J. Jones,Jalen Jones,Defender,Guyana,제일런 존스,Ja. 존스
+586878,K. Paul,Kvist Paul,Defender,Guyana,크비스트 폴,K. 폴
+620341,N. Barrow,Neron Barrow,Attacker,Guyana,네런 배로,N. 배로
+18535,E. Bonds,Elliott Michael Bonds,Midfielder,Guyana,엘리엇 본즈,E. 본즈
+82794,N. Ferguson,Nathan James Decalvia Ferguson,Midfielder,Guyana,네이선 퍼거슨,N. 퍼거슨
+124308,C. Kellman,Curtez Dominic Kellman,Midfielder,Guyana,커테즈 켈먼,Cu. 켈먼
+574209,D. Niles,Darron Niles,Midfielder,Guyana,대런 나일스,D. 나일스
+214261,R. Ritch,Raushan Odelis Ritch,Midfielder,Guyana,라우샨 리치,R. 리치
+683478,S. Austin,Solomon Austin,Midfielder,Guyana,솔로몬 오스틴,S. 오스틴
+124309,K. Benjamin,Kelsey The First Benjamin,Midfielder,Guyana,케슬리 벤자민,K. 벤자민
+390177,E. George,Enoch George,Attacker,Guyana,이녹 조지,E. 조지
+309313,O. Glasgow,Omari Nkosi Matthew Glasgow,Midfielder,Guyana,오마리 글래스고,O. 글래스고
+20204,D. Moore,Deon Ryan Moore,Attacker,Guyana,디온 무어,D. 무어
+643432,B. Wharton,Bryan Wharton,Attacker,Guyana,브라이언 워턴,B. 워턴
+565713,Y. Hodelín,Yurdy David Hodelín Ramírez,Goalkeeper,Cuba,유리 오델린,Y. 오델린
+614005,I. Morgado,Ismel de Jesús Morgado Batista,Goalkeeper,Cuba,이스멜 모르가도,I. 모르가도
+565718,Y. Zayas,Yurixander Zayas Carrillo,Goalkeeper,Cuba,유리산데르 사야스,Y. 사야스
+565714,E. Casanova,Elvis Casanova,Defender,Cuba,엘비스 카사노바,E. 카사노바
+652492,A. Delgado,Alejandro Delgado Blanco,Defender,Cuba,알레한드로 델가도,A. 델가도
+565715,L. Mena,Leandro Rafael Mena Fernández,Defender,Cuba,레안드로 메나,L. 메나
+565679,K. Pérez,Karel Pérez Mendoza,Defender,Cuba,카렐 페레스,Ka. 페레스
+684243,D. Reyes,Dayron David Reyes García,Defender,Cuba,다이론 레예스,Da. 레예스
+669888,D. Borrell,Deiby Lázaro Borrell Arrozarena,Midfielder,Cuba,데이비 보렐,D. 보렐
+475628,M. Camejo,Michael Camejo Ojeda,Attacker,Cuba,마이클 카메호,M. 카메호
+554573,M. Campo,Marcos Antonio Campo Surén,Midfielder,Cuba,마르코스 캄포스,M. 캄포스
+488008,D. Catasus,Diego Elías Catasus Lazcano,Midfielder,Cuba,디에고 카타수스,D. 카타수스
+122546,K. Espino,Karel Aldair Espino Contreras,Midfielder,Cuba,카렐 에스피노,K. 에스피노
+614057,P. Bravo,Pedro Bravo Soto,Midfielder,Cuba,페드로 브라보,Pe. 브라보
+309281,Y. Pérez,Yunior Yuri Pérez Pérez,Midfielder,Cuba,유니오르 페레스,Y. 페레스
+606278,D. Reyes,Dairon Reyes,Midfielder,Cuba,다이론 레예스,Da. 레예스
+554583,M. Vega,Maikol Vega,Midfielder,Cuba,마이콜 베가,M. 베가
+400144,D. Díaz,Daniel Rafael Díaz Quiala,Attacker,Cuba,다니엘 디아스,Da. 디아스
+309282,Y. Matos,Yasniel Matos Rodríguez,Attacker,Cuba,야스니엘 마토스,Y. 마토스
+641858,E. Nebreda,Eloy Nebreda,Attacker,Cuba,엘로이 나브레다,E. 나브레다
+123624,L. Paradela,Luis Javier Paradela Díaz,Attacker,Cuba,루이스 파라델라,L. 파라델라
+554582,D. Reinoso,Didier Reinoso,Attacker,Cuba,디디에르 레이노소,D. 레이노소
+153682,V. Barclett,Vino Shervin Barclett,Goalkeeper,St. Lucia,비노 바클렛,V. 바클렛
+596155,D. Donaie,Darren Donaie,Goalkeeper,St. Lucia,데런 도네이,D. 도네이
+620449,D. St. Prix,Devone St. Prix,Goalkeeper,St. Lucia,데본 세인트프릭스,D. 세인트프릭스
+153684,M. Doxilly,Melvin Doxilly,Defender,St. Lucia,멜빈 독실리,M. 독실리
+79737,K. Frederick,Kurt Michael Frederick,Defender,St. Lucia,커트 프레데릭,K. 프레데릭
+684230,A. Hippolyte,Alfred Hippolyte,Defender,St. Lucia,알프레드 히폴리티,A. 히폴리티
+684231,A. Louis,Ajani Louis,Defender,St. Lucia,아자니 루이스,Aj. 루이스
+400336,A. Jude-Boyd,Arkell Jude-Boyd,Defender,St. Lucia,아켈 주드보이드,A. 주드-보이드
+651079,D. Lionel,Doneal Lionel,Defender,St. Lucia,도닐 리오넬,D. 리오넬
+20364,T. Thomas,Terell Mondasia Thomas,Defender,St. Lucia,테럴 토마스,Te. 토마스
+399044,D. Augustin,Djal Augustin,Midfielder,St. Lucia,잘 어구스틴,D. 어구스틴
+684232,D. Edward,Dervaj Edward,Midfielder,St. Lucia,더바지 에드워드,D. 에드워드
+26404,C. Elva,Caniggia Ginola Elva,Attacker,St. Lucia,카니자 엘바,C. 엘바
+620262,S. Nelson,Shaquan Nelson,Midfielder,St. Lucia,샤콴 넬슨,S. 넬슨
+153690,G. President,Gregson Rachid Kasdan President,Midfielder,St. Lucia,그레그슨 프레지던트,G. 프레지던트
+620261,B. Sandiford,Brandon Sandiford,Midfielder,St. Lucia,브랜던 샌디퍼드,B. 샌디퍼드
+684233,J. Similien,Jason Similien,Midfielder,St. Lucia,제이슨 시밀리언,J. 시밀리언
+620450,M. St. Romain,Mervin St. Romain,Attacker,St. Lucia,머빈 세인트로메인,M. 세인트로메인
+599473,S. Byron,Shevon Byron,Attacker,St. Lucia,셰본 바이런,S. 바이런
+584441,K. Caull,Kegan Caull,Attacker,St. Lucia,키건 콜,K. 콜
+684234,B. Edward,Baggio Edward,Attacker,St. Lucia,바조 에드워드,B. 에드워드
+153693,L. Joseph,Lester Joseph,Midfielder,St. Lucia,레스터 조세프,Le. 조세프
+684235,Y. Noel,Yanic Noel,Attacker,St. Lucia,야닉 노엘,Y. 노엘
+684236,G. Reggie,Garvin Reggie,Attacker,St. Lucia,가빈 레기,G. 레기
+168174,L. Christopher,Lemus Christopher,Goalkeeper,St. Vincent and the Grenadines,리머스 크리스토퍼,L. 크리스토퍼
+612520,G. Davis,Garwin Davis,Goalkeeper,St. Vincent and the Grenadines,가윈 데이비스,G. 데이비스
+684226,A. Lewis,Anthony Lewis,Goalkeeper,St. Vincent and the Grenadines,앤서니 루이스,An. 루이스
+684227,J. Barter,Joseph Barter,Defender,St. Vincent and the Grenadines,조세프 바터,J. 바터
+309374,N. Charles,Nigel Jahvon Jahvin Charles,Defender,St. Vincent and the Grenadines,나이젤 찰스,N. 찰스
+154764,T. Marshall,Tristan Kendal Marshall,Defender,St. Vincent and the Grenadines,트리스탄 마셜,T. 마셜
+602714,A. Solomon,Azinho Solomon,Attacker,St. Vincent and the Grenadines,아지뇨 솔로몬,A. 솔로몬
+612521,D. Thomas,Dimitri Thomas,Defender,St. Vincent and the Grenadines,디미트리 토마스,D. 토마스
+612525,K. Joseph,Kennijah Joseph,Midfielder,St. Vincent and the Grenadines,케나이자 조세프,K. 조세프
+612544,M. Joseph,Micah Joseph,Midfielder,St. Vincent and the Grenadines,마이카 조세프,Mi. 조세프
+540645,S. Phillips,Shemron Phillips,Attacker,St. Vincent and the Grenadines,솀론 필립스,S. 필립스
+583796,J. Ragguette,Jordan Ragguette,Attacker,St. Vincent and the Grenadines,조던 라구에트,J. 라구에트
+612524,D. Spring,Diel Spring,Midfielder,St. Vincent and the Grenadines,딜 스프링,D. 스프링
+83331,C. Stewart,Cornelius Ezekiel Stewart,Attacker,St. Vincent and the Grenadines,코르넬리우스 스튜어트,C. 스튜어트
+103405,O. Anderson,Oalex Anderson,Attacker,St. Vincent and the Grenadines,올렉스 앤더슨,Oa. 앤더슨
+612538,B. Richards,Bishon Richards,Midfielder,St. Vincent and the Grenadines,비숀 리처즈,B. 리처즈
+684228,C. Durrant-Barbour,Cori Durrant-Barbour,Defender,St. Vincent and the Grenadines,코리 듀런트바버,C. 듀런트-바버
+612429,K. Franklyn,Kirtney Franklyn,Defender,St. Vincent and the Grenadines,커트니 프랭클린,Ki. 프랭클린
+140690,M. Stewart,Malcolm Stewart,Attacker,St. Vincent and the Grenadines,말콤 스튜어트,M. 스튜어트
+64477,L. Morán,Luis José Morán Varela,Goalkeeper,Guatemala,루이스 모란,L. 모란
+145948,K. Navarro,Kénderson Alessandro Navarro Hernández,Goalkeeper,Guatemala,켄데르손 나바로,K. 나바로
+64485,J. Ardón,José Agustín Ardón Castellanos,Defender,Guatemala,호세 아르돈,J. 아르돈
+133147,C. Calderón,César Raúl Calderón Hernández,Defender,Guatemala,세사르 칼데론,C. 칼데론
+64535,C. Estrada,Carlos Salvador Pablo Renato Estrada Santos,Defender,Guatemala,카를로스 에스트라다,C. 에스트라다
+286965,J. Franco,Jonathan Francisco Franco González,Midfielder,Guatemala,호나탄 프랑코,J. 프랑코
+575582,M. Hernández,Marcelo Adrián Hernández de León,Defender,Guatemala,마르셀로 에르난데스,Ma. 에르난데스
+64865,J. Morales,José Alfredo Morales Concuá,Defender,Guatemala,호세 모랄레스,Jo. 모랄레스
+64483,J. Pinto,José Carlos Pinto Samayoa,Defender,Guatemala,호세 핀토,J. 핀토
+664314,A. Recinos,Arian Recinos,Defender,Guatemala,아리안 레시노스,A. 레시노스
+64627,K. Ruiz,Kevin Emanuel Ruiz García,Defender,Guatemala,케빈 루이스,K. 루이스
+64540,N. Samayoa,Nicolás Samayoa Pacheco,Defender,Guatemala,니콜라스 사마요아,N. 사마요아
+102554,A. Yanes,Allen José Yanes Pinto,Defender,Guatemala,알렌 야네스,A. 야네스
+64650,J. Aparicio,Jorge Eduardo Aparicio Grijalva,Midfielder,Guatemala,호르헤 아파리시오,J. 아파리시오
+647325,N. Cabrera,Néstor Cabrera,Midfielder,Guatemala,네스토르 카브레라,N. 카브레라
+64478,Ó. Castellanos,Óscar Antonio Castellanos Santos,Midfielder,Guatemala,오스카르 카스테야노스,Ó. 카스테야노스
+575288,A. López,Antonio López,Midfielder,Guatemala,안토니오 로페스,An. 로페스
+64583,J. Méndez,John Roberth Méndez Sánchez,Midfielder,Guatemala,존 멘데스,Jo. 멘데스
+127733,K. Ramírez,Kevin Estuardo Ramírez Siguenza,Midfielder,Guatemala,케빈 라미레스,Ke. 라미레스
+64555,S. Robles,Stheven Adán Robles Ruiz,Midfielder,Guatemala,스테벤 로블레스,S. 로블레스
+64592,J. Rosales,José Mario Rosales Marroquín,Midfielder,Guatemala,호세 로살레스,Jo. 로살레스
+64558,R. Saravia,Rodrigo Saravia Samayoa,Midfielder,Guatemala,로드리고 사라비아,Ro. 사라비아
+364673,J. Bantes,Jefry Leonardo Bantes Rodríguez,Attacker,Guatemala,제프리 반테스,J. 반테스
+575503,J. Bolaños,José Bolaños,Attacker,Guatemala,호세 볼라뇨스,J. 볼라뇨스
+575569,W. Fajardo,William Fajardo,Attacker,Guatemala,윌리엄 파하르도,W. 파하르도
+325795,E. Lemus,Erick Diego Alejandro Lemus De Paz,Attacker,Guatemala,에리크 레무스,E. 레무스
+181885,D. Lom,Darwin Gregorio Lom Moscoso,Attacker,Guatemala,다윈 롬,D. 롬
+552333,D. Méndez,Daniel Méndez,Attacker,Guatemala,다니엘 멘데스,D. 멘데스
+669730,H. Morales,Héctor Morales,Attacker,Guatemala,엑토르 모랄레스,H. 모랄레스
+346510,R. Muñoz,Rudy Josué Muñoz Boteo,Attacker,Guatemala,루디 무뇨스,R. 무뇨스
+319420,A. Ordóñez,Arquímides Rafael Zacarías Ordóñez,Attacker,Guatemala,아르키미데스 오르도녜스,A. 오르도녜스
+36188,R. Rubín,Rubio Yovani Méndez Rubín,Attacker,Guatemala,루비오 루빈,R. 루빈
+64439,Ó. Santis,Óscar Alexander Santis Cayax,Attacker,Guatemala,오스카르 산티스,Ó. 산티스
+195844,C. Boyce-Clarke,Coniah Chronicles Boyce-Clarke,Goalkeeper,Jamaica,코나이아 보이스클라크,C. 보이스-클라크
+153436,T. Chambers,Tafari Hiziya Chambers,Goalkeeper,Jamaica,타파리 체임버스,T. 체임버스
+321397,S. Davis,Shaquan Davis,Goalkeeper,Jamaica,샤콴 데이비스,S. 데이비스
+542465,J. Grant,Joshua Grant,Goalkeeper,Jamaica,조슈아 그랜트,J. 그랜트
+128288,D. Hall,Denzel Hall,Defender,Jamaica,덴젤 홀,D. 홀
+319177,J. Laing,Jeovanni Laing,Defender,Jamaica,지오바니 레잉,J. 레잉
+588435,D. Plunkett,Dante Plunkett,Midfielder,Jamaica,단테 플렁킷,D. 플렁킷
+380654,O. Samuels-Smith,Odin Samuels-Smith,Defender,Jamaica,오딘 새뮤얼스스미스,O. 새뮤얼스-스미스
+321874,C. Ainsworth,Christopher Jowell Ainsworth,Defender,Jamaica,크리스토퍼 에인스워스,C. 에인스워스
+32368,D. Atkinson,Dwayne Atkinson,Attacker,Jamaica,드웨인 앳킨슨,D. 앳킨슨
+284468,C. Clarke,Courtney Clarke,Midfielder,Jamaica,코트니 클라크,Co. 클라크
+284530,B. Cover,Brandon Ashley Cover,Defender,Jamaica,브랜던 커버,B. 커버
+412789,N. Fuller,Nickalia Fuller,Attacker,Jamaica,니칼리아 풀러,N. 풀러
+73855,R. Howell,Ramone Howell,Midfielder,Jamaica,라몬 하월,R. 하월
+171603,K. Bennett,Khori Bennett,Attacker,Jamaica,코리 베넷,K. 베넷
+290721,D. Brown,Dajaune Brown,Attacker,Jamaica,다존 브라운,D. 브라운
+351939,W. Brown,Warner Brown,Attacker,Jamaica,워너 브라운,W. 브라운
+399054,K. Dixon,Kaheim Dixon,Attacker,Jamaica,카헤임 딕슨,K. 딕슨
+540656,R. Edwards,Raheem Edwards,Attacker,Jamaica,라힘 에드워즈,Ra. 에드워즈
+540623,N. Ellis,Nickyle Ellis,Attacker,Jamaica,니카일 엘리스,N. 엘리스
+540624,T. Grant,Tajay Grant,Attacker,Jamaica,타제이 그랜트,T. 그랜트
+32355,D. Green,Daniel Michael Green,Midfielder,Jamaica,다니엘 그린,D. 그린
+653685,J. Lyle,Jamone Lyle,Attacker,Jamaica,자몬 라일,J. 라일
+674997,P. Espinal,Pedro Espinal,Goalkeeper,Dominican Republic,페드로 에스피날,P. 에스피날
+664252,E. Frías,Edwin Frías,Goalkeeper,Dominican Republic,에드윈 프리아스,E. 프리아스
+586608,W. Geraldo,Wilkins Gabriel Geraldo Bidó,Goalkeeper,Dominican Republic,윌킨스 게랄도,W. 게랄도
+575276,M. Lloyd,Miguel Starling Lloyd Troncoso,Goalkeeper,Dominican Republic,미겔 로이드,M. 로이드
+337506,B. Ademán,Brayan Ademán Ruiz,Defender,Dominican Republic,브라얀 아데만,B. 아데만
+364823,I. Boatwright,Israel Ramón Boatwright de la Cruz,Defender,Dominican Republic,이스라엘 보트라이트,I. 보트라이트
+541032,Danco,César Manuel García Peralta,Defender,Dominican Republic,당코,당코
+413231,N. Dollenmayer,Noah Dollenmayer,Defender,Dominican Republic,노아 돌렌마이어,N. 돌렌마이어
+138817,J. Familia-Castillo,Juan Carlos Familia-Castillo,Defender,Dominican Republic,후안 파밀리아카스티요,J. 파밀리아-카스티요
+685553,M. Jerez,Maximiliano Jerez,Defender,Dominican Republic,막시밀리아노 헤레스,M. 헤레스
+599540,A. López,Alejandro López,Defender,Dominican Republic,알레한드로 로페스,Al. 로페스
+188028,B. López,Brian López Nina,Defender,Dominican Republic,브라이언 로페스,Br. 로페스
+181437,B. Núñez,Benjamín Rafael Núñez Rodríguez,Defender,Dominican Republic,벤지 누녜스,B. 누녜스
+330438,E. Pujol,Edgar Climent Pujol Portorreal,Defender,Dominican Republic,에드가르 푸홀,Ed. 푸홀
+313196,J. Urbáez,João Andrés Urbáez Gómez,Defender,Dominican Republic,주앙 우르바에스,J. 우르바에스
+179051,L. de Lucas,Luiyi Ramón de Lucas Pérez,Defender,Dominican Republic,루이이 데 루카스,L. 데 루카스
+371751,Y. Álvarez,Yordy Álvarez,Attacker,Dominican Republic,요르디 알바레스,Yo. 알바레스
+640827,J. Báez,Jeremy Báez,Defender,Dominican Republic,제레미 바에스,Je. 바에스
+408027,L. Bretón,Lucas Bretón Salcedo,Midfielder,Dominican Republic,루카스 브레톤,L. 브레톤
+582531,D. Flores,Daniel Flores,Midfielder,Dominican Republic,다니엘 플로레스,Da. 플로레스
+554532,G. Lavergne,Gerard Lavergne,Midfielder,Dominican Republic,제라르 라베르뉴,G. 라베르뉴
+123546,J. López,Jean Carlos López Moscoso,Midfielder,Dominican Republic,장 카를로스 로페스,Je. 로페스
+24966,H. Mörschel,Heinz Robert Mörschel,Midfielder,Dominican Republic,하인츠 뫼르셸,H. 뫼르셸
+564003,A. Ovalle,Alessandro Ovalle Santos,Defender,Dominican Republic,알레산드로 오바예,A. 오바예
+575278,J. Roces,Javier Roces,Midfielder,Dominican Republic,하비에르 로세스,J. 로세스
+266225,E. Azcona,Edison Alexander Azcona Vélez,Attacker,Dominican Republic,에디손 아스코나,E. 아스코나
+371740,A. Gómez,Anyelo Gómez,Midfielder,Dominican Republic,아니엘로 고메스,An. 고메스
+123853,E. Japa,Erick Odali Paniagua Japa,Attacker,Dominican Republic,에리크 하파,E. 하파
+599501,A. García,Adrián García,Attacker,Dominican Republic,아드리안 가르시아,Ad. 가르시아
+575279,L. Meneses,Luis Meneses,Attacker,Dominican Republic,루이스 메네세스,L. 메네세스
+270516,P. Federico,Peter Federico González Carmona,Attacker,Dominican Republic,페테르 페데리코,P. 페데리코
+187534,J. Pineda,Juan Carlos Pineda Torres,Attacker,Dominican Republic,후앙카 피네다,J. 피네다
+214013,D. Romero,Dorny Alexander Romero Chalas,Attacker,Dominican Republic,도르니 로메로,Do. 로메로
+678791,Y. Boerleider,Yannick Boerleider,Goalkeeper,Suriname,야닉 부를레이더르,Y. 부를레이더르
+575293,J. Fonkel,Jonathan Fonkel,Goalkeeper,Suriname,조너선 퐁컬,J. 퐁컬
+38733,N. Bakboord,Navajo Marcelino Bakboord,Defender,Suriname,나바호 박보르트,N. 박보르트
+376762,J. Pinas,Jaden Pinas,Defender,Suriname,제이든 피나스,J. 피나스
+93084,D. Klas,Dhoraso Moreo Klas,Midfielder,Suriname,도라소 클라스,D. 클라스
+399875,J. Turfkruier,Jayden Turfkruier,Defender,Suriname,제이든 튀르프크라위어르,J. 튀르프크라위어르
+159350,D. Cleonise,Denilho Cleonise,Attacker,Suriname,데닐료 클레오니서,D. 클레오니서
+237133,D. Daniels,Djenairo Gillian Noell Daniels,Attacker,Suriname,제나이로 다니엘스,D. 다니엘스
+339167,D. Garden,David Garden,Attacker,Suriname,데이비드 가든,D. 가든
+38755,C. Nunnely,Ché Nunnely,Attacker,Suriname,셰 뉘넬리,C. 뉘넬리
+297901,A. Madríz,Abraham Madríz Beaulieu,Goalkeeper,Costa Rica,아브라함 마드리스,A. 마드리스
+324773,B. Mora,Bayron Gabriel Mora Montenegro,Goalkeeper,Costa Rica,바이론 모라,B. 모라
+731,K. Navas,Keylor Antonio Navas Gamboa,Goalkeeper,Costa Rica,케일러 나바스,K. 나바스
+79696,D. Araya,Darril Yorel Araya Samuels,Midfielder,Costa Rica,다릴 아라야,D. 아라야
+194757,J. Azofeifa,Jorkaeff Mauricio Azofeifa Rivas,Defender,Costa Rica,조르카에프 아소페이파,J. 아소페이파
+128206,C. Barahona,Carlos Luis Barahona Jiménez,Defender,Costa Rica,카를로스 바라오나,C. 바라오나
+2830,F. Calvo,Francisco Javier Calvo Quesada,Defender,Costa Rica,프란시스코 칼보,F. 칼보
+8720,A. Gamboa,Alexis Yohaslin Gamboa Rojas,Defender,Costa Rica,알렉시스 감보아,A. 감보아
+289297,S. Johnson,Shawn Johnson Edwards,Defender,Costa Rica,숀 존슨,Sh. 존슨
+14104,F. Faerrón,Fernán José Faerrón Tristán,Defender,Costa Rica,페르난 파에론,F. 파에론
+2834,R. Matarrita,Ronald Alberto Matarrita Ulate,Midfielder,Costa Rica,로날드 마타리타,R. 마타리타
+14108,D. Mesén,Diego Armando Mesén Calvo,Defender,Costa Rica,디에고 메센,D. 메센
+126654,Y. Molina,Yeison Molina Ruiz,Defender,Costa Rica,예이손 몰리나,Y. 몰리나
+50758,J. Mora,Joseph Martín Mora Cortéz,Defender,Costa Rica,조세프 모라,J. 모라
+295228,J. Peraza,Joseth Gael Peraza Serrano,Defender,Costa Rica,호세트 페라사,J. 페라사
+270487,H. Quirós,Haxzel Quirós Cruz,Midfielder,Costa Rica,악셀 키로스,H. 키로스
+352348,J. Ruíz,John Paul Ruíz Guadamúz,Defender,Costa Rica,혼 루이스,Jo. 루이스
+13860,A. Salazar,Aarón Salazar Arias,Midfielder,Costa Rica,아론 살라사르,Aa. 살라사르
+435563,F. Samadian,Farbod Samadian Khatami,Defender,Costa Rica,파르보드 사마디안,F. 사마디안
+599463,Y. Sosa,Yerlan Andrés Sosa Chavarría,Defender,Costa Rica,예를란 소사,Y. 소사
+352350,G. Taylor,Gerald Gisjiel Taylor Dosman,Defender,Costa Rica,헤랄드 테일러,G. 테일러
+2836,J. Vargas,Juan Pablo Vargas Campos,Defender,Costa Rica,후안 파블로 바르가스,J. 바르가스
+201749,S. Acuña,Sebastián Acuña Murillo,Midfielder,Costa Rica,세바스티안 아쿠냐,S. 아쿠냐
+2840,C. Borges,Celso Borges Mora,Midfielder,Costa Rica,셀소 보르헤스,C. 보르헤스
+163836,L. Flores,Luis Alejandro Flores Cordero,Midfielder,Costa Rica,루이스 플로레스,L. 플로레스
+64622,G. Leiva,Gabriel Fernando Leiva Rojas,Midfielder,Costa Rica,가브리엘 레이바,G. 레이바
+14106,D. López,Douglas Andrey López Araya,Midfielder,Costa Rica,더글라스 로페스,Do. 로페스
+541184,G. Morera,Gian Mauro Morera,Midfielder,Costa Rica,히안 마우로 모레라,G. 모레라
+79686,A. Murillo,Aaron Gerardo Murillo Fonseca,Midfielder,Costa Rica,아론 무리요,Aa. 무리요
+13977,C. Núñez,Cristopher Antonio Núñez González,Midfielder,Costa Rica,크리스토페르 누녜스,C. 누녜스
+501207,S. Padilla,Sebastián Padilla López,Midfielder,Costa Rica,세바스티안 파디야,S. 파디야
+14174,R. Wilson,Roan Roberto Wilson Gordon,Midfielder,Costa Rica,로안 윌슨,R. 윌슨
+2846,M. George,Mayron Antonio George Clayton,Attacker,Costa Rica,마이론 조지,M. 조지
+375012,A. Hernández,Anthony William Hernández González,Attacker,Costa Rica,안토니 에르난데스,An. 에르난데스
+14116,J. Méndez,Erson Josimar Méndez James,Attacker,Costa Rica,호시마르 멘데스,Jo. 멘데스
+407486,C. Montero,Claudio Josué Montero Alvarado,Midfielder,Costa Rica,클라우디오 몬테로,C. 몬테로
+333637,D. Rodríguez,Doryan Jovanny Rodríguez Soto,Attacker,Costa Rica,도리안 로드리게스,Do. 로드리게스
+71123,O. Sinclair,Orlando Alexis Sinclair Hernández,Attacker,Costa Rica,올란도 싱클레어,O. 싱클레어
+13863,A. Soto,Andrey Josué Soto Ruíz,Midfielder,Costa Rica,안드레이 소토,A. 소토
+13952,G. Torres,Gerson Torres Barrantes,Midfielder,Costa Rica,헤르손 토레스,G. 토레스
+577082,E. Facussé,Enrique Facussé,Goalkeeper,Honduras,엔리케 파쿠세,E. 파쿠세
+27527,A. Güity,Alex Naid Güity Barrios,Goalkeeper,Honduras,알렉스 구이티,A. 구이티
+27528,E. Menjívar,Edrick Eduardo Menjívar Jonhnson,Goalkeeper,Honduras,에드리크 멘히바르,E. 멘히바르
+27572,L. Ortiz,Luis Enrique Ortiz Hernández,Goalkeeper,Honduras,루이스 오르티스,Lu. 오르티스
+284091,J. Aguilera,José David Aguilera Canales,Attacker,Honduras,호세 아길레라,J. 아길레라
+636862,C. Bennett,Clinton Bennett,Defender,Honduras,클린턴 베네트,C. 베네트
+577769,C. Canales,Cristián Canales,Defender,Honduras,크리스티안 카날레스,C. 카날레스
+577880,K. Güity,Kevin Güity,Defender,Honduras,케빈 구이티,K. 구이티
+693445,K. Gyamfi,Kevin Gyamfi,Defender,Honduras,켈빈 잠피,K. 잠피
+27607,C. Meléndez,Cristopher Aarón Meléndez Suazo,Defender,Honduras,크리스토페르 멜렌데스,C. 멜렌데스
+371001,D. Mencía,Darlin Josué Mencía Hernández,Defender,Honduras,다를린 멘시아,D. 멘시아
+614448,K. Pérez,Kevin Pérez,Defender,Honduras,케빈 페레스,Ke. 페레스
+430950,J. Portillo,Jhen Clever Portillo Portillo,Defender,Honduras,젠 포르티요,Jh. 포르티요
+405743,G. Sacaza,Giancarlos Sacaza Murillo,Defender,Honduras,잔카를로 사카사,G. 사카사
+637540,V. Vandenbroucke,Victor Vandenbroucke,Defender,Honduras,빅토르 판덴브루커,V. 판덴브루커
+127524,L. Vega,Luis Fernando Vega Villacorta,Defender,Honduras,루이스 베가,L. 베가
+27537,J. Álvarez,Jorge Daniel Álvarez Rodas,Midfielder,Honduras,호르헤 알바레스,Jo. 알바레스
+27539,D. Flores,Deybi Aldair Flores Flores,Midfielder,Honduras,데이비 플로레스,De. 플로레스
+693443,S. Martínez,Santos Natanael Martínez Agurcia,Defender,Honduras,산토스 마르티네스,Sa. 마르티네스
+693444,D. Matute,Diego Matute,Midfielder,Honduras,디에고 마투테,D. 마투테
+407517,R. Osorto,Roberto Antonio Osorto Sánchez,Midfielder,Honduras,로베르토 오소르토,R. 오소르토
+27544,A. Reyes,José Alejandro Reyes Cerna,Midfielder,Honduras,알레한드로 레예스,A. 레예스
+27545,E. Rodríguez,Edwin Alexander Rodríguez Castillo,Attacker,Honduras,에드윈 로드리게스,E. 로드리게스
+41659,J. Rubio Toro,Jonathan Josué Rubio Toro,Midfielder,Honduras,호나탄 루비오 토로,J. 루비오-토로
+577828,M. Arana,Mike Arana,Attacker,Honduras,마이크 아라나,Mi. 아라나
+344514,E. Arzú,Exon Saturnino Arzú Suazo,Attacker,Honduras,엑손 아르수,E. 아르수
+27550,J. Benguché,Jorge Renán Benguché Ramírez,Attacker,Honduras,호르헤 벵구체,J. 벵구체
+27585,J. Miranda,Jeffry Eyeri Miranda Miguel,Attacker,Honduras,제프리 미란다,Je. 미란다
+577352,E. Puerto,Erick Puerto,Attacker,Honduras,에리크 푸에르토,Er. 푸에르토
+550936,B. Róchez,Bryan Róchez,Attacker,Honduras,브리안 로체스,B. 로체스
+417104,A. Vargas,Alenis Vargas,Attacker,Honduras,알레니스 바르가스,A. 바르가스
+577717,N. Aristizábal,Nicolás Aristizábal,Goalkeeper,Puerto Rico,니콜라스 아리스티사발,N. 아리스티사발
+577716,S. Cutler,Sebastián Cutler de Jesús,Goalkeeper,Puerto Rico,세바스티안 커틀러,S. 커틀러
+612425,A. Briscoe,Aurie Echevarría Briscoe,Goalkeeper,Puerto Rico,오리 브리스코,A. 브리스코
+543424,J. Serrano,Joel Serrano,Goalkeeper,Puerto Rico,호엘 세라노,Jo. 세라노
+141117,G. Calderón,Giovanni Dwigh Calderón Chaparro,Defender,Puerto Rico,지오 칼데론,G. 칼데론
+297927,N. Cardona,Nicolás Javier Cardona Ruiz,Defender,Puerto Rico,니콜라스 카르도나,N. 카르도나
+589566,A. Mercado,Ángel Mercado,Defender,Puerto Rico,앙헬 메르카도,A. 메르카도
+577146,S. Paris,Sidney Paris,Defender,Puerto Rico,시드니 파리스,S. 파리스
+620404,A. Rosario,Adrián Rosario,Defender,Puerto Rico,아드리안 로사리오,Ad. 로사리오
+532498,D. Rossi,Diego Rossi,Defender,Puerto Rico,디에고 로시,D. 로시
+543323,C. Stretch,Callum Stretch,Defender,Puerto Rico,칼럼 스트레치,C. 스트레치
+543276,R. Sulia,Rodolfo Sulia,Defender,Puerto Rico,로돌포 술리아,R. 술리아
+369129,R. Ydrach,Roberto Luis Ydrach,Defender,Puerto Rico,로베르토 이드라크,R. 이드라크
+637892,J. Felgueroso,Jaime Álvarez Felgueroso,Midfielder,Puerto Rico,하이메 펠게로소,J. 펠게로소
+577719,N. Antonetti,Ignacio Antonetti López,Midfielder,Puerto Rico,나초 안토네티,N. 안토네티
+647029,A. Armas,Aleksei Armas,Midfielder,Puerto Rico,알렉세이 아르마스,A. 아르마스
+408151,I. Charles,Ian Howard Joshep Charles,Midfielder,Puerto Rico,이언 찰스,I. 찰스
+585369,A. Cutler,André Cutler,Defender,Puerto Rico,안드레 커틀러,A. 커틀러
+540725,G. Díaz,Gerald Díaz,Midfielder,Puerto Rico,제랄드 디아스,Ge. 디아스
+102770,S. Echevarria,Steven Echevarria,Midfielder,Puerto Rico,스티븐 에체바리아,S. 에체바리아
+664319,A. Melville,Aidan Melville,Midfielder,Puerto Rico,에이던 멜빌,A. 멜빌
+577144,J. O'Neill,Juan O'Neill,Midfielder,Puerto Rico,후안 오닐,J. 오닐
+664317,J. Rivera,Jan Luis Rivera Burgos,Midfielder,Puerto Rico,얀 리베라,Ja. 리베라
+472690,C. Velázquez,César Gabriel Velázquez Mateo,Attacker,Puerto Rico,세사르 벨라스케스,C. 벨라스케스
+664318,D. Williams,Dante Williams,Midfielder,Puerto Rico,단테 윌리엄스,D. 윌리엄스
+548772,J. de León,Jeremy de León,Attacker,Puerto Rico,제러미 데 레온,J. 데 레온
+683477,C. Hernández,Christian Hernández,Attacker,Puerto Rico,크리스티안 에르난데스,Ch. 에르난데스
+577143,N. Hernández,Noeh Rey Hernández,Attacker,Puerto Rico,노에 에르난데스,N. 에르난데스
+612426,E. Nieves,Enrique Nieves,Attacker,Puerto Rico,엔리케 니브스,E. 니브스
+684225,L. Ramos,Lazzar Ramos,Attacker,Puerto Rico,라사르 라모스,L. 라모스
+141123,R. Rivera,Ricardo Emmanuel Rivera de León,Attacker,Puerto Rico,리카르도 리베라,R. 리베라
+216526,W. Rivera,Wilfredo Aramat Rivera Cepeda,Attacker,Puerto Rico,윌프레도 리베라,W. 리베라
+171434,J. Servania,Jaden Enrique Servania,Defender,Puerto Rico,제이든 세르바니아,J. 세르바니아
+542216,I. Vicentti,Isaiah Vicentti,Attacker,Puerto Rico,이사이아 비센티,I. 비센티
+499858,M. Joseph,Mont-Édouard Joseph,Goalkeeper,French Guiana,몽-에두아르 조제프,M. 조제프
+84370,J. Petit-Homme,Jean-Beaunel Petit-Homme,Goalkeeper,French Guiana,장-보넬 프티옴,J. 프티-옴
+193914,F. Faham,Fei Hong Faham,Goalkeeper,French Guiana,페이홍 파암,F. 파암
+438668,M. Buisan,Marcos Buisan Peralta,Goalkeeper,French Guiana,마르코스 부이산,M. 부이산
+85606,G. Lescot,Grégory Lescot,Defender,French Guiana,그레고리 레스코,G. 레스코
+21545,A. Ménard,Anthony Ménard,Defender,French Guiana,앙토니 메나르,A. 메나르
+2193,L. Baal,Ludovic Baal,Defender,French Guiana,뤼도빅 발,Lu. 발
+71329,T. Vancaeyezeele,Thomas Georges Vancaeyezeele,Defender,French Guiana,토마 반카예젤,T. 반카예젤
+499856,P. Demissé,Peter Demissé,Defender,French Guiana,페테르 데미세,P. 데미세
+214158,J. Yénoumou,Jean-Luc Yénoumou,Defender,French Guiana,장-뤼크 예누무,J. 예누무
+438666,E. Thervilus,Ericsson Thervilus,Defender,French Guiana,에릭손 테르빌루스,E. 테르빌루스
+487359,Y. Gaillou,Yorick Gaillou,Defender,French Guiana,요리크 가유,Y. 가유
+501180,B. Boecasse,Bruno Boecasse,Defender,French Guiana,브뤼노 보에카스,B. 보에카스
+438665,J. Benice,Jimmy Benice,Defender,French Guiana,지미 베니스,J. 베니스
+26624,Y. Letard,Yannis Letard,Defender,French Guiana,야니스 레타르,Y. 레타르
+178571,Y. Marmot,Yohan Damien Marmot,Defender,French Guiana,요안 마르모,Y. 마르모
+297340,M. Colino,Mickaël Colino,Defender,French Guiana,미카엘 콜리노,M. 콜리노
+297331,M. Kago,Marius Kago,Defender,French Guiana,마리위스 카고,M. 카고
+175354,J. Etenach,Jocelyn Etenach,Midfielder,French Guiana,조슬랭 에트나슈,J. 에트나슈
+199684,T. Némouthé,Thomas Christian Némouthé,Midfielder,French Guiana,토마 네무테,T. 네무테
+357077,D. Florentine,Dany Florentine,Midfielder,French Guiana,다니 플로랑틴,D. 플로랑틴
+214157,S. Alontoesa,Steeve Alontoesa,Midfielder,French Guiana,스티브 알론투사,S. 알론투사
+283571,U. Pereira Souza,Ullrich Pereira Souza,Midfielder,French Guiana,울리히 페레이라 소자,Ul. 페레이라
+452128,T. Torvic,Thomas Torvic,Midfielder,French Guiana,토마 토르빅,T. 토르빅
+22724,L. Baal,Loïc Baal,Midfielder,French Guiana,로익 발,Lo. 발
+501179,K. Dorilas,Kilyann Dorilas,Midfielder,French Guiana,킬리안 도릴라스,K. 도릴라스
+22894,R. Galas,Raphaël Galas,Attacker,French Guiana,라파엘 갈라스,R. 갈라스
+487360,A. Kwasiba,Augustin Kwasiba,Midfielder,French Guiana,오귀스탱 콰시바,A. 콰시바
+175344,C. Soga,Calvin Soga,Midfielder,French Guiana,칼뱅 소가,C. 소가
+369349,Z. Charlec,Zedan Ricardo Charlec,Midfielder,French Guiana,제단 샬렉,Z. 샬렉
+297341,Y. Nozile,Yvelin Henrick Nozile,Attacker,French Guiana,이블랭 노질,Y. 노질
+85391,A. Abelinti,Arnold Abelinti,Attacker,French Guiana,아르놀드 아벨랭티,A. 아벨랭티
+86381,J. Sarrucco,Joël Sarrucco,Attacker,French Guiana,조엘 사루코,J. 사루코
+300864,L. Roman,Loïc Roman,Attacker,French Guiana,로익 로망,L. 로망
+501178,H. Dy Frederick,Hen Dy Frederick,Attacker,French Guiana,헨 디 프레더릭,H. 디 프레더릭
+85094,J. Haabo,Jules Haabo,Midfielder,French Guiana,쥘 아보,J. 아보
+401793,M. Gourpil,Max Antoine Gourpil,Attacker,French Guiana,막스 구르필,M. 구르필
+494277,R. Besini,Robinho Besini,Defender,French Guiana,로비뇨 베시니,R. 베시니
+135396,A. Panelle,Ansley Panelle,Attacker,French Guiana,앤슬리 파넬,A. 파넬
+451470,K. Baal,Keddy Frédérick Baal,Attacker,French Guiana,케디 발,K. 발
+612487,M. Lentink,Matthew Lentink,Goalkeeper,Aruba,매튜 렌팅크,M. 렌팅크
+612492,J. Maduro,Josthan Maduro,Goalkeeper,Aruba,요스탄 마두로,J. 마두로
+638240,J. Zwaan,Joey Zwaan,Goalkeeper,Aruba,유이 즈반,J. 즈반
+650061,R. Breinburg,Rainey Breinburg,Defender,Aruba,레이니 브레인뷔르흐,R. 브레인뷔르흐
+359843,G. Curiel,Gladwin Curiel,Defender,Aruba,글래드윈 퀴릴,G. 퀴릴
+487361,T. Gijsbertha,Tyrese Lisandro Arcano Gijsbertha,Defender,Aruba,타이리스 헤이스베르타,T. 헤이스베르타
+620308,J. Jiménez,Javier Jiménez,Attacker,Aruba,하비에르 히메네스,Ja. 히메네스
+612489,D. Luydens,Diederick Luydens,Defender,Aruba,디데릭 라위던스,D. 라위던스
+37425,B. Martis,Bradley Leonard Martis,Defender,Aruba,브래들리 마르틴스,B. 마르틴스
+612490,K. Nedd,Kymani Nedd,Defender,Aruba,키마니 네트,K. 네트
+612488,N. Paul,Nickenson Paul,Defender,Aruba,니켄슨 폴,N. 폴
+683475,J. Peterson,Justin Peterson,Defender,Aruba,저스틴 피터슨,J. 피터슨
+406566,Q. Poulina,Quinlan Poulina,Defender,Aruba,퀸런 파울리나,Q. 파울리나
+643434,R. Wilkerson,Raylion Wilkerson,Defender,Aruba,레일리온 윌커슨,R. 윌커슨
+612424,W. Bennett,Walter Bennett,Midfielder,Aruba,월터 베네트,W. 베네트
+612494,E. Frans,Ezekiel Frans,Midfielder,Aruba,에제키엘 프란스,E. 프란스
+584129,M. Molina,Mishawn Molina,Midfielder,Aruba,미숀 몰리나,M. 몰리나
+612420,R. Ostiana,Rovien Ostiana,Midfielder,Aruba,로빈 오스티아나,R. 오스티아나
+612423,J. Romano,Jaybriën Romano,Midfielder,Aruba,제이브리엔 로마노,J. 로마노
+612418,C. Melchor,Carlos Stiven Melchor Rua,Midfielder,Aruba,카를로스 멜초르,C. 멜초르
+494551,D. Senchi,Dimaggio Riley Senchi,Midfielder,Aruba,디마지오 센치,D. 센치
+433023,G. Vandepitte,Gianni Vandepitte,Midfielder,Aruba,지아니 판더피터,G. 판더피터
+592530,G. Elvilia,Georni Elvilia,Attacker,Aruba,헤오르니 엘빌리아,G. 엘빌리아
+683474,C. Fermina,Carlito Fermina,Attacker,Aruba,카를리토 페르미나,C. 페르미나
+683476,J. Figaroa,Justin Figaroa,Midfielder,Aruba,저스틴 피하로아,J. 피하로아
+620278,J. Kruydenhof,Jayden Kruydenhof,Attacker,Aruba,제이든 크라위던호프,J. 크라위던호프
+381250,A. Mercera,Alljereau Mercera,Attacker,Aruba,알제로 마르세라,A. 마르세라
+627394,G. Robertha,Gello Robertha,Attacker,Aruba,헬로 로베르타,G. 로베르타
+575304,J. Brice,Jabari Brice,Goalkeeper,Trinidad and Tobago,자바리 브라이스,J. 브라이스
+647438,T. Ragoo,Teshorne Ragoo,Goalkeeper,Trinidad and Tobago,테숀 라구,T. 라구
+199390,D. Smith,Denzil Smith,Goalkeeper,Trinidad and Tobago,덴질 스미스,D. 스미스
+655522,J. Wickham,Jahiem Wickham,Goalkeeper,Trinidad and Tobago,자힘 위컴,J. 위컴
+649218,A. De Gannes,Andrew De Gannes,Defender,Trinidad and Tobago,앤드루 드 갠스,A. 드 갠스
+237486,J. García,Justin Julian García,Defender,Trinidad and Tobago,저스틴 가르시아,Ju. 가르시아
+119007,J. Greene,Jacob Greene,Defender,Trinidad and Tobago,제이컵 그린,J. 그린
+70927,N. Hackshaw,Neveal Irwin Hackshaw,Defender,Trinidad and Tobago,네빌 헤크쇼,N. 헤크쇼
+612540,S. Hamilton,Shervohnez Hamilton,Defender,Trinidad and Tobago,셔보네즈 해밀턴,S. 해밀턴
+354832,A. Herbert,Anthony Dwight Herbert,Midfielder,Trinidad and Tobago,앤서니 허버트,A. 허버트
+286341,K. Ngwenya,Kieran Ngwenya,Defender,Trinidad and Tobago,키어런 응웨냐,K. 응웨냐
+71349,N. Powder,Noah Zachary Powder,Defender,Trinidad and Tobago,노아 파우더,N. 파우더
+279139,A. Raymond,André Augustine Amos Raymond,Defender,Trinidad and Tobago,안드레 레이먼드,A. 레이먼드
+644631,J. Yearwood,Jaylen Yearwood,Defender,Trinidad and Tobago,제일런 이어우드,J. 이어우드
+621967,D. David,Daniel David,Midfielder,Trinidad and Tobago,다니엘 데이비드,D. 데이비드
+122483,J. García,Judah Emmanuel García,Attacker,Trinidad and Tobago,주다 가르시아,Ju. 가르시아
+413079,D. Gilbert,Dantaye Gilbert,Midfielder,Trinidad and Tobago,단타이 길버트,D. 길버트
+369916,R. Gill,Real Nijn Gill,Midfielder,Trinidad and Tobago,리얼 질,R. 질
+199396,N. James,Nathaniel Mark James,Attacker,Trinidad and Tobago,나다니엘 제임스,N. 제임스
+319139,M. Khan,Molik Jesse Khan,Midfielder,Trinidad and Tobago,몰리크 제시 칸,M. 칸
+663851,A. Nakhid,Ali Kazim Nakhid,Midfielder,Trinidad and Tobago,알리 카짐 나히드,A. 나히드
+672782,L. Phillip,Luke Phillip,Midfielder,Trinidad and Tobago,루크 필립,L. 필립
+301326,M. Poon-Angeron,Michel Yannick Ian Poon-Angeron,Midfielder,Trinidad and Tobago,미셸 푼앤저런,M. 푼-앤저런
+78421,A. Rampersad,Andre Jesse Rampersad,Midfielder,Trinidad and Tobago,안드레 램퍼새드,A. 램퍼새드
+612441,J. Rochford,John Paul Rochford,Midfielder,Trinidad and Tobago,존 폴 로치퍼드,J. 로치퍼드
+369917,K. Thomas,Kaihim Torell Thomas,Attacker,Trinidad and Tobago,카이힘 토마스,K. 토마스
+153443,J. Trimmingham,Josiah Josha Trimmingham,Defender,Trinidad and Tobago,조사이아 트리밍엄,J. 트리밍엄
+642231,N. Dillon,Nicholas Dillon,Attacker,Trinidad and Tobago,니콜라스 딜런,N. 딜런
+647435,J. Faustin,Jaheim Faustin,Attacker,Trinidad and Tobago,자힘 포스틴,J. 포스틴
+577721,I. Lee,Isaiah Lee,Attacker,Trinidad and Tobago,이사이아 리,I. 리
+123497,R. Moore,Reon Dale Moore,Midfielder,Trinidad and Tobago,리온 무어,R. 무어
+625563,K. St. Hillaire,Kathon Kenroy St. Hillaire,Attacker,Trinidad and Tobago,케이선 세인트힐레어,K. 세인트힐레어
+71342,R. Telfer,Ryan Anthony Telfer,Attacker,Trinidad and Tobago,라이언 텔퍼,R. 텔퍼
+554859,G. Barrera,Geonathan Barrera,Goalkeeper,El Salvador,헤오나탄 바레라,G. 바레라
+108891,K. Carabantes,Kévin Edenilson Carabantes Rivera,Goalkeeper,El Salvador,케빈 카라반테스,K. 카라반테스
+108907,M. González,Mario Antonio González Martínez,Goalkeeper,El Salvador,마리오 곤살레스,Ma. 곤살레스
+108889,B. Villalobos,Benji Oldaí Villalobos Segovia,Goalkeeper,El Salvador,벤지 비얄로보스,B. 비얄로보스
+103018,N. Flores,Nelson Wilfredo Blanco Flores,Defender,El Salvador,넬손 플로레스,N. 플로레스
+542229,A. Cano,Alejandro Cano,Defender,El Salvador,알레한드로 카노,A. 카노
+552561,E. Claros,Elvis Dodany Claros López,Defender,El Salvador,엘비스 클라로스,E. 클라로스
+108763,R. Clavel,Rudy Geovanny Clavel Mendoza,Defender,El Salvador,루디 클라벨,R. 클라벨
+552527,J. Cruz,Jorge Cruz,Defender,El Salvador,호르헤 크루스,Jo. 크루스
+552521,D. Flores,Diego Alejandro Flores Sánchez,Defender,El Salvador,디에고 플로레스,Di. 플로레스
+565613,A. Henríquez,Alejandro Henríquez,Defender,El Salvador,알레한드로 엔리케스,A. 엔리케스
+108879,H. Romero,Henry Javier Romero Ventura,Defender,El Salvador,엔리 로메로,H. 로메로
+108816,J. Sibrián,Julio Enrique Sibrián Molina,Defender,El Salvador,훌리오 시브리안,J. 시브리안
+684220,C. Benítez,Cristian Benítez,Midfielder,El Salvador,크리스티안 베니테스,C. 베니테스
+51176,E. Calvillo,Eric Santana Calvillo Ramírez,Midfielder,El Salvador,에릭 칼비요,E. 칼비요
+309903,M. Cerritos,Mauricio Josué Cerritos Saravia,Midfielder,El Salvador,마우리시오 세리토스,M. 세리토스
+108887,M. Díaz,Herberth Marcelo Díaz Rivas,Midfielder,El Salvador,마르셀로 디아스,Ma. 디아스
+108738,V. García,Víctor Vladimir García Campos,Midfielder,El Salvador,빅토르 가르시아,Ví. 가르시아
+108675,J. Henríquez,Jairo Mauricio Henríquez Ferrufino,Midfielder,El Salvador,하이로 엔리케스,J. 엔리케스
+108677,B. Landaverde,Brayan Balmore Landaverde Álvarez,Midfielder,El Salvador,브라얀 란다베르데,B. 란다베르데
+541207,C. Martínez,Christian Martínez,Midfielder,El Salvador,크리스티안 마르티네스,Ch. 마르티네스
+575337,D. Ortez,Diego Ortez,Attacker,El Salvador,디에고 오르테스,D. 오르테스
+313284,H. Osorio,Harold Daniel Osorio Moreno,Midfielder,El Salvador,아롤드 오소리오,H. 오소리오
+614047,J. Portillo,José Isaac Portillo,Midfielder,El Salvador,호세 이사크 포르티요,Jo. 포르티요
+108681,I. Portillo,Isaac Antonio Portillo Molina,Midfielder,El Salvador,이사크 포르티요,I. 포르티요
+313021,J. Valladares,Jefferson Leonel Valladares Rivas,Midfielder,El Salvador,제페르손 바야다레스,J. 바야다레스
+310567,S. Vásquez,Luis Styven Vásquez Velásquez,Attacker,El Salvador,스티벤 바스케스,St. 바스케스
+664221,D. Cerros,Danis Cerros,Defender,El Salvador,다니스 세로스,D. 세로스
+108739,C. Gil,Cristian David Gil Hurtado,Attacker,El Salvador,크리스티안 힐,Cr. 힐
+197066,M. Gil,Mayer Andrés Gil Hurtado,Attacker,El Salvador,마예르 힐,M. 힐
+95043,J. Méndez,Jorge Antonio Méndez Castillo,Attacker,El Salvador,호르헤 멘데스,Jo. 멘데스
+195467,L. Menjívar,Leonardo José Menjívar Peñate,Midfielder,El Salvador,레오나르도 멘히바르,L. 멘히바르
+50916,A. Moreno,Amando Miguel Moreno Magaña,Attacker,El Salvador,아만도 모레노,Am. 모레노
+51043,J. Pérez,Joshua Giovanni Pérez Figueroa,Midfielder,El Salvador,조슈아 페레스,Jo. 페레스
+108659,K. Reyes,Kévin Stiven Reyes Ortiz,Midfielder,El Salvador,케빈 레예스,K. 레예스
+552518,R. Tejada,Rafael Tejada,Attacker,El Salvador,라파엘 테하다,R. 테하다
+685551,H. Ibarra,Huberts Ibarra,Goalkeeper,Nicaragua,우베르츠 이바라,H. 이바라
+574212,A. López,Alyer López,Goalkeeper,Nicaragua,알리에르 로페스,Al. 로페스
+574216,B. Mayorga,Brandon Mayorga,Goalkeeper,Nicaragua,브랜든 마요르가,B. 마요르가
+586894,D. Parker,Darryl Parker,Goalkeeper,Nicaragua,대릴 파커,D. 파커
+14027,A. Pineda,Erick Adonis Pineda Solís,Goalkeeper,Nicaragua,아도니스 피네다,A. 피네다
+13834,J. Vega,Jason Alonso Vega Carmona,Goalkeeper,Nicaragua,제이슨 베가,J. 베가
+613993,S. Cáceres,Steven Cáceres,Defender,Nicaragua,스테벤 카세레스,St. 카세레스
+301608,J. Cano,Justing Enrique Cano Espinoza,Defender,Nicaragua,저스팅 카노,J. 카노
+113240,M. Fletes,Marvin David Fletes Novoa,Defender,Nicaragua,마르빈 플레테스,M. 플레테스
+535853,E. Gómez,Emmanuel Gómez,Defender,Nicaragua,에마누엘 고메스,E. 고메스
+113197,M. Hernández,Melvin Ramón Hernández Salas,Defender,Nicaragua,멜빈 에르난데스,Me. 에르난데스
+270648,J. Pérez,Juan Luis Pérez Rodríguez,Defender,Nicaragua,후안 루이스 페레스,Ju. 페레스
+13948,C. Reyes,Christian Antonio Reyes Alemán,Defender,Nicaragua,크리스티안 레예스,C. 레예스
+194919,J. Rivera,Jefferson Ronaldo Rivera Stuart,Midfielder,Nicaragua,제페르손 리베라,Je. 리베라
+280514,A. Velásquez,Anyelo Alberto Velásquez Guadamuz,Defender,Nicaragua,아니엘로 벨라스케스,A. 벨라스케스
+113190,Ó. Acevedo,Óscar José Acevedo Arana,Defender,Nicaragua,오스카르 아세베도,Ó. 아세베도
+64574,J. Barrera,Juan Ramón Barrera Pérez,Midfielder,Nicaragua,후안 베레라,J. 베레라
+14148,K. Cole,Kadeem Cole Martínez,Midfielder,Nicaragua,카딤 콜,Ka. 콜
+113111,J. Coronel,Jason Eliézer Coronel Martínez,Midfielder,Nicaragua,제이슨 코로넬,J. 코로넬
+685179,R. Estrada,Ramón Estrada,Midfielder,Nicaragua,라몬 에스트라다,R. 에스트라다
+586897,J. Gutiérrez,Joab Gutiérrez,Defender,Nicaragua,호아브 구티에레스,Jo. 구티에레스
+103121,J. Montes,Jacob Christian Montes,Midfielder,Nicaragua,제이콥 몬테스,Ja. 몬테스
+216488,E. Martínez,Evert Josiel Martínez,Defender,Nicaragua,에베르트 마르티네스,Ev. 마르티네스
+92094,J. Moncada,Jonathan Enrique Moncada Zeledón,Midfielder,Nicaragua,호나탄 몬카다,J. 몬카다
+642206,L. Moses,Leyner Moses,Midfielder,Nicaragua,레이네르 모세스,L. 모세스
+407998,O. Orozco,Oliver Samuel Orozco Traña,Midfielder,Nicaragua,올리베르 오로스코,O. 오로스코
+639395,O. Salinas,Osmin Salinas,Midfielder,Nicaragua,오스민 살리나스,O. 살리나스
+612967,O. Bello,Oliver Bello,Attacker,Nicaragua,올리베르 베요,O. 베요
+14062,B. Bonilla,Byron Yamil Bonilla Martínez,Midfielder,Nicaragua,바이론 보니야,B. 보니야
+605302,E. Castillo,Edgar Castillo,Attacker,Nicaragua,에드가르 카스티요,E. 카스티요
+14147,R. Cole,Raheem Giusseppe Cole Martínez,Attacker,Nicaragua,라힘 콜,R. 콜
+573607,J. García,Jorge García,Attacker,Nicaragua,호르헤 가르시아,Jo. 가르시아
+269260,B. Hernández,Bancy Cristhoffer Hernández Soza,Attacker,Nicaragua,반시 에르난데스,B. 에르난데스
+613971,J. Martínez,José Andrés Martínez,Attacker,Nicaragua,호세 안드레스 마르티네스,Jo. 마르티네스
+599438,E. Mejía,Efraín Mejía,Attacker,Nicaragua,에프라인 메히아,E. 메히아
+73664,A. Smith,Ariagner Steven Smith Medina,Attacker,Nicaragua,아리아그네르 스미스,Ar. 스미스
+147825,W. Talavera,Widman Esmir Talavera Flores,Midfielder,Nicaragua,위드만 탈라베라,W. 탈라베라
