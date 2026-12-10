@@ -1,5 +1,6 @@
 package com.github.baek.footballobsbackend.client;
 
+import java.net.SocketTimeoutException;
 import java.util.concurrent.TimeUnit;
 import com.github.baek.footballobsbackend.config.UpstreamRateLimiter;
 
@@ -8,6 +9,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
+import org.springframework.web.client.RestClientException;
 import org.springframework.web.util.DefaultUriBuilderFactory;
 import org.springframework.web.client.RestClientResponseException;
 
@@ -45,7 +47,7 @@ public class ApiFootballClient {
                              UpstreamRateLimiter upstreamRateLimiter) {
         this.upstreamRateLimiter = upstreamRateLimiter;
         var requestFactory = new org.springframework.http.client.SimpleClientHttpRequestFactory();
-        requestFactory.setConnectTimeout(java.time.Duration.ofSeconds(3));
+        requestFactory.setConnectTimeout(java.time.Duration.ofSeconds(5));
         requestFactory.setReadTimeout(java.time.Duration.ofSeconds(10));
         RestClient.Builder builder = RestClient.builder().baseUrl(cdnUrl).requestFactory(requestFactory);
         // 미설정 시 기존 호출을 유지하고, 설정한 경우에만 CDN으로 Referer를 보낸다.
@@ -295,12 +297,18 @@ public class ApiFootballClient {
                 MojibakeRepair.repairTree(response.getBody());
                 return response;
             }, refresh);
-        // 여기서는 외부 HTTP 오류만 변환한다. 로컬 UpstreamRateLimitException은 그대로 전달해
-        // GlobalExceptionAdvice가 502 대신 429와 정확한 재시도 헤더를 반환하게 한다.
         } catch (RestClientResponseException e) {
             log.warn("API Football upstream error: status={}, path={}, body={}",
                     e.getStatusCode().value(), path, e.getResponseBodyAsString());
-            throw new ApiException(ErrorCode.UPSTREAM_API_ERROR);
+            throw new ApiException(e.getStatusCode().value() == 504
+                    ? ErrorCode.UPSTREAM_TIMEOUT : ErrorCode.UPSTREAM_API_ERROR);
+        } catch (RestClientException e) {
+            // 응답 본문을 읽다가 시간 초과가 발생해도 같은 CDN 타임아웃으로 처리한다.
+            if (e.contains(SocketTimeoutException.class)) {
+                log.warn("CDN request timed out: path={}, cause={}", path, e.getMostSpecificCause().getMessage());
+                throw new ApiException(ErrorCode.UPSTREAM_TIMEOUT);
+            }
+            throw e;
         }
     }
 }

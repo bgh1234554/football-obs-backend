@@ -1,8 +1,9 @@
 package com.github.baek.footballobsbackend.client;
 
+import com.github.baek.footballobsbackend.error.ApiException;
+import com.github.baek.footballobsbackend.error.ErrorCode;
 import com.sun.net.httpserver.HttpServer;
 import java.net.InetSocketAddress;
-import java.net.SocketTimeoutException;
 import java.time.Duration;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
@@ -29,7 +30,11 @@ class ApiFootballClientTimeoutTest {
             var client = new ApiFootballClient("http://127.0.0.1:" + server.getAddress().getPort(),
                     "", limiter("client"));
             long started = System.nanoTime();
-            assertThatThrownBy(() -> client.getFixture(1L)).hasRootCauseInstanceOf(SocketTimeoutException.class);
+            assertThatExceptionOfType(ApiException.class).isThrownBy(() -> client.getFixture(1L))
+                    .satisfies(error -> {
+                        assertThat(error.getErrorCode()).isEqualTo(ErrorCode.UPSTREAM_TIMEOUT);
+                        assertThat(error.getErrorCode().getStatus().value()).isEqualTo(504);
+                    });
             assertThat(Duration.ofNanos(System.nanoTime() - started)).isLessThan(Duration.ofSeconds(14));
         } finally {
             release.countDown();
