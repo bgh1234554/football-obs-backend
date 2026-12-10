@@ -7,6 +7,7 @@ import com.github.baek.footballobsbackend.config.UpstreamRateLimiter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.client.ClientHttpRequestFactory;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
@@ -40,16 +41,17 @@ public class ApiFootballClient {
     private final DefaultUriBuilderFactory uriFactory;
     private final CdnResponseCache responseCache = new CdnResponseCache();
 
+    public ApiFootballClient(String cdnUrl, String cdnReferer, UpstreamRateLimiter upstreamRateLimiter) {
+        this(cdnUrl, cdnReferer, upstreamRateLimiter, CdnTransportConfig.defaultFactory());
+    }
+
     /** 운영에서는 모든 클라이언트 호출이 Spring이 주입한 같은 외부 제한기를 공유한다. */
     @Autowired
     public ApiFootballClient(@Value("${api.cdn-url}") String cdnUrl,
                              @Value("${api.cdn-referer:}") String cdnReferer,
-                             UpstreamRateLimiter upstreamRateLimiter) {
+                             UpstreamRateLimiter upstreamRateLimiter, ClientHttpRequestFactory cdnRequestFactory) {
         this.upstreamRateLimiter = upstreamRateLimiter;
-        var requestFactory = new org.springframework.http.client.SimpleClientHttpRequestFactory();
-        requestFactory.setConnectTimeout(java.time.Duration.ofSeconds(5));
-        requestFactory.setReadTimeout(java.time.Duration.ofSeconds(10));
-        RestClient.Builder builder = RestClient.builder().baseUrl(cdnUrl).requestFactory(requestFactory);
+        RestClient.Builder builder = RestClient.builder().baseUrl(cdnUrl).requestFactory(cdnRequestFactory);
         // 미설정 시 기존 호출을 유지하고, 설정한 경우에만 CDN으로 Referer를 보낸다.
         if (cdnReferer != null && !cdnReferer.isBlank()) {
             builder.defaultHeader(HttpHeaders.REFERER, cdnReferer.strip());
