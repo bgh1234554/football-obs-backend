@@ -38,13 +38,13 @@ class PlayerNameResolutionTest {
     void knownIdStillUsesItsTranslation() {
         var result = resolver.resolvePlayerName(127602, "J. Mickels");
         assertThat(result.displayName()).isEqualTo("J. 미켈스");
-        assertThat(result.longName()).isEqualTo("조이랜스 미켈스");
+        assertThat(result.longName()).isEqualTo("조이-랜스 미켈스");
     }
 
     @ParameterizedTest
     @ValueSource(strings = {"Joy-Lance Mickels", "Joy Lance Mickels", "  JOY   LANCE MICKELS  "})
     void uniqueFullNameAllowsFormattingDifferences(String name) {
-        assertThat(resolver.resolvePlayerName(0, name).longName()).isEqualTo("조이랜스 미켈스");
+        assertThat(resolver.resolvePlayerName(0, name).longName()).isEqualTo("조이-랜스 미켈스");
     }
 
     @Test
@@ -86,7 +86,7 @@ class PlayerNameResolutionTest {
         List<PlayerDto> players = ReflectionTestUtils.invokeMethod(service, "buildPlayerList", rows, Map.of());
         assertThat(players).hasSize(2);
         assertThat(players.get(0).getNumber()).isEqualTo(20);
-        assertThat(players.get(0).getNameKoLong()).isEqualTo("조이랜스 미켈스");
+        assertThat(players.get(0).getNameKoLong()).isEqualTo("조이-랜스 미켈스");
         assertThat(players.get(1).getNumber()).isEqualTo(9);
         assertThat(players.get(1).getName()).isEqualTo("J. Mickels");
         assertThat(players.get(1).getNameKoLong()).isNull();

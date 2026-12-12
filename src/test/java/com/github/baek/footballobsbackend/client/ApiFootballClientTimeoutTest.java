@@ -8,12 +8,23 @@ import java.time.Duration;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.springframework.boot.test.system.CapturedOutput;
+import org.springframework.boot.test.system.OutputCaptureExtension;
 import static com.github.baek.footballobsbackend.config.RateLimitTestSettings.limiter;
 import static org.assertj.core.api.Assertions.*;
 
 class ApiFootballClientTimeoutTest {
-    @Test
-    void connectsToAlternateAddressWithOriginalHostAndReferer() throws Exception {
+    @ParameterizedTest
+    @CsvSource({
+            "'127.0.0.3, 127.0.0.2',127.0.0.2,environment",
+            "'127.0.0.3, 127.0.0.4',127.0.0.2,file"
+    })
+    @ExtendWith(OutputCaptureExtension.class)
+    void connectsToAlternateAddressWithOriginalHostAndReferer(String configured, String emergency,
+                                                               String source, CapturedOutput output) throws Exception {
         var server = HttpServer.create(new InetSocketAddress("127.0.0.2", 0), 0);
         int port = server.getAddress().getPort();
         String origin = "http://localhost:" + port;
@@ -30,15 +41,33 @@ class ApiFootballClientTimeoutTest {
                 exchange.getResponseBody().write(body);
             }
         });
-        var factory = (org.springframework.http.client.HttpComponentsClientHttpRequestFactory)
-                new CdnTransportConfig().cdnRequestFactory(origin, "127.0.0.2");
         server.start();
-        try {
-            var client = new ApiFootballClient(origin, "https://fixture.test/", limiter("client"), factory);
+        try (var routes = CdnTransportConfig.routes(origin, "https://fixture.test/", configured, emergency)) {
+            var client = new ApiFootballClient(origin, limiter("client"), routes);
             assertThat(client.getFixture(42L).path("id").asInt()).isEqualTo(42);
+            assertThat(output).contains("CDN fallback used source=" + source + " ip=127.0.0.2 path=/fixtures status=200")
+                    .doesNotContain("ip=127.0.0.3 path=");
         } finally {
             server.stop(0);
-            factory.destroy();
+        }
+    }
+
+    @Test
+    void nextRequestContinuesWithTheNextEmergencyAddresses() throws Exception {
+        var server = HttpServer.create(new InetSocketAddress("127.0.0.2", 0), 0);
+        String origin = "http://localhost:" + server.getAddress().getPort();
+        server.createContext("/fixtures", exchange -> {
+            try (exchange) {
+                exchange.sendResponseHeaders(204, -1);
+            }
+        });
+        server.start();
+        try (var routes = CdnTransportConfig.routes(origin, "", "", "127.0.0.3\n127.0.0.4\n127.0.0.2")) {
+            assertThatThrownBy(() -> routes.fetch(routes.primary(), "/fixtures"))
+                    .isInstanceOf(org.springframework.web.client.ResourceAccessException.class);
+            assertThat(routes.fetch(routes.primary(), "/fixtures").getStatusCode().value()).isEqualTo(204);
+        } finally {
+            server.stop(0);
         }
     }
 

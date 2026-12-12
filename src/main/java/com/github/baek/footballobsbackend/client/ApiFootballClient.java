@@ -6,8 +6,6 @@ import com.github.baek.footballobsbackend.config.UpstreamRateLimiter;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.client.ClientHttpRequestFactory;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
@@ -37,26 +35,23 @@ import lombok.extern.slf4j.Slf4j;
 public class ApiFootballClient {
 
     private final RestClient restClient;
+    private final CdnTransportConfig.CdnRoutes routes;
     private final UpstreamRateLimiter upstreamRateLimiter;
     private final DefaultUriBuilderFactory uriFactory;
     private final CdnResponseCache responseCache = new CdnResponseCache();
 
     public ApiFootballClient(String cdnUrl, String cdnReferer, UpstreamRateLimiter upstreamRateLimiter) {
-        this(cdnUrl, cdnReferer, upstreamRateLimiter, CdnTransportConfig.defaultFactory());
+        this(cdnUrl, upstreamRateLimiter, new CdnTransportConfig.CdnRoutes(
+                CdnTransportConfig.client(cdnUrl, cdnReferer, CdnTransportConfig.defaultFactory())));
     }
 
     /** 운영에서는 모든 클라이언트 호출이 Spring이 주입한 같은 외부 제한기를 공유한다. */
     @Autowired
     public ApiFootballClient(@Value("${api.cdn-url}") String cdnUrl,
-                             @Value("${api.cdn-referer:}") String cdnReferer,
-                             UpstreamRateLimiter upstreamRateLimiter, ClientHttpRequestFactory cdnRequestFactory) {
+                             UpstreamRateLimiter upstreamRateLimiter, CdnTransportConfig.CdnRoutes routes) {
         this.upstreamRateLimiter = upstreamRateLimiter;
-        RestClient.Builder builder = RestClient.builder().baseUrl(cdnUrl).requestFactory(cdnRequestFactory);
-        // 미설정 시 기존 호출을 유지하고, 설정한 경우에만 CDN으로 Referer를 보낸다.
-        if (cdnReferer != null && !cdnReferer.isBlank()) {
-            builder.defaultHeader(HttpHeaders.REFERER, cdnReferer.strip());
-        }
-        this.restClient = builder.build();
+        this.routes = routes;
+        this.restClient = routes.primary();
         this.uriFactory = new DefaultUriBuilderFactory(cdnUrl);
     }
 
@@ -290,10 +285,7 @@ public class ApiFootballClient {
                 // BunnyCDN의 내부 캐시 적중 여부까지 판단하는 것은 아니며, 백엔드→CDN 시도를 센다.
                 upstreamRateLimiter.acquire();
                 long startedAt = System.nanoTime();
-                var response = restClient.get()
-                        .uri(path, uriVariables)
-                        .retrieve()
-                        .toEntity(JsonNode.class);
+                var response = routes.fetch(restClient, path, uriVariables);
                 log.info("Upstream call completed path={} durationMs={}",
                         path, TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - startedAt));
                 MojibakeRepair.repairTree(response.getBody());
