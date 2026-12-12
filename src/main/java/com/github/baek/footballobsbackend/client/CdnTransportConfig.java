@@ -39,6 +39,18 @@ import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestClient;
 
+/**
+ * 백엔드가 같은 Bunny CDN 도메인에 접속할 수 있도록 기본 경로와 보조 경로를 구성한다.
+ * CDN의 엣지는 요청을 받는 서버이며, 하나의 도메인을 여러 엣지 IP가 서비스할 수 있다.
+ *
+ * <ol>
+ *   <li>먼저 DNS(도메인 이름을 IP로 바꾸는 조회)를 통해 얻은 주소에 연결한다.</li>
+ *   <li>이름 조회나 연결에 실패하면 운영자가 환경변수에 지정한 IP를 순서대로 시도한다.</li>
+ *   <li>필요하면 파일에 저장한 엣지 IP 중 일부를 시도하고, 다음 조회가 이어갈 위치를 기억한다.</li>
+ * </ol>
+ * 각 단계에서 경기 URL과 요청 헤더는 유지한다. 어떤 연결 실패가 전환 대상인지는
+ * {@link CdnRoutes#connectionFailed}에서 판별한다.
+ */
 @Configuration
 @Slf4j
 class CdnTransportConfig {
@@ -47,7 +59,8 @@ class CdnTransportConfig {
                         @Value("${api.cdn-fallback-ip:}") String configured) throws IOException {
         URI origin = URI.create(url);
         String emergency = "";
-        // 공식 목록에서 가져온 주소는 이 Pull Zone의 HTTPS 연결에만 사용한다.
+        // Pull Zone은 Bunny에서 원본 서버와 CDN 도메인을 묶는 설정이다.
+        // 애플리케이션 시작 시 이 도메인의 HTTPS 요청에 사용할 목록만 JAR에서 읽어 둔다.
         if ("https".equalsIgnoreCase(origin.getScheme())
                 && "obs-scoreline-overlay.b-cdn.net".equalsIgnoreCase(origin.getHost())) {
             emergency = new ClassPathResource("data/bunny-emergency-ips.txt").getContentAsString(StandardCharsets.UTF_8);
@@ -56,6 +69,8 @@ class CdnTransportConfig {
     }
 
     static CdnRoutes routes(String url, String referer, String configured, String emergency) throws IOException {
+        // 입력 순서와 최초 출처를 함께 보관한다. 같은 IP가 환경변수와 파일 양쪽에 있으면
+        // 환경변수 순서에서 한 번만 시도하고, 사용 로그에도 environment로 기록한다.
         var addresses = new LinkedHashMap<InetAddress, String>();
         for (String value : configured.split(",")) addAddress(addresses, value, "environment");
         for (String value : emergency.lines().toList()) addAddress(addresses, value, "file");
@@ -93,13 +108,16 @@ class CdnTransportConfig {
     private static final String EDGE_ADDRESS = "cdn.edge.address";
 
     private static CloseableHttpClient transport(boolean pinned) {
+        // 연결 풀은 이미 맺은 연결을 다음 요청에서 재사용한다. 새 TCP 연결을 맺을 때는
+        // 기본 경로에 5초, 보조 후보 하나에 800ms를 허용해 한 후보에서 오래 기다리는 일을 줄인다.
         var manager = PoolingHttpClientConnectionManagerBuilder.create()
                 .setDefaultConnectionConfig(ConnectionConfig.custom()
                         .setConnectTimeout(pinned ? Timeout.ofMilliseconds(800) : Timeout.ofSeconds(5))
                         .setSocketTimeout(Timeout.ofSeconds(10)).build()).build();
         var builder = HttpClients.custom().setConnectionManager(manager).disableAutomaticRetries().disableCookieManagement();
         if (pinned) {
-            // IP별 연결 풀을 구분하면서 SNI, 인증서 검증과 Host에는 원래 도메인을 사용한다.
+            // TCP는 지정한 IP에 연결한다. TLS 협상에서는 SNI로 원래 도메인을 알려 인증서를 선택하게 하고,
+            // 그 도메인으로 인증서를 검증한다. HTTP Host도 유지해야 같은 IP의 여러 사이트 중 우리 CDN에 도달한다.
             builder.disableRedirectHandling().setRoutePlanner((target, context) -> {
                 var ip = (InetAddress) context.getAttribute(EDGE_ADDRESS);
                 boolean secure = target.getSchemeName().equalsIgnoreCase("https");
@@ -113,10 +131,12 @@ class CdnTransportConfig {
 
     private static HttpComponentsClientHttpRequestFactory factory(CloseableHttpClient http) {
         var factory = new HttpComponentsClientHttpRequestFactory(http);
+        // 연결 후 응답 데이터를 읽을 때 기다리는 시간이다. 여러 연결 시도를 합산한 시간은 fetch에서 따로 잰다.
         factory.setReadTimeout(Duration.ofSeconds(10));
         return factory;
     }
 
+    /** 보조 후보 하나의 출처와 IP를 묶는다. 선택한 IP는 요청별 컨텍스트에 전달해 동시 요청과 분리한다. */
     record Route(String source, InetAddress ip) {
         ResponseEntity<JsonNode> fetch(RestClient first, CloseableHttpClient http, String path, Object[] variables) {
             var factory = factory(http);
@@ -126,6 +146,7 @@ class CdnTransportConfig {
                 return context;
             });
             var client = first.mutate().requestFactory(factory).requestInterceptor((request, body, next) -> {
+                // 응답 헤더를 받은 뒤 기록하므로 403도 사용 로그에 남는다. 경기 본문 해석 성공 여부는 이후에 판별한다.
                 var response = next.execute(request, body);
                 log.info("CDN fallback used source={} ip={} path={} status={}", source,
                         ip.getHostAddress(), request.getURI().getPath(), response.getStatusCode().value());
@@ -149,7 +170,8 @@ class CdnTransportConfig {
             } catch (ResourceAccessException e) {
                 last = e;
             }
-            // 환경변수는 입력 순서를 유지한다. 파일은 요청당 최대 두 개만 사용하며 다음 비상 호출부터 이어간다.
+            // 매 호출은 기본 경로와 환경변수 첫 후보부터 시작한다. 파일만 같은 인스턴스의 경기·상대 전적 등
+            // 여러 조회가 순번을 공유한다. 8초는 새 보조 시도를 시작할 수 있는 한도이며 진행 중인 요청은 계속된다.
             int fileCount = Math.min(2, file.size());
             int start = 0;
             for (int i = 0; i < preferred.size() + fileCount; i++) {
@@ -158,6 +180,8 @@ class CdnTransportConfig {
                 if (i < preferred.size()) {
                     route = preferred.get(i);
                 } else {
+                    // 파일 단계에 처음 도달하면 이번 호출 몫을 한꺼번에 예약한다. 예를 들어 1·2번을 예약하면
+                    // 1번에서 성공해도 다음 호출은 3번부터 시작한다. 원자적 덧셈으로 동시 예약 시 순번을 유지한다.
                     if (i == preferred.size()) start = Math.floorMod(cursor.getAndAdd(fileCount), file.size());
                     route = file.get((start + i - preferred.size()) % file.size());
                 }
@@ -169,6 +193,7 @@ class CdnTransportConfig {
             }
             throw last;
         }
+        /** 다른 IP에서 연결을 다시 맺어 볼 수 있는 오류를 고른다. 응답 읽기 시간 초과는 호출자에게 전달한다. */
         private static boolean connectionFailed(ResourceAccessException e) {
             return e.contains(ConnectTimeoutException.class) || e.contains(ConnectException.class)
                     || e.contains(NoRouteToHostException.class) || e.contains(UnknownHostException.class);

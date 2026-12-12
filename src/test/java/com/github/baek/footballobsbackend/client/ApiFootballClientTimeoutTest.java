@@ -17,6 +17,8 @@ import static com.github.baek.footballobsbackend.config.RateLimitTestSettings.li
 import static org.assertj.core.api.Assertions.*;
 
 class ApiFootballClientTimeoutTest {
+    // 127.0.0.2에만 서버를 띄운다. 이 주소를 서로 다른 후보 목록에 배치해
+    // 동일한 Host·Referer로 도착하는지, 응답을 준 후보의 출처만 로그에 찍히는지 확인한다.
     @ParameterizedTest
     @CsvSource({
             "'127.0.0.3, 127.0.0.2',127.0.0.2,environment",
@@ -54,6 +56,8 @@ class ApiFootballClientTimeoutTest {
 
     @Test
     void nextRequestContinuesWithTheNextEmergencyAddresses() throws Exception {
+        // 응답할 서버를 파일의 세 번째에 둔다. 첫 호출 실패 후 두 번째 호출에서 204를 받으면
+        // 파일 순번을 이어 갔고, 본문이 비어 있어도 HTTP 응답을 받은 경로에서 멈췄음을 확인할 수 있다.
         var server = HttpServer.create(new InetSocketAddress("127.0.0.2", 0), 0);
         String origin = "http://localhost:" + server.getAddress().getPort();
         server.createContext("/fixtures", exchange -> {
@@ -73,6 +77,8 @@ class ApiFootballClientTimeoutTest {
 
     @Test
     void stalledResponseTimesOutInsteadOfHoldingCacheLoaderForever() throws Exception {
+        // 서버가 연결을 수락한 뒤 응답을 보류해 읽기 시간 초과를 재현한다.
+        // 캐시를 채우는 호출이 대기에서 빠져나와 504에 대응하는 예외를 전달하는지 확인한다.
         var release = new CountDownLatch(1);
         var server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
         server.createContext("/fixtures", exchange -> {

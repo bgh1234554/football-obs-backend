@@ -14,10 +14,9 @@ public enum ErrorCode {
     STAT_NOT_AVAILABLE(HttpStatus.NOT_FOUND,"해당 선수에 대한 스탯이 제공되지 않습니다."),
     H2H_NOT_AVAILABLE(HttpStatus.NOT_FOUND,"해당 경기에 대한 상대 전적 스탯이 없거나 제공되지 않습니다."),
     RATE_LIMIT_EXCEEDED(HttpStatus.TOO_MANY_REQUESTS,"요청이 너무 많습니다. 잠시 후 다시 시도해주세요."),
+    // 백엔드가 CDN 연결·읽기 중 시간 초과를 감지하거나 CDN 자체에서 HTTP 504를 받으면 반환한다.
     UPSTREAM_TIMEOUT(HttpStatus.GATEWAY_TIMEOUT,"축구 데이터 제공처와의 통신 시간이 초과되었습니다. 잠시 후 다시 시도해주세요."),
-    // API Football(BunnyCDN 경유)이 4xx/5xx로 응답할 때 사용. 우리 서버 버그가 아니라 업스트림 문제이므로
-    // GlobalExceptionAdvice의 catch-all(ERROR 로그 + "서버 내부에 오류 발생")로 새지 않게 ApiFootballClient에서
-    // RestClientResponseException을 잡아 이걸로 변환한다.
+    // CDN을 통해 받은 나머지 4xx·5xx 응답은 외부 데이터 조회 실패로 분류한다.
     UPSTREAM_API_ERROR(HttpStatus.BAD_GATEWAY,"축구 데이터 제공처(API-Football)에 일시적인 오류가 발생했습니다. 잠시 후 다시 시도해주세요.");
     private final HttpStatus status;
     private final String message;

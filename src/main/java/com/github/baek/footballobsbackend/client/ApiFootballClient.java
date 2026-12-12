@@ -259,30 +259,25 @@ public class ApiFootballClient {
     }
 
     /**
-     * CDN(→ API Football)에 GET 요청을 보내고 루트 JsonNode를 반환하는 공통 헬퍼.
-     *
-     * API Football이 자체 오류로 4xx/5xx를 내려줄 때(예: 응답 본문에 "errors":{"bug":"This is on
-     * our side..."}) RestClient가 기본적으로 RestClientResponseException을 던지는데, 이걸 그대로
-     * 흘려보내면 GlobalExceptionAdvice의 catch-all(Exception)에 걸려 "서버 내부에 오류 발생"이라는
-     * 부정확한 500 메시지로 로그가 ERROR 레벨에 찍히고 프론트에도 우리 쪽 버그처럼 보이게 된다.
-     * 여기서 잡아서 업스트림 문제임을 명확히 하는 ApiException(UPSTREAM_API_ERROR, 502)로 변환한다.
-     *
-     * 성공했을 때도 완료 로그(상태 대신 소요시간)를 남긴다 — 기존엔 호출 시작 로그만 있고 실패
-     * 시 WARN만 있어서, 정상적으로 끝난 호출이 얼마나 걸렸는지 알 방법이 없었다. 이 로그와
-     * RequestLoggingFilter의 요청 완료 로그가 같은 requestId(MDC)를 공유하므로, 전체 요청 시간
-     * 중 upstream 대기 시간이 얼마인지 로그만으로 구분할 수 있다. 자세한 설계는 docs/logging.md.
+     * 기본 캐시 정책으로 경기 데이터를 조회하고 응답 JSON의 루트를 반환한다.
      */
     private JsonNode fetchRoot(String path, Object... uriVariables) {
         return fetchRoot(false, path, uriVariables);
     }
 
+    /**
+     * 캐시를 채울 때 CDN 경로 선택을 위임한다. 완료 로그의 durationMs에는 기본 경로와 보조 경로에서
+     * 응답을 얻기까지 걸린 시간이 함께 들어간다. 같은 requestId의 요청 완료 로그와 비교할 수 있다.
+     * CDN이 보낸 HTTP 504와 소켓 시간 초과는 모두 UPSTREAM_TIMEOUT(504)으로 변환하고,
+     * 그 밖의 외부 HTTP 오류 응답은 UPSTREAM_API_ERROR(502)로 변환한다.
+     */
     private JsonNode fetchRoot(boolean refresh, String path, Object... uriVariables) {
         try {
             return responseCache.get(uriFactory.expand(path, uriVariables), () -> {
                 // 이 콜백은 캐시 미적중 또는 명시적 강제 새로고침에서만 실행된다.
                 // acquire를 responseCache.get 앞에 두면 캐시 적중·동시 대기자까지 차감하므로 안 된다.
                 // HTTP 시도 직전에 승인하고, 뒤에서 네트워크가 실패해도 이미 쓴 토큰은 유지한다.
-                // BunnyCDN의 내부 캐시 적중 여부까지 판단하는 것은 아니며, 백엔드→CDN 시도를 센다.
+                // 한 번 승인받은 조회 안에서 routes가 보조 IP로 연결을 시도해도 토큰은 추가로 차감하지 않는다.
                 upstreamRateLimiter.acquire();
                 long startedAt = System.nanoTime();
                 var response = routes.fetch(restClient, path, uriVariables);
