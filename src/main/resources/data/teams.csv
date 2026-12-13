@@ -1026,16 +1026,16 @@ team_id,team_name,ko_name,ko_name_short,primary_color_override,number_color_over
 1524,Comoros,코모로,,009736,ffffff
 1529,Angola,앙골라,,cd022b,fac700
 1530,Cameroon,카메룬,,00723a,f8d80a
-14,Serbia,세르비아,,,
+14,Serbia,세르비아,,b82f3f,ffffff
 21,Denmark,덴마크,,ce1118,ffffff
 24,Poland,폴란드,,ffffff,db143c
-769,Hungary,헝가리,,,
+769,Hungary,헝가리,,a91f23,ffffff
 772,Ukraine,우크라이나,,f6de30,3666a3
 773,Slovakia,슬로바키아,,042e86,ffffff
 774,Romania,루마니아,,ffcc01,054aa1
 778,Albania,알바니아,,ff0000,000000
-1091,Slovenia,슬로베니아,,,
-1104,Georgia,조지아,,,
+1091,Slovenia,슬로베니아,,ffffff,10399a
+1104,Georgia,조지아,,ffffff,ca003d
 1536,Tajikistan,타지키스탄,,dd0e17,ffffff
 1537,India,인도,,ff0000,ffffff
 1538,Malaysia,말레이시아,,,
@@ -1282,17 +1282,17 @@ team_id,team_name,ko_name,ko_name_short,primary_color_override,number_color_over
 2403,Nyiregyhaza,니레지하저,,,
 2410,Kazincbarcikai,카진츠버르치커,,,
 2414,Zalaegerszegi TE,절러에게르세기,ZTE,,
-1110,Andorra,안도라,,,
+1110,Andorra,안도라,,e81d23,ffffff
 5536,Saint Kitts and Nevis,세인트키츠네비스,세인트키츠,,
 5169,Turks and Caicos Islands,터크스 케이커스 제도,터크스 케이커스,,
 5158,Bermuda,버뮤다,,1e284f,f08fb0
-1526,Libya,리비아,,,
-1094,Armenia,아르메니아,,,
+1526,Libya,리비아,,e70013,ffffff
+1094,Armenia,아르메니아,,aa0000,dbc099
 1497,Mauritius,모리셔스,,,
 1549,Maldives,몰디브,,,
 8173,American Samoa,아메리칸사모아,,,
 1506,Ethiopia,에티오피아,,,
-1101,Estonia,에스토니아,,,
+1101,Estonia,에스토니아,,0550f0,ffffff
 8119,Guam,괌,,,
 1553,Afghanistan,아프가니스탄,,,
 1527,Central African Republic,중앙아프리카 공화국,중아공,,
@@ -1301,20 +1301,20 @@ team_id,team_name,ko_name,ko_name_short,primary_color_override,number_color_over
 2995,Eswatini,에스와티니,,,
 5533,Grenada,그레나다,,,
 1491,Mauritania,모리타니,,,
-1116,Israel,이스라엘,,,
+1116,Israel,이스라엘,,ffffff,0038b8
 5538,Brunei,브루나이,,,
-1112,Malta,몰타,,,
+1112,Malta,몰타,,f00b2a,ffffff
 1100,Belarus,벨라루스,,600020,d9ff00
-1099,Finland,핀란드,,,
-1093,Gibraltar,지브롤터,,,
+1099,Finland,핀란드,,ffffff,00308c
+1093,Gibraltar,지브롤터,,dc0d1d,ffffff
 1540,Bhutan,부탄,,,
-1109,Montenegro,몬테네그로,,,
+1109,Montenegro,몬테네그로,,ed1c24,ffcb08
 8169,Cayman Islands,케이맨 제도,,,
-1115,San Marino,산마리노,,,
+1115,San Marino,산마리노,,ffffff,56b4e5
 1517,Congo,콩고,,,
 5535,Pakistan,파키스탄,,,
-1095,Kazakhstan,카자흐스탄,,,
-18,Iceland,아이슬란드,,,
+1095,Kazakhstan,카자흐스탄,,fed53f,133c8c
+18,Iceland,아이슬란드,,0042e5,ffffff
 1556,Myanmar,미얀마,,,
 1560,Bangladesh,방글라데시,,,
 1555,Philippines,필리핀,,ffffff,084389
@@ -1322,9 +1322,9 @@ team_id,team_name,ko_name,ko_name_short,primary_color_override,number_color_over
 1550,Yemen,예멘,,cf0921,ffffff
 5541,Saint Vincent and the Grenadines,세인트빈센트 그레나딘,세인트빈센트,fcd022,007c2e
 1498,Eritrea,에리트레아,,,
-1511,Kenya,케냐,,,
-1117,Greece,그리스,,,
-1514,Rwanda,르완다,,,
+1511,Kenya,케냐,,bb0000,ffffff
+1117,Greece,그리스,,ffffff,14448b
+1514,Rwanda,르완다,,fcbe0a,0a64f2
 1557,Chinese Taipei,중화 타이페이,대만,,
 5162,Guyana,가이아나,,ffc20e,be1e2d
 1515,Seychelles,세이셸,,,
@@ -1338,8 +1338,8 @@ team_id,team_name,ko_name,ko_name_short,primary_color_override,number_color_over
 5157,Bahamas,바하마,,,
 8167,Aruba,아루바,,ffd100,418fde
 1494,Sao Tome and Principe,상투메 프린시페,,,
-1102,Luxembourg,룩셈부르크,,,
-1098,Faroe Islands,페로 제도,,,
+1102,Luxembourg,룩셈부르크,,da2028,ffffff
+1098,Faroe Islands,페로 제도,,ffffff,0000e0
 5164,Nicaragua,니카라과,,132155,ffffff
 1499,Sierra Leone,시에라리온,,,
 1518,Lesotho,레소토,,,
@@ -1348,22 +1348,22 @@ team_id,team_name,ko_name,ko_name_short,primary_color_override,number_color_over
 5540,Saint Lucia,세인트루시아,,005bd0,e9c122
 5539,Puerto Rico,푸에르토리코,,1f376a,ffffff
 1539,Turkmenistan,투르크메니스탄,,,
-1092,Latvia,라트비아,,,
-1114,Moldova,몰도바,,,
-1107,Liechtenstein,리히텐슈타인,,,
+1092,Latvia,라트비아,,a90000,ffffff
+1114,Moldova,몰도바,,214290,ffffff
+1107,Liechtenstein,리히텐슈타인,,133c8c,ffffff
 1495,Malawi,말라위,,,
 5534,Mongolia,몽골,,,
 8168,British Virgin Islands,영국령 버진제도,,,
 1558,Laos,라오스,,,
-1096,Azerbaijan,아제르바이잔,,,
-1103,Bulgaria,불가리아,,,
+1096,Azerbaijan,아제르바이잔,,1969bc,ffffff
+1103,Bulgaria,불가리아,,ffffff,c00e2f
 1528,Burundi,부룬디,,,
 1525,Liberia,라이베리아,,,
-1097,Lithuania,리투아니아,,,
+1097,Lithuania,리투아니아,,fbb900,ffffff
 8172,US Virgin Islands,미국령 버진제도,,,
 1490,Madagascar,마다가스카르,,,
-1492,Gambia,감비아,,,
-1534,Togo,토고,,,
+1492,Gambia,감비아,,ce1126,ffffff
+1534,Togo,토고,,ffce00,006a4e
 8170,Montserrat,몬트세랫,,,
 5526,Antigua and Barbuda,앤티가 바부다,,,
 8050,Somalia,소말리아,,,
@@ -1371,8 +1371,8 @@ team_id,team_name,ko_name,ko_name_short,primary_color_override,number_color_over
 5531,Dominica,도미니카 연방,도미니카,,
 8150,Anguilla,앵귈라,,,
 1509,Guinea,기니,,,
-1106,Cyprus,키프로스,,,
-1513,Guinea-Bissau,기니비사우,,,
+1106,Cyprus,키프로스,,004ec8,ffffff
+1513,Guinea-Bissau,기니비사우,,ce1126,ffffff
 634,Botev Plovdiv,보테프 플로브디프,보테프 Pl.,,
 683,Dunav Ruse,두나프 루세,두나프,,
 853,CSKA Sofia,CSKA 소피아,CSKA Sf.,dd0000,ffffff

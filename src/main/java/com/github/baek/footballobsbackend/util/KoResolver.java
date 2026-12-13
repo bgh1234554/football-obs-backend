@@ -191,7 +191,7 @@ public class KoResolver {
      * 경기장 이름 한글화.
      *
      * [검색 전략]
-     * 1. venue_id로 검색 (API 이름이 바뀌어도 id로 매칭)
+     * 1. venue_id로 검색하고 같은 ID를 공유하는 경기장은 이름으로 구분한다.
      * 2. 이름으로 검색 (venue_id가 없는 경기장 대응)
      * 3. CSV에 없으면 [KO_VENUE_NAME_NEEDED] 로그 + API 영문명 반환
      */
@@ -201,18 +201,20 @@ public class KoResolver {
         JsonNode idNode = venueNode.path("id");
         boolean hasApiId = !idNode.isNull() && !idNode.isMissingNode();
 
-        // 1. ID 검색
+        String[] namedRow = csvLoader.getVenueRow(apiName);
+        // 같은 ID가 여러 경기장에 쓰이면 API 이름까지 일치하는 행을 우선한다.
         if (hasApiId) {
-            String[] row = csvLoader.getVenueRowById(idNode.asLong());
+            long id = idNode.asLong();
+            String[] row = namedRow != null && Long.toString(id).equals(namedRow[0].trim())
+                    ? namedRow : csvLoader.getVenueRowById(id);
             if (row != null) {
                 String nameKo = row.length > 3 ? row[3].trim() : "";
                 return nameKo.isEmpty() ? apiName : nameKo;
             }
         }
         // 2. 이름 검색
-        String[] row = csvLoader.getVenueRow(apiName);
-        if (row != null) {
-            String nameKo = row.length > 3 ? row[3].trim() : "";
+        if (namedRow != null) {
+            String nameKo = namedRow.length > 3 ? namedRow[3].trim() : "";
             return nameKo.isEmpty() ? apiName : nameKo;
         }
         // 3. CSV 미등록
