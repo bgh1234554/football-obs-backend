@@ -21,6 +21,7 @@ import org.apache.hc.client5.http.ConnectTimeoutException;
 import org.apache.hc.client5.http.HttpRoute;
 import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
 import org.apache.hc.client5.http.protocol.HttpClientContext;
+import org.apache.hc.core5.http.ConnectionRequestTimeoutException;
 import org.apache.hc.core5.http.HttpHost;
 import org.apache.hc.client5.http.config.ConnectionConfig;
 import org.apache.hc.client5.http.impl.classic.HttpClients;
@@ -131,6 +132,8 @@ class CdnTransportConfig {
 
     private static HttpComponentsClientHttpRequestFactory factory(CloseableHttpClient http) {
         var factory = new HttpComponentsClientHttpRequestFactory(http);
+        // 연결 풀에서 빈 연결을 기다리는 시간이다. 기본값(3분)이면 풀이 가득 찬 동안 보조 경로로 넘어갈 시간이 사라진다.
+        factory.setConnectionRequestTimeout(Duration.ofSeconds(1));
         // 연결 후 응답 데이터를 읽을 때 기다리는 시간이다. 여러 연결 시도를 합산한 시간은 fetch에서 따로 잰다.
         factory.setReadTimeout(Duration.ofSeconds(10));
         return factory;
@@ -193,9 +196,12 @@ class CdnTransportConfig {
             }
             throw last;
         }
-        /** 다른 IP에서 연결을 다시 맺어 볼 수 있는 오류를 고른다. 응답 읽기 시간 초과는 호출자에게 전달한다. */
+        /**
+         * 다른 IP에서 연결을 다시 맺어 볼 수 있는 오류를 고른다. 모두 요청을 보내기 전의 실패이며,
+         * 연결 풀 대기 시간 초과도 포함한다(보조 경로는 별도 풀을 쓴다). 응답 읽기 시간 초과는 호출자에게 전달한다.
+         */
         private static boolean connectionFailed(ResourceAccessException e) {
-            return e.contains(ConnectTimeoutException.class) || e.contains(ConnectException.class)
+            return e.contains(ConnectTimeoutException.class) || e.contains(ConnectionRequestTimeoutException.class) || e.contains(ConnectException.class)
                     || e.contains(NoRouteToHostException.class) || e.contains(UnknownHostException.class);
         }
 

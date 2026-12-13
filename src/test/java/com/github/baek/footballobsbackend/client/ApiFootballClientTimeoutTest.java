@@ -106,4 +106,44 @@ class ApiFootballClientTimeoutTest {
             server.stop(0);
         }
     }
+
+    @Test
+    @ExtendWith(OutputCaptureExtension.class)
+    void exhaustedPrimaryPoolFailsOverInsteadOfWaitingMinutes(CapturedOutput output) throws Exception {
+        // 기본 경로 풀(경로당 5개)을 응답이 멈춘 요청으로 채운 뒤, 다음 요청이 풀 대기 시간 초과 후
+        // 별도 풀을 쓰는 보조 IP로 넘어가 응답을 받는지 확인한다.
+        var release = new CountDownLatch(1);
+        var arrived = new CountDownLatch(5);
+        var server = HttpServer.create(new InetSocketAddress(0), 0);
+        server.setExecutor(java.util.concurrent.Executors.newCachedThreadPool());
+        server.createContext("/slow", exchange -> {
+            try (exchange) {
+                arrived.countDown();
+                release.await(15, TimeUnit.SECONDS);
+                exchange.sendResponseHeaders(204, -1);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        });
+        server.createContext("/fast", exchange -> {
+            try (exchange) {
+                exchange.sendResponseHeaders(204, -1);
+            }
+        });
+        server.start();
+        String origin = "http://localhost:" + server.getAddress().getPort();
+        var pool = java.util.concurrent.Executors.newFixedThreadPool(5);
+        try (var routes = CdnTransportConfig.routes(origin, "", "127.0.0.1", "")) {
+            for (int i = 0; i < 5; i++) pool.submit(() -> routes.fetch(routes.primary(), "/slow"));
+            assertThat(arrived.await(5, TimeUnit.SECONDS)).isTrue();
+            long started = System.nanoTime();
+            assertThat(routes.fetch(routes.primary(), "/fast").getStatusCode().value()).isEqualTo(204);
+            assertThat(Duration.ofNanos(System.nanoTime() - started)).isLessThan(Duration.ofSeconds(5));
+            assertThat(output).contains("CDN fallback used source=environment ip=127.0.0.1 path=/fast status=204");
+        } finally {
+            release.countDown();
+            pool.shutdownNow();
+            server.stop(0);
+        }
+    }
 }

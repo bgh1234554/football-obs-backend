@@ -3,6 +3,7 @@ package com.github.baek.footballobsbackend.client;
 import java.net.SocketTimeoutException;
 import java.util.concurrent.TimeUnit;
 import com.github.baek.footballobsbackend.config.UpstreamRateLimiter;
+import org.apache.hc.core5.http.ConnectionRequestTimeoutException;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -292,8 +293,8 @@ public class ApiFootballClient {
             throw new ApiException(e.getStatusCode().value() == 504
                     ? ErrorCode.UPSTREAM_TIMEOUT : ErrorCode.UPSTREAM_API_ERROR);
         } catch (RestClientException e) {
-            // 응답 본문을 읽다가 시간 초과가 발생해도 같은 CDN 타임아웃으로 처리한다.
-            if (e.contains(SocketTimeoutException.class)) {
+            // 응답 본문을 읽다가, 또는 모든 경로의 연결 풀 대기에서 시간 초과가 발생해도 같은 CDN 타임아웃으로 처리한다.
+            if (e.contains(SocketTimeoutException.class) || e.contains(ConnectionRequestTimeoutException.class)) {
                 log.warn("CDN request timed out: path={}, cause={}", path, e.getMostSpecificCause().getMessage());
                 throw new ApiException(ErrorCode.UPSTREAM_TIMEOUT);
             }
