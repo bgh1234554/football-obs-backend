@@ -12,6 +12,10 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 
 import java.time.Instant;
 
+/**
+ * 팀별 최근·예정 경기 패널의 두 조회 경로를 제공한다.
+ * 같은 teamId 검증을 거치며 조회 방향만 다르다. 경기 상세의 지난 명단 조회와는 별개다.
+ */
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/fixtures")
@@ -35,6 +39,7 @@ public class TeamFixturesController {
     }
 
     // 새 조회 API의 누락/형식 오류만 400으로 처리한다.
+    // 값이 빠지거나 숫자로 변환되지 않은 경우와 양수가 아닌 경우를 같은 오류 형식으로 반환한다.
     @ExceptionHandler({ServletRequestBindingException.class, MethodArgumentTypeMismatchException.class,
             IllegalArgumentException.class})
     public ResponseEntity<ErrorResult> invalidTeamId(Exception exception, HttpServletRequest request) {

@@ -5,6 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+/** 현재 팀을 기준으로 이벤트 주체와 상대 선수를 함께 보낸다. 교체 이벤트에서는 player가 나간 선수이고 assist가 들어온 선수다. */
 @Data
 @Builder
 @NoArgsConstructor

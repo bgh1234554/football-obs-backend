@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 
 import java.util.List;
 
+/** 경기 상세 응답의 최상위 객체다. 양 팀이 공유하는 현재 경기 기록과 팀별 명단·결장 정보를 구분한다. */
 @Data
 @Builder
 @NoArgsConstructor

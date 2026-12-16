@@ -5,6 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+/** 경기별 결장 사유와 선수 정보를 묶는다. 팀 ID는 홈·원정 목록을 분리하는 기준으로 사용한다. */
 @Data
 @Builder
 @NoArgsConstructor

@@ -5,6 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+/** 한 경기의 선수별 출전 기록과 개인 통계를 담는다. 시즌 통계와 달리 해당 경기의 평점과 주장 여부를 명단에 연결한다. */
 @Data
 @Builder
 @NoArgsConstructor

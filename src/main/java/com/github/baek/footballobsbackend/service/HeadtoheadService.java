@@ -46,6 +46,9 @@ public class HeadtoheadService {
         long startedAt = System.nanoTime();
 
         JsonNode entries = apiClient.getHeadtoHeadRecord(teamA, teamB);
+        // 응답 모양에 따라 두 경로의 결과가 다르다. 배열 자체가 없으면 여기서 빈 목록을 반환한다.
+        // 정상 배열이지만 원소가 0개라면 아래의 H2H_NOT_AVAILABLE 처리까지 진행한다.
+        // 둘을 한 조건으로 합치면 호출자가 받는 응답이 달라진다.
         if (entries == null || !entries.isArray()) {
             log.debug("getHeadtoHead done teamA={} teamB={} matches=0 durationMs={}",
                     teamA, teamB, TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - startedAt));
@@ -87,6 +90,8 @@ public class HeadtoheadService {
         String leagueApiName = league.path("name").asText();
 
         // 2. 홈/원정 팀 파싱
+        // teamA와 teamB는 어떤 두 팀을 조회할지 정하는 조건이다. 과거 맞대결에서는
+        // 지금의 홈팀이 원정이었을 수 있어 각 경기의 teams에 있는 순서를 그대로 사용한다.
         JsonNode homeTeam  = teamsNode.path("home");
         JsonNode awayTeam  = teamsNode.path("away");
         long homeTeamId    = homeTeam.path("id").asLong();
@@ -98,6 +103,8 @@ public class HeadtoheadService {
         JsonNode venueNode = fixture.path("venue");
 
         // 4. 페널티 슛아웃 점수 추출 — null이면 PSO 없는 경기
+        // 예를 들어 연장 종료 1대1, 승부차기 4대3이면 goals와 penalty를 각각 유지한다.
+        // 두 값을 더해 5대4로 만들면 실제 경기 득점과 승부차기 성공 횟수를 구분할 수 없다.
         JsonNode penaltyNode     = score.path("penalty");
         Integer homePenaltyScore = penaltyNode.path("home").isNull() ? null : penaltyNode.path("home").asInt();
         Integer awayPenaltyScore = penaltyNode.path("away").isNull() ? null : penaltyNode.path("away").asInt();

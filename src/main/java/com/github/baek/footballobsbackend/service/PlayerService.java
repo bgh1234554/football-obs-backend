@@ -73,6 +73,10 @@ public class PlayerService {
 
     /** 숫자는 ID, 문자는 공백을 보존한 영문 이름으로 원본 한 페이지를 검색한다. */
     public PlayerSearchResponseDto searchPlayers(String input, String requestedPage) {
+        // 숫자만 들어오면 선수 ID로, 그 밖의 입력은 이름으로 검색한다.
+        // ID는 00042와 42가 같은 조회이므로 숫자로 읽었다가 문자열로 되돌려 주소를 통일한다.
+        // 이름 검색의 최소 길이는 화면에 보이는 문자와 UTF-16 길이가 달라질 수 있어
+        // 코드 포인트 수로 확인한다. 보조 평면 문자 하나가 길이 두 칸을 차지하는 경우가 그 예다.
         String query = input == null ? "" : input;
         if (query.strip().matches("[0-9]+")) query = query.strip();
         int page;
@@ -88,6 +92,8 @@ public class PlayerService {
         // ID는 단건이므로 원본 1페이지만 조회한다.
         boolean byId = query.matches("[0-9]+");
         if (byId) query = String.valueOf(Long.parseLong(query));
+        // ID 검색의 결과는 한 선수에 한정하므로 이름 검색에서 몇 페이지를 보다가 넘어왔든
+        // 첫 페이지를 요청한다. 페이지 번호도 응답을 만들 때 같은 기준으로 1로 고정한다.
         JsonNode root = apiClient.searchPlayerProfiles(query, byId ? 1 : page);
         List<PlayerSearchItemDto> players = new ArrayList<>();
         for (JsonNode item : root.path("response")) {
@@ -127,6 +133,8 @@ public class PlayerService {
         LocalDate today = LocalDate.now();
         int year = today.getYear();
         boolean includeTwoYearsAgo = today.isBefore(LocalDate.of(year, 7, 1));
+        // 예를 들어 2026년 5월에는 2025년에 시작한 리그가 아직 진행 중일 수 있다.
+        // 직전 완료 시즌을 보려면 2024년도 필요하다. 7월 1일부터는 2025·2026년만 조회한다.
         List<Integer> seasons = includeTwoYearsAgo
                 ? List.of(year - 2, year - 1, year)
                 : List.of(year - 1, year);
@@ -147,6 +155,8 @@ public class PlayerService {
 
         // 시즌 스탯이 없을 때: /players/profiles 로 선수 프로필만이라도 반환
         // (이름·사진이 있어야 ID 연결 팝업이 정상 동작함)
+        // 시즌 통계가 한 건도 없는 경우에도 선수 프로필은 존재할 수 있다.
+        // 선수 자체를 찾지 못한 경우와 통계 탭에 표시할 기록만 없는 경우를 구분한다.
         if (result.isEmpty()) {
             JsonNode profileResponse = apiClient.getPlayerProfile(playerId);
             if (profileResponse != null && profileResponse.isArray() && !profileResponse.isEmpty()) {
@@ -185,6 +195,9 @@ public class PlayerService {
 
         Map<String, List<PlayerSeasonStatDto>> result = new LinkedHashMap<>();
         PlayerInfoDto player = null;
+        // 예를 들어 2022년을 요청하고 2021년에만 기록이 있다면 응답 키는 2021이다.
+        // 빈 해를 건너뛰되 첫 성공에서 멈춘다. 요청 연도를 1회로 세므로 탐색 폭이 3이면
+        // 2022·2021·2020까지만 검사한다. 1990년 이전은 남은 횟수와 무관하게 제외한다.
         for (int s = season; s > season - OLDER_SEASON_LOOKBACK && s >= 1990; s--) {
             JsonNode response = apiClient.getPlayerStats(playerId, s);
             if (response == null || !response.isArray() || response.isEmpty()) continue;
@@ -275,6 +288,9 @@ public class PlayerService {
         }
 
         //리그 id 순으로 정렬
+        // 리그 ID 하나로 전체를 정렬하면 낮은 ID의 친선전이 공식전 사이로 들어간다.
+        // 두 묶음을 따로 정렬한 뒤 이어 붙여 공식전 우선 순서를 유지한다. 같은 대회의
+        // 서로 다른 소속팀 기록은 합산하지 않으므로 이적 전후 행이 각각 남는다.
         officialGames.sort(Comparator.comparingInt(this::leagueSortId));
         friendlies.sort(Comparator.comparingInt(this::leagueSortId));
 
@@ -383,7 +399,8 @@ public class PlayerService {
     }
 
     private final List<Integer> FRIENDLIES_LEAGUES = List.of(10,666,667);
-    /** 친선경기 판별: 리그 id 667 또는 API 이름에 "friend" 포함 (대소문자 무관). */
+    /** 대회 ID가 친선 대회 목록에 있거나 원문 이름에 대소문자 구분 없이 friend가 포함되면 친선전으로 분류한다. */
+    // 대회 이름의 번역 상태에 따라 분류가 바뀌지 않도록 API의 영문 원문을 비교한다.
     private boolean isFriendlyLeague(Integer leagueId, String apiLeagueName) {
         if (leagueId != null && FRIENDLIES_LEAGUES.contains(leagueId)) return true;
         return apiLeagueName != null && apiLeagueName.toLowerCase().contains("friend");

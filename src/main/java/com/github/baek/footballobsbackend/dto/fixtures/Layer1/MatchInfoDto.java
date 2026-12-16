@@ -5,6 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+/** 점수판과 경기 정보 패널이 공유하는 기본 정보다. 일반 득점과 승부차기 합계는 별개로 전달한다. */
 @Data
 @Builder
 @NoArgsConstructor

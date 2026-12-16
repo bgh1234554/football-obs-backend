@@ -5,6 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+/** 포메이션의 한 자리 또는 벤치 한 행에 해당한다. 등번호와 선수 ID는 용도가 달라 각각 유지한다. */
 @Data
 @Builder
 @NoArgsConstructor

@@ -5,6 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+/** 드리블 시도와 성공 횟수, 상대 드리블에 돌파당한 횟수를 구분한다. */
 @Data
 @Builder
 @NoArgsConstructor

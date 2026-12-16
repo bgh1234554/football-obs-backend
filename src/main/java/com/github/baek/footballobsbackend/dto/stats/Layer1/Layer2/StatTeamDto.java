@@ -5,6 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+/** 시즌 기록이 쌓인 당시 소속 팀을 나타낸다. 현재 소속 팀과 다를 수 있다. */
 @Data
 @Builder
 @NoArgsConstructor

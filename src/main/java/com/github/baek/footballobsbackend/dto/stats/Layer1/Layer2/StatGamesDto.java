@@ -5,6 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+/** 시즌 출전 횟수, 선발 횟수와 누적 출전 시간을 구분한다. appearences는 원본 API의 필드 철자를 따른다. */
 @Data
 @Builder
 @NoArgsConstructor

@@ -5,6 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+/** 대회와 시즌을 함께 식별한다. 같은 대회라도 시즌이 바뀌면 별도의 기록으로 표시한다. */
 @Data
 @Builder
 @NoArgsConstructor

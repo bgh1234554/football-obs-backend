@@ -5,6 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+/** 필드 선수의 득점·도움과 골키퍼의 실점·선방 기록을 같은 시즌 통계에 담는다. */
 @Data
 @Builder
 @NoArgsConstructor

@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import org.springframework.http.HttpStatus;
 
+/** 오류 종류별 HTTP 상태와 기본 안내 문구를 한곳에서 관리한다. */
 @AllArgsConstructor
 @Getter
 public enum ErrorCode {

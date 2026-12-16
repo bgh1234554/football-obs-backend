@@ -59,6 +59,11 @@ public final class MojibakeRepair {
     /** 깨진 문자열이면 복구한 값, 아니면 원본을 그대로 반환한다. null은 null. */
     public static String repair(String value) {
         if (value == null) return null;
+        // 예를 들어 é의 UTF-8 바이트는 C3 A9다. 두 바이트를 각각 서유럽 문자로
+        // 해석하면 Ã©가 된다. repairOnce는 그 두 문자에서 원래 바이트를 재구성한 뒤
+        // UTF-8로 한 번에 읽는다. HTML 엔티티 형태로 온 문자는 먼저 풀어야 역변환이 가능하다.
+        // 이미 정상인 é만 있다면 E9 한 바이트로는 UTF-8 문자가 완성되지 않아 변환이 거절된다.
+        // 두 번 잘못 해석된 값까지 처리하되 각 단계에서 실패하면 마지막으로 성공한 값을 유지한다.
         String current = unescapeHtmlEntities(value);
         for (int i = 0; i < 2; i++) {
             String repaired = repairOnce(current);
@@ -73,6 +78,8 @@ public final class MojibakeRepair {
         if (node == null) return;
         if (node.isObject()) {
             ObjectNode obj = (ObjectNode) node;
+            // 객체의 필드 이름은 API 규약이므로 값만 고친다. 순회 중에는 바뀐 문자열을 모으고
+            // 순회가 끝난 뒤 같은 키에 덮어쓴다. 중첩 객체와 배열은 내부에서 직접 갱신한다.
             Map<String, String> replacements = new HashMap<>();
             for (Map.Entry<String, JsonNode> field : obj.properties()) {
                 JsonNode child = field.getValue();
@@ -115,6 +122,8 @@ public final class MojibakeRepair {
                 continue;
             }
             hasNonAscii = true;
+            // 예를 들어 €의 유니코드 값은 0x20AC지만 Windows-1252에서 원래 바이트는 0x80이다.
+            // 하위 8비트만 취하면 0xAC가 되므로 특수 문자 표를 먼저 확인한다.
             Byte special = CP1252_SPECIAL.get(c);
             if (special != null) {
                 bytes[i] = special;
@@ -126,6 +135,8 @@ public final class MojibakeRepair {
             }
         }
         if (!hasNonAscii) return null;
+        // 손실이 있는 디코딩도 문자열을 반환할 수 있다. 잘못된 바이트를 대체 문자로 바꾸면
+        // 정상 이름을 복구 불가능하게 덮어쓰므로 한 글자라도 잘못되면 이번 시도 전체를 버린다.
         CharsetDecoder decoder = StandardCharsets.UTF_8.newDecoder()
                 .onMalformedInput(CodingErrorAction.REPORT)
                 .onUnmappableCharacter(CodingErrorAction.REPORT);

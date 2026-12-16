@@ -6,6 +6,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+/** 선수의 한 팀·대회 조합에 해당하는 시즌 통계다. 출전과 교체, 공격과 수비 등 원본의 통계 구분을 유지한다. */
 @Data
 @Builder
 @NoArgsConstructor

@@ -6,6 +6,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+/** 선수 상세에서 대회를 바꾸어도 공통으로 표시하는 인적 사항과 사진 주소를 담는다. */
 @Data
 @Builder
 @NoArgsConstructor

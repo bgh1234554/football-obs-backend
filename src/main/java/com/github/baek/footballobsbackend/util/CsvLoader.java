@@ -162,6 +162,9 @@ public class CsvLoader {
         Map<String, List<Long>> groups = new HashMap<>();
         Map<Long, String[]> parsedByPlayer = new HashMap<>();
 
+        // 첫 번째 순회는 한 글자로 줄였을 때 결과가 어떻게 겹칠지 미리 계산한다.
+        // 예를 들어 Ju. 벨링엄과 J. 벨링엄은 둘 다 j|벨링엄에 들어간다. 이미 한 글자인
+        // 선수도 이 단계에서 빼면 안 된다. 본인은 줄일 수 없지만 다른 선수와 충돌하기 때문이다.
         for (Map.Entry<Long, String[]> entry : players.entrySet()) {
             String[] row = entry.getValue();
             if (row.length < 7) continue;
@@ -178,6 +181,8 @@ public class CsvLoader {
             String key = KoreanInitialUtil.reducedKey(parsed[0], parsed[1]);
             List<Long> group = groups.get(key);
             if (group != null && group.size() > 1) {
+                // 여기서는 줄일 가능성이 있는 ID만 기억한다. CSV의 실제 이름을 바꿔 버리면
+                // 두 선수가 한 경기에 같이 나왔을 때 다시 긴 이니셜을 표시할 근거가 사라진다.
                 koShortInitialCollisionPlayerIds.add(entry.getKey());
             }
         }
@@ -412,6 +417,12 @@ public class CsvLoader {
         String inputLead = inputTokens[0];
         if (inputCore.isEmpty()) return null;
 
+        // 주심은 선수 ID처럼 확실한 연결 키가 없다. 예를 들어 입력이 M. Oliver라면
+        //   Michael Oliver는 끝 단어가 같고 첫 단어가 약어와 호환되므로 후보로 남는다.
+        //   David Oliver는 첫 글자가 달라서, Michael Owen은 끝 단어가 달라서 탈락한다.
+        //   국가가 양쪽에 모두 있다면 다른 국가의 후보도 제외한다. 한쪽이 비면 판단을 보류한다.
+        // 이 비교는 중간 이름을 검사하지 않는다. 따라서 먼저 찾은 행을 바로 채택하지 않고
+        // 끝까지 읽은 뒤 서로 다른 한글 표기가 하나만 남을 때에만 그 표기를 사용한다.
         Set<String> matches = new HashSet<>();
         for (String[] row : refereeEntries) {
             String[] rowTokens = row[0].split("\\s+");
@@ -425,6 +436,7 @@ public class CsvLoader {
             }
 
             if (!refereeLeadTokensCompatible(inputLead, rowTokens[0])) continue;
+            // 같은 주심의 약어 행과 전체 이름 행이 모두 맞아도 한글 결과가 같으면 한 후보로 센다.
             matches.add(row[2]);
         }
         return matches.size() == 1 ? matches.iterator().next() : null;
@@ -538,6 +550,9 @@ public class CsvLoader {
      */
     public String[] getPlayerRowByName(String apiName) {
         if (apiName == null || apiName.isBlank()) return null;
+        // 이 경로는 ID가 없는 선수에게 CSV의 다른 사람 이름을 붙일 위험이 있다.
+        // 점과 공백을 정리한 뒤 J. Silva가 j silva로 남으면 j 하나로는 João와 José를
+        // 구별할 수 없다. 한 글자 토큰을 발견하면 조회를 중단하고 호출자가 원문을 쓰게 한다.
         String key = normalizeForPlayerMatch(apiName);
         for (String token : key.split(" ")) {
             if (token.codePointCount(0, token.length()) == 1) return null;
@@ -549,6 +564,9 @@ public class CsvLoader {
         if (row.length <= 2 || row[2].isBlank()) return;
         String key = normalizeForPlayerMatch(row[2]);
         if (key.isEmpty() || ambiguousPlayerFullNames.contains(key)) return;
+        // 같은 이름에 ID 10, 20, 30이 차례로 들어오는 경우를 생각한다.
+        // 10은 색인에 등록하고 20이 들어오는 시점에 기존 등록을 지운다. 삭제만 해 두면
+        // 30이 다시 유일한 후보처럼 등록되므로 모호한 키 집합에도 남겨 이후 등록을 막는다.
         String[] previous = playersByFullName.putIfAbsent(key, row);
         if (previous != null && !previous[0].trim().equals(row[0].trim())) {
             playersByFullName.remove(key);

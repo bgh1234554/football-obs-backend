@@ -247,6 +247,9 @@ public class KoResolver {
     public String buildRefereeName(String refereeStr) {
         if (refereeStr == null || refereeStr.isBlank()) return null;
 
+        // 주심 문자열은 이름만 오기도 하고 이름 뒤에 국가가 붙기도 한다.
+        // 정확한 키를 찾을 때는 CSV가 두 형태를 모두 색인하므로 입력을 그대로 넘긴다.
+        // 약어를 비교할 때는 국가가 성으로 해석되지 않도록 두 부분을 분리해서 넘긴다.
         int sep = refereeStr.indexOf(", ");
         if (sep < 0) {
             String nameKo  = csvLoader.getRefereeNameKo(refereeStr);
@@ -298,6 +301,9 @@ public class KoResolver {
     public ResolvedName resolvePlayerName(long playerId, String apiName) {
         // id=0: 축약명으로 신원을 추정하지 않고 전체 이름 일치만 허용한다.
         if (playerId == 0) {
+            // 0은 여러 미확인 선수에게 공통으로 들어오는 값이다. 이 값을 ID 색인의 키로 쓰면
+            // 서로 다른 선수가 모두 같은 사람이 된다. 이름 색인이 유일한 후보를 보장할 때만
+            // 한글 이름을 채우고, 결정할 수 없으면 API 이름을 표시용으로만 정리한다.
             String[] row = csvLoader.getPlayerRowByName(apiName);
             if (row != null) {
                 String koShort = (row.length > 6) ? row[6].trim() : "";
@@ -351,6 +357,12 @@ public class KoResolver {
      * id=0(라인업 응답에 실제 id가 안 온 선수)은 대상에서 제외 — 별도의 이름 기반 매칭 경로를 탄다.
      */
     public Map<Long, String> computeInitialShrinkOverrides(Collection<Long> fixturePlayerIds) {
+        // 여기서의 모집단은 CSV 전체가 아니라 FixtureService.lineupInitials가 모은 선수다.
+        // CSV에서 Ju. 벨링엄과 J. 벨링엄이 같은 키로 분류됐다고 가정한다.
+        //   Ju.만 선발에 있고 J.가 명단에 없다면 Ju.를 J.로 줄여도 구별에 문제가 없다.
+        //   상대 팀 벤치라도 J.가 있으면 줄인 결과가 겹치므로 원래 표기를 유지한다.
+        //   CSV에서부터 같은 키를 가진 다른 선수가 없는 Kh. 같은 표기는 축약 대상에서 제외한다.
+        // 이 때문에 첫 순회에서는 한 글자 이니셜도 그룹에 넣고 두 번째 순회에서만 건너뛴다.
         Map<String, List<Long>> groups = new HashMap<>();
         Map<Long, String[]> parsedByPlayer = new HashMap<>();
 
@@ -374,6 +386,8 @@ public class KoResolver {
             List<Long> group = groups.get(key);
             if (group != null && group.size() > 1) continue; // 이 경기 안에서도 실제 동명이인 충돌 존재 — 유지
 
+            // 바뀌는 선수만 맵에 담는다. 호출자가 원래 이름과 합쳐 쓰므로 한글 전체 이름과
+            // CSV 원본은 그대로 남고 다른 경기의 표시 규칙에도 영향을 주지 않는다.
             overrides.put(playerId, parsed[0].substring(0, 1) + ". " + parsed[1]);
         }
         return overrides;
@@ -386,6 +400,9 @@ public class KoResolver {
      * id=0과 동일하게 취급 — 오타/미등록 id로 인해 ID 조회만으로는 못 찾는 경우 대응)
      */
     public ResolvedName resolveCoachName(long coachId, String apiName) {
+        // 감독은 양수 ID가 있어도 CSV에 그 ID가 없으면 이름으로 다시 찾는다.
+        // 이미 등록된 ID라면 이름의 철자가 달라도 ID를 우선한다. 미등록 감독을 찾는 경로와
+        // 등록된 감독의 빈 한글 칸을 보충하는 경로를 구분해야 동명이인으로 바뀌지 않는다.
         if (coachId == 0 || !csvLoader.hasCoachId(coachId)) {
             String[] row = csvLoader.getCoachRowByName(apiName);
             if (row != null) {

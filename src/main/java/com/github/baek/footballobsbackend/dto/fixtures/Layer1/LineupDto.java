@@ -9,6 +9,7 @@ import lombok.NoArgsConstructor;
 
 import java.util.List;
 
+/** 한 팀의 화면 표시용 명단이다. previousFixture가 있으면 선발은 지난 경기 자료이며 벤치의 출처는 includesSubstitutes로 구분한다. */
 @Data
 @Builder
 @NoArgsConstructor

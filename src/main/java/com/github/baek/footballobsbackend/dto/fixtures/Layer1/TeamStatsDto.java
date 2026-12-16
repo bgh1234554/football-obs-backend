@@ -5,6 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+/** 한 경기에서 한 팀이 기록한 팀 통계다. 원본의 항목별 통계를 화면에서 사용할 필드로 변환해 전달한다. */
 @Data
 @Builder
 @NoArgsConstructor

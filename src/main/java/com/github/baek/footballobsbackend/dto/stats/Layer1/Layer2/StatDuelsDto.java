@@ -5,6 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+/** 전체 경합 수와 그중 승리한 횟수를 전달한다. */
 @Data
 @Builder
 @NoArgsConstructor

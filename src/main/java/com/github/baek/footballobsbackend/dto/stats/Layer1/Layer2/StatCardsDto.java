@@ -5,6 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+/** 경고 누적에 의한 퇴장과 직접 퇴장을 구분할 수 있도록 yellowred와 red를 따로 유지한다. */
 @Data
 @Builder
 @NoArgsConstructor

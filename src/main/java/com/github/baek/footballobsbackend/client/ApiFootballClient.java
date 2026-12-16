@@ -147,16 +147,25 @@ public class ApiFootballClient {
         return getTeamFixtures(teamId, upcoming, false);
     }
 
+    // upcoming은 조회 방향이고 refresh는 캐시 정책이다. 직접 새로고침해도 최근 일정이 예정 일정으로 바뀌지 않는다.
+    // 예를 들어 지난 경기 명단에서 수동 새로고침을 누르면 upcoming=false, refresh=true다.
+    // 이때도 last를 요청해야 한다. 예정 경기 탭의 일반 조회는 upcoming=true, refresh=false로
+    // next를 요청하면서 아직 만료되지 않은 같은 주소의 응답을 재사용할 수 있다.
     public JsonNode getTeamFixtures(long teamId, boolean upcoming, boolean refresh) {
         return teamFixtures(fetchRoot(refresh, "/fixtures?team=" + teamId + (upcoming ? "&next=6" : "&last=6")));
     }
 
     /** 팀 단위 기간 조회에는 시즌이 필수이며 같은 날의 선후 관계는 호출자가 킥오프로 판정한다. */
     public JsonNode getTeamHistory(long teamId, int season, LocalDate through, boolean refresh) {
+        // 과거 경기도 그 경기 날짜부터 1년을 거슬러 조회한다. 오늘 날짜에 따라 검색 범위가 이동하지 않는다.
         return teamFixtures(fetchRoot(refresh, "/fixtures?team=" + teamId + "&season=" + season
                 + "&from=" + through.minusYears(1) + "&to=" + through));
     }
 
+    // 최근·예정·시즌별 조회 모두 같은 응답 구조를 검증한다. 정상적인 빈 배열은 그대로 반환한다.
+    // 일정이 없다는 정상 응답은 빈 배열로 남아야 날짜 범위를 넓혀 재조회할 수 있다.
+    // 반면 파라미터 오류로 같은 빈 배열이 왔다면 정상적인 조회 결과로 저장하지 않는다.
+    // 그래서 response를 추출하기 전에 원본의 errors부터 확인한다.
     private JsonNode teamFixtures(JsonNode root) {
         // 원본 API는 HTTP 200에도 errors를 담을 수 있으므로 빈 경기 목록과 구분한다.
         if (root == null || (!root.path("errors").isEmpty() && !root.path("errors").isMissingNode())) {
@@ -285,6 +294,10 @@ public class ApiFootballClient {
      * 응답을 얻기까지 걸린 시간이 함께 들어간다. 같은 requestId의 요청 완료 로그와 비교할 수 있다.
      * CDN이 보낸 HTTP 504와 소켓 시간 초과는 모두 UPSTREAM_TIMEOUT(504)으로 변환하고,
      * 그 밖의 외부 HTTP 오류 응답은 UPSTREAM_API_ERROR(502)로 변환한다.
+     *
+     * 경로와 변수로 만든 최종 URI가 캐시 키다. 같은 팀이어도 시즌이나 조회 날짜가
+     * 다르면 별도 항목이다. 네트워크 요청과 깨진 문자 복구는 새 응답을 받는 경로에서
+     * 처리하고, 개별 API가 response 배열을 꺼내기 전까지 paging과 errors를 보존한다.
      */
     private JsonNode fetchRoot(boolean refresh, String path, Object... uriVariables) {
         try {

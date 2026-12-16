@@ -78,6 +78,9 @@ public class UpstreamRateLimiter {
      * 기본값 15/4000은 처음 최대 15건, 이후 평균 4초마다 1건이며 분당 고정 창이 아니다.
      */
     private Bucket bucket(long capacity, long refillMs) {
+        // capacity는 한꺼번에 보낼 수 있는 최대량이고 refillMs는 토큰 하나가 돌아오는 간격이다.
+        // 예를 들어 용량 5, 간격 1초라면 처음 5건을 소진한 뒤 2초가 지나면 2건을 더 쓸 수 있다.
+        // 오래 쉬어도 최초 용량을 넘겨 적립되지는 않는다.
         return Bucket.builder().withCustomTimePrecision(time).addLimit(Bandwidth.builder()
                 .capacity(capacity).refillGreedy(1, Duration.ofMillis(refillMs)).build()).build();
     }
@@ -127,6 +130,10 @@ public class UpstreamRateLimiter {
         observeGlobalUsage(global.getAvailableTokens());
         Bucket client = clients.get(ip, key -> bucket(ipCapacity, ipRefillMs));
         // estimate는 승인 가능 여부와 대기시간만 계산하고 토큰은 소비하지 않는다.
+        // 개인과 전체 잔량이 각각 (1, 0)이라면 이 요청은 실패하고 개인 잔량은 1이어야 한다.
+        // 반대로 (0, 1)에서 전체 잔량을 먼저 쓰면 관계없는 다른 사용자까지 한 건을 잃는다.
+        // 양쪽 모두 가능할 때만 차감하고, 판단과 차감 사이에 다른 요청이 같은 마지막 토큰을
+        // 쓰지 못하도록 메서드 전체를 같은 인스턴스의 잠금 안에서 실행한다.
         var personal = client.estimateAbilityToConsume(1);
         var shared = global.estimateAbilityToConsume(1);
         if (!personal.canBeConsumed() || !shared.canBeConsumed()) {
@@ -134,6 +141,8 @@ public class UpstreamRateLimiter {
             // 재시도에는 양쪽 모두 토큰이 필요하므로 대기시간도 큰 값을 선택한다.
             // 이 분기에서는 어떤 버킷의 토큰도 차감하지 않는다.
             boolean globalBlocked = shared.getNanosToWaitForRefill() >= personal.getNanosToWaitForRefill();
+            // 개인 제한이 120ms 뒤에 풀려도 전체 제한이 400ms 남았다면 400ms를 기다려야 한다.
+            // 밀리초 미만의 나머지는 올림한다. 내림하면 안내한 시각에 재요청해도 다시 거절될 수 있다.
             long waitNanos = Math.max(personal.getNanosToWaitForRefill(), shared.getNanosToWaitForRefill());
             throw new UpstreamRateLimitException(globalBlocked ? "upstream-global" : "upstream-ip",
                     globalBlocked ? globalCapacity : ipCapacity, Math.max(1L, (waitNanos - 1L) / 1_000_000L + 1L));
@@ -152,6 +161,9 @@ public class UpstreamRateLimiter {
      * 별도 타이머나 HTTP 호출 없이 acquire의 기존 잠금 안에서 현재 토큰만 관측한다.
      */
     private void observeGlobalUsage(long remaining) {
+        // 80%를 넘나들 때마다 똑같은 경고가 발생하지 않도록 이미 알린 가장 높은 구간을 기억한다.
+        // 예를 들어 81 → 79 → 82에서는 80 경고가 한 번만 나오고, 60 이하로 회복한 뒤에는
+        // 다시 80 경고가 가능하다. 마지막 토큰까지 소진한 경우만 100 구간으로 분리한다.
         double usedPercent = (globalCapacity - remaining) * 100.0 / globalCapacity;
         if (usedPercent <= 60) lastGlobalUsageBand = 0;
         int band = remaining == 0 ? 100 : Math.min(95, (int) (usedPercent / 5) * 5);
