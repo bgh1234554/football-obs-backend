@@ -28,6 +28,12 @@ final class CdnResponseCache {
         this(Clock.systemUTC(), Ticker.systemTicker());
     }
 
+    /**
+     * 실제 날짜를 읽는 시계와 경과 시간을 재는 시계를 분리한다.
+     *
+     * @param clock 서버의 현재 날짜와 HTTP Date를 비교하기 위한 시계
+     * @param ticker 요청 소요 시간과 캐시 만료를 나노초 단위로 측정하는 시간원
+     */
     CdnResponseCache(Clock clock, Ticker ticker) {
         this.clock = clock;
         this.ticker = ticker;
@@ -62,6 +68,14 @@ final class CdnResponseCache {
         return get(uri, fetch, false);
     }
 
+    /**
+     * 같은 주소의 응답을 공유하되 호출자가 수정할 수 있도록 본문은 복사해서 돌려준다.
+     *
+     * @param uri 쿼리 문자열까지 포함한 캐시 키. 팀이나 시즌이 달라지면 별도 항목이 된다.
+     * @param fetch 실제로 CDN을 호출하는 함수. 일반 조회에서 캐시가 유효하면 실행하지 않는다.
+     * @param refresh {@code false}면 같은 주소의 유효한 항목을 반환한다. {@code true}면 기존 값이 있어도 fetch를 실행한다.
+     *     새 응답을 저장할 수 있는 기간은 그 응답의 헤더를 보고 다시 정한다.
+     */
     JsonNode get(URI uri, Supplier<ResponseEntity<JsonNode>> fetch, boolean refresh) {
         java.util.function.Function<URI, Entry> load = key -> {
             long started = ticker.read();
@@ -94,6 +108,9 @@ final class CdnResponseCache {
     /**
      * 재사용 가능한 시간을 나노초 단위로 반환한다. 0이면 이번 응답만 전달하고 다음 요청에서 다시 조회한다.
      * 오류 본문이나 불완전한 페이지 정보를 정상 경기 데이터로 보관하지 않는다.
+     *
+     * @param response 본문과 캐시 관련 HTTP 헤더를 함께 담은 CDN 응답
+     * @param responseDelay 요청 시작부터 응답을 받기까지 흐른 시간(나노초). Age 헤더는 초 단위이므로 변환해 더한다.
      */
     private long remainingTtl(ResponseEntity<JsonNode> response, long responseDelay) {
         JsonNode body = response.getBody();

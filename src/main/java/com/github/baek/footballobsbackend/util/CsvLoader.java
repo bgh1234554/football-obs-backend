@@ -408,6 +408,9 @@ public class CsvLoader {
      * 내려줘서 CSV에 한쪽 형식만 등록돼 있으면 정확 일치가 깨지는 문제 보정.
      * 마지막 토큰(성, 또는 한국식 표기의 이름 뒷부분)이 같고 나머지 선행 토큰이 이니셜로 봐도
      * 양립 가능하면 동일 인물로 간주한다. 후보가 둘 이상으로 모호하면 null(오매칭보다 미매칭이 안전).
+     *
+     * @param name 국가를 떼어 낸 주심 원문 이름. 첫 단어의 약어와 마지막 단어를 비교한다.
+     * @param country 입력에서 확인한 국가. 입력과 CSV 양쪽에 모두 값이 있을 때만 국가가 다른 후보를 제외한다.
      */
     public String getRefereeNameKoFuzzy(String name, String country) {
         if (name == null || name.isBlank()) return null;
@@ -544,9 +547,12 @@ public class CsvLoader {
     // 조회 메서드 — null 반환 시 호출부에서 영문 fallback 처리할 것
     // ──────────────────────────────────────────────────────────────
 
-    /** ID 없는 선수의 전체 이름 조회. 대소문자/하이픈/공백 차이만 허용한다.
+    /**
+     * ID 없는 선수의 전체 이름 조회. 대소문자/하이픈/공백 차이만 허용한다.
      * CSV에 후보가 하나뿐이어도 J. Mickels 같은 이니셜은 신원 확인 근거가 아니다.
      * Joy Sloyd Mickels와 Joy-Lance Mickels를 합치지 않도록 중간 이름도 보존한다.
+     *
+     * @param apiName ID로 식별할 수 없는 선수의 원문 이름. 한 글자 이니셜이 포함되거나 이름에 여러 ID가 대응하면 매칭하지 않는다.
      */
     public String[] getPlayerRowByName(String apiName) {
         if (apiName == null || apiName.isBlank()) return null;
@@ -731,6 +737,9 @@ public class CsvLoader {
     /**
      * teamId로 못 찾으면(연령대별/여자부 대표팀 등) apiName 끝의 연령대/여자부 접미사를 뗀
      * 기준 팀명으로 재조회해 그 팀의 override를 대신 반환한다.
+     *
+     * @param teamId 우선 조회할 개별 팀 ID
+     * @param apiName API의 원문 팀명. 팀 ID만으로 찾지 못하면 연령대 표기를 이용해 기본 팀을 확인한다.
      */
     public String[] getTeamColorOverride(long teamId, String apiName) {
         String[] direct = getTeamColorOverride(teamId);
@@ -916,7 +925,12 @@ public class CsvLoader {
         return v.isEmpty() ? null : v;
     }
 
-    /** 팀 로고가 없으면 연령대/여자부 접미사를 뗀 기준 팀의 logos.csv URL을 조회한다. */
+    /**
+     * 팀 로고가 없으면 연령대/여자부 접미사를 뗀 기준 팀의 logos.csv URL을 조회한다.
+     *
+     * @param teamId 우선 조회할 개별 팀 ID
+     * @param apiName API의 원문 팀명. 팀 ID만으로 찾지 못하면 연령대 표기를 이용해 기본 팀을 확인한다.
+     */
     public String getLogoUrl(long teamId, String apiName) {
         String direct = getLogoUrl(teamId);
         if (direct != null) return direct;
@@ -936,7 +950,12 @@ public class CsvLoader {
         return v.isEmpty() ? null : v;
     }
 
-    /** 협회 로고가 없으면 연령대/여자부 접미사를 뗀 기준 팀의 협회 로고를 조회한다. */
+    /**
+     * 협회 로고가 없으면 연령대/여자부 접미사를 뗀 기준 팀의 협회 로고를 조회한다.
+     *
+     * @param teamId 우선 조회할 개별 팀 ID
+     * @param apiName API의 원문 팀명. 팀 ID만으로 찾지 못하면 연령대 표기를 이용해 기본 팀을 확인한다.
+     */
     public String getFaUrl(long teamId, String apiName) {
         String direct = getFaUrl(teamId);
         if (direct != null) return direct;

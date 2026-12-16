@@ -28,7 +28,12 @@ public class PlayerController {
 
     private final PlayerService playerService;
 
-    /** 숫자는 ID, 나머지는 영문 이름 검색. 원본 한 페이지(최대 250명)만 반환한다. */
+    /**
+     * 숫자는 ID, 나머지는 영문 이름 검색. 원본 한 페이지(최대 250명)만 반환한다.
+     *
+     * @param query 선수 ID 또는 검색할 이름. 숫자만 입력하면 ID로 해석하며 이름은 최소 4자여야 한다.
+     * @param page 1부터 시작하는 페이지 번호. ID 검색은 유효한 번호를 받아도 첫 페이지만 조회한다.
+     */
     @GetMapping("/players/search")
     public ResponseEntity<PlayerSearchResponseDto> search(
             @RequestParam(name = "query", defaultValue = "") String query,
@@ -39,18 +44,13 @@ public class PlayerController {
     }
 
     /**
-     * 경기 포메이션에서 선수 이름 클릭시 나오는 메뉴 중 "선수 스탯" 조회 시,
-     * 해당 경기 이전까지의 선수의 대회별 스탯을 시즌별로 반환. (친선경기는 제일 나중에)
+     * 선수 통계 창의 첫 조회와 이전 시즌 조회를 처리한다. 시즌 연도별로 대회 기록을 묶고 친선전은 마지막에 배치한다.
      *
-     * 9월 1일 이전이면 전 시즌 + 현 시즌 두 key, 이후면 현 시즌 한 key만 포함.
-     * player는 최상위에 한 번만 내려주고,
-     * statistics는 { "2025": [PlayerSeasonStatDto...], "2026": [PlayerSeasonStatDto...] } 형태로 반환.
-     *
-     * season을 주면 그 시즌 하나만 조회한다(이전 시즌 버튼용). 기록이 없으면 빈 statistics로 200.
-     *
-     * @param playerId API Football 선수 ID (path variable)
-     * @param season   선택. 조회할 시즌 연도
-     * @return 200 OK + PlayerProfileStatResponseDto | 404 Not Found (선수 또는 스탯 없음) | 400 (잘못된 시즌)
+     * @param playerId 선수 고유 ID. 등번호와 구분한다.
+     * @param season 생략하면 서버 날짜 기준으로 올해와 작년을 조회하고 1~6월에는 재작년도 포함한다.
+     *     이전 시즌 버튼에서 연도를 지정하면 그해부터 최대 세 해를 거슬러 올라가 처음 찾은 한 시즌만 반환한다.
+     *     예를 들어 2022년을 요청해 2021년 기록을 찾았다면 통계의 키도 2021이다.
+     * @return 연도별 선수 통계. 이전 시즌 탐색 범위에 자료가 없으면 빈 통계로 정상 응답한다.
      */
     @GetMapping("/playerStats/{playerId}")
     public ResponseEntity<PlayerProfileStatResponseDto> getStats(@PathVariable("playerId") long playerId,

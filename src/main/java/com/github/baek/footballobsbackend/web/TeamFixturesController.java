@@ -32,6 +32,12 @@ public class TeamFixturesController {
         return getFixtures(teamId, true);
     }
 
+    /**
+     * 최근 경기와 예정 경기 요청을 같은 서비스에 전달한다.
+     *
+     * @param teamId 일정을 조회할 팀의 ID. 홈과 원정으로 참가한 경기를 모두 포함한다.
+     * @param upcoming {@code true}면 앞으로 열릴 6경기, {@code false}면 최근 6경기를 조회한다.
+     */
     private ResponseEntity<TeamFixturesResponseDto> getFixtures(long teamId, boolean upcoming) {
         if (teamId <= 0) throw new IllegalArgumentException("teamId는 양의 정수여야 합니다.");
         return ResponseEntity.ok()

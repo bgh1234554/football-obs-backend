@@ -11,7 +11,13 @@ public class UpstreamRateLimitException extends ApiException {
     private final long limit;
     private final long retryMillis;
 
-    /** 원본 JSON이나 캐시 항목 대신 응답에 필요한 작은 제한 정보만 보관한다. */
+    /**
+     * 원본 JSON이나 캐시 항목 대신 응답에 필요한 작은 제한 정보만 보관한다.
+     *
+     * @param scope 재시도 시점을 결정한 제한 종류. 개인 한도는 upstream-ip, 전체 한도는 upstream-global이다.
+     * @param limit 해당 버킷의 최대 용량. 남은 토큰 수가 아니다.
+     * @param retryMillis 두 버킷에서 모두 호출할 수 있을 때까지 기다릴 시간(밀리초). HTTP 초 단위 변환 전의 값이다.
+     */
     public UpstreamRateLimitException(String scope, long limit, long retryMillis) {
         super(ErrorCode.RATE_LIMIT_EXCEEDED);
         this.scope = scope;

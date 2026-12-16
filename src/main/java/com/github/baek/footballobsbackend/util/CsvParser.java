@@ -14,6 +14,9 @@ public final class CsvParser {
      * - 필드 내부의 큰따옴표는 `""`로 이스케이프
      * - limit > 0이면 String.split(",", limit)와 동일하게 최대 limit 컬럼까지 분리하고
      *   limit-1번째 콤마 이후의 모든 문자는 마지막 필드에 그대로 보존
+     *
+     * @param line 줄 끝 문자를 제외한 CSV 한 행. 따옴표 안의 쉼표는 열 구분자로 세지 않는다.
+     * @param limit 양수면 최대 열 수를 뜻하며 남은 내용은 마지막 열에 모은다. 0 이하이면 모든 열을 분리한다.
      */
     public static String[] parseCsvLine(String line, int limit) {
         List<String> result = new ArrayList<>();

@@ -71,7 +71,12 @@ public class PlayerService {
     // Public API
     // ──────────────────────────────────────────────
 
-    /** 숫자는 ID, 문자는 공백을 보존한 영문 이름으로 원본 한 페이지를 검색한다. */
+    /**
+     * 숫자는 ID, 문자는 공백을 보존한 영문 이름으로 원본 한 페이지를 검색한다.
+     *
+     * @param input 선수 ID 또는 검색할 이름. 숫자만 입력하면 ID로 해석하며 이름은 최소 4자여야 한다.
+     * @param requestedPage 1부터 시작하는 페이지 번호. ID 검색은 유효한 번호를 받아도 첫 페이지만 조회한다.
+     */
     public PlayerSearchResponseDto searchPlayers(String input, String requestedPage) {
         // 숫자만 들어오면 선수 ID로, 그 밖의 입력은 이름으로 검색한다.
         // ID는 00042와 42가 같은 조회이므로 숫자로 읽었다가 문자열로 되돌려 주소를 통일한다.
@@ -188,6 +193,10 @@ public class PlayerService {
      * 시즌 스탯 모달의 "이전 시즌" 버튼용 조회. 기본 조회와 같은 /players?id&season 호출을 재사용한다.
      * 요청 시즌에 기록이 없으면 최대 OLDER_SEASON_LOOKBACK개 연도까지 한 해씩 내려가 처음 기록이 있는 시즌 하나를 반환한다.
      * 끝까지 없으면 프로필 fallback 호출 없이 빈 statistics를 반환한다(프런트가 이미 프로필을 갖고 있음).
+     *
+     * @param playerId 선수 고유 ID. 등번호와 구분한다.
+     * @param season 탐색을 시작할 시즌 연도. 1990년부터 내년까지 지정할 수 있다. 요청 연도를 포함해 최대 3개 연도를
+     *     거슬러 올라가며 실제로 찾은 시즌의 연도를 결과 키로 사용한다.
      */
     public PlayerProfileStatResponseDto getPlayerSeasonStats(long playerId, int season) {
         if (playerId == 0) throw new ApiException(ErrorCode.PLAYER_NOT_FOUND);
@@ -217,6 +226,12 @@ public class PlayerService {
     // ──────────────────────────────────────────────
 
     //선수 프로필 빌더
+    /**
+     * 프로필과 시즌 통계에서 공통으로 표시할 선수 기본 정보를 만든다.
+     *
+     * @param playerNode 프로필 또는 시즌 통계 응답에서 꺼낸 player 객체
+     * @param playerId CSV 이름과 사진을 찾을 때 쓸 선수 ID
+     */
     private PlayerInfoDto buildPlayerInfo(JsonNode playerNode, long playerId) {
         String apiName      = playerNode.path("name").asText();
         String apiFirstname = playerNode.path("firstname").asText("");
@@ -399,7 +414,12 @@ public class PlayerService {
     }
 
     private final List<Integer> FRIENDLIES_LEAGUES = List.of(10,666,667);
-    /** 대회 ID가 친선 대회 목록에 있거나 원문 이름에 대소문자 구분 없이 friend가 포함되면 친선전으로 분류한다. */
+    /**
+     * 대회 ID가 친선 대회 목록에 있거나 원문 이름에 대소문자 구분 없이 friend가 포함되면 친선전으로 분류한다.
+     *
+     * @param leagueId 대회 ID. 값이 없어도 원문 이름으로 친선 여부를 확인한다.
+     * @param apiLeagueName 한글로 바꾸기 전 대회명. 대소문자 구분 없이 friend가 들어 있는지 검사한다.
+     */
     // 대회 이름의 번역 상태에 따라 분류가 바뀌지 않도록 API의 영문 원문을 비교한다.
     private boolean isFriendlyLeague(Integer leagueId, String apiLeagueName) {
         if (leagueId != null && FRIENDLIES_LEAGUES.contains(leagueId)) return true;

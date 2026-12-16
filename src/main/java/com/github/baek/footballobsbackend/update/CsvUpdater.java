@@ -510,6 +510,23 @@ public class CsvUpdater {
      * 2) 팀별 선수 스쿼드 + 감독 수집
      */
     /**
+     *
+     *
+     * @param apiClient 팀과 선수·감독 자료를 조회할 API 클라이언트
+     * @param leagueId 참가 팀을 수집할 대회 ID
+     * @param season 시즌 시작 연도. 예를 들어 2025/26 시즌은 2025를 넘긴다.
+     * @param sc 수집 진행 여부를 입력받는 콘솔 입력기
+     * @param existingTeamIds 이미 처리한 팀 ID 집합. 새 팀을 발견하면 이 집합에도 추가한다.
+     * @param existingPlayerIds 기존 CSV와 이번 수집에서 확인한 선수 ID 집합. 다른 팀에서 같은 선수가 나와도 중복 추가하지 않는다.
+     * @param existingCoachIds 감독 ID 중복을 막는 집합. 이번에 수집한 감독도 포함한다.
+     * @param existingVenueNames 경기장 이름으로 중복을 확인하는 집합. 새 경기장을 발견하면 갱신한다.
+     * @param existingTeamNameMap API의 팀명과 비교할 기존 팀 ID별 이름
+     * @param existingCoachNameMap API의 감독명과 비교할 기존 감독 ID별 이름
+     * @param existingVenueCityMap 기존 경기장의 이름으로 저장된 도시를 찾을 때 쓰는 맵
+     * @param newTeamRows 새 팀 CSV 행을 누적할 출력 목록. 호출자가 나중에 파일에 기록한다.
+     * @param newPlayerRows 새 선수 CSV 행을 누적할 출력 목록. 호출자가 나중에 파일에 기록한다.
+     * @param newCoachRows 새 감독 CSV 행을 누적할 출력 목록. 호출자가 나중에 파일에 기록한다.
+     * @param newVenueRows 새 경기장 CSV 행을 누적할 출력 목록. 호출자가 나중에 파일에 기록한다.
      * @return false 이면 사용자가 n을 눌러 전체 작업을 중단한다는 뜻 — processAll()이 즉시 반환한다.
      */
     private static boolean processLeague(
@@ -583,6 +600,14 @@ public class CsvUpdater {
 
     /**
      * /teams 응답에서 팀과 홈구장을 수집한다. 신규 항목만 추가.
+     *
+     * @param teamsResp 팀과 홈 경기장 정보가 들어 있는 API 응답 배열
+     * @param existingTeamIds 이미 처리한 팀 ID 집합. 새 팀을 발견하면 이 집합에도 추가한다.
+     * @param existingVenueNames 경기장 이름으로 중복을 확인하는 집합. 새 경기장을 발견하면 갱신한다.
+     * @param existingTeamNameMap API의 팀명과 비교할 기존 팀 ID별 이름
+     * @param existingVenueCityMap 기존 경기장의 이름으로 저장된 도시를 찾을 때 쓰는 맵
+     * @param newTeamRows 새 팀 CSV 행을 누적할 출력 목록. 호출자가 나중에 파일에 기록한다.
+     * @param newVenueRows 새 경기장 CSV 행을 누적할 출력 목록. 호출자가 나중에 파일에 기록한다.
      * @return 해당 리그의 팀 ID 목록 (선수/감독 조회에 사용)
      */
     private static List<Long> collectTeamsAndVenues(
@@ -649,6 +674,11 @@ public class CsvUpdater {
     /**
      * 팀 스쿼드를 조회해 신규 선수를 players.csv 행으로 수집한다.
      * /players/profiles 호출로 name_long, nationality 보완. 실패 시 squads 데이터로 fallback.
+     *
+     * @param apiClient 팀과 선수·감독 자료를 조회할 API 클라이언트
+     * @param teamId 등록 선수를 수집할 팀 ID
+     * @param existingPlayerIds 기존 CSV와 이번 수집에서 확인한 선수 ID 집합. 다른 팀에서 같은 선수가 나와도 중복 추가하지 않는다.
+     * @param newPlayerRows 새 선수 CSV 행을 누적할 출력 목록. 호출자가 나중에 파일에 기록한다.
      */
     private static void collectPlayersForTeam(
             ApiFootballClient apiClient, long teamId,
@@ -693,6 +723,12 @@ public class CsvUpdater {
 
     /**
      * 팀 감독을 조회해 신규 감독, 코치를 coaches.csv 행으로 수집한다.
+     *
+     * @param apiClient 팀과 선수·감독 자료를 조회할 API 클라이언트
+     * @param teamId 감독을 조회할 팀 ID. 감독 본인의 ID와 구분한다.
+     * @param existingCoachIds 감독 ID 중복을 막는 집합. 이번에 수집한 감독도 포함한다.
+     * @param existingCoachNameMap API의 감독명과 비교할 기존 감독 ID별 이름
+     * @param newCoachRows 새 감독 CSV 행을 누적할 출력 목록. 호출자가 나중에 파일에 기록한다.
      */
     private static void collectCoachForTeam(
             ApiFootballClient apiClient, long teamId,

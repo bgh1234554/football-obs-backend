@@ -68,6 +68,12 @@ public class ApiFootballClient {
         return getFixture(fixtureId, false);
     }
 
+    /**
+     * 경기 한 건의 상세 정보를 반환한다. 해당 경기가 없으면 null을 반환한다.
+     *
+     * @param fixtureId 상세를 읽을 경기의 ID. 직전 명단을 보충할 때는 직전 경기 ID를 사용한다.
+     * @param refresh {@code false}면 이 경기의 유효한 로컬 응답을 재사용한다. {@code true}면 같은 주소로 CDN에 다시 요청한다.
+     */
     public JsonNode getFixture(long fixtureId, boolean refresh) {
         log.info("Fetching fixture id={}", fixtureId);
 
@@ -96,12 +102,23 @@ public class ApiFootballClient {
         return getInjuries(fixtureId, false);
     }
 
+    /**
+     * 해당 경기 양 팀의 부상·결장 정보를 한 배열로 가져온다.
+     *
+     * @param fixtureId 이번에 화면에서 열어 본 경기의 ID
+     * @param refresh {@code false}면 양 팀 결장자 목록의 유효한 로컬 응답을 재사용한다. {@code true}면 같은 주소로 CDN에 다시 요청한다.
+     */
     public JsonNode getInjuries(long fixtureId, boolean refresh) {
         log.info("Fetching injuries fixtureId={}", fixtureId);
         return fetchArray(refresh, "/injuries?ids=" + fixtureId);
     }
 
-    /** 검색 결과의 paging을 보존하고 HTTP 200에 담긴 원본 오류도 검사한다. */
+    /**
+     * 검색 결과의 paging을 보존하고 HTTP 200에 담긴 원본 오류도 검사한다.
+     *
+     * @param query 숫자만 있으면 선수 ID, 그 외에는 검색할 원문 이름
+     * @param page 1부터 시작하는 페이지 번호. ID 검색에서는 호출자가 1을 전달한다.
+     */
     public JsonNode searchPlayerProfiles(String query, int page) {
         JsonNode root = query.matches("[0-9]+")
                 ? fetchRoot("/players/profiles?player={player}&page={page}", query, page)
@@ -127,6 +144,12 @@ public class ApiFootballClient {
         return getPlayerProfile(playerId, false);
     }
 
+    /**
+     * 선수 한 명의 이름과 등번호를 보충할 프로필을 요청한다.
+     *
+     * @param playerId 선수 고유 ID. 등번호와 구분한다.
+     * @param refresh {@code false}면 선수 프로필의 유효한 로컬 응답을 재사용한다. {@code true}면 같은 주소로 CDN에 다시 요청한다.
+     */
     public JsonNode getPlayerProfile(long playerId, boolean refresh) {
         log.info("Fetching player profile playerId={}", playerId);
         return fetchArray(refresh, "/players/profiles?player=" + playerId);
@@ -135,6 +158,8 @@ public class ApiFootballClient {
     /**
      * 특정 두 팀 간 최근 상대 전적을 가져온다.
      *
+     * @param homeTeamId 맞대결을 조회할 첫 번째 팀 ID. 과거 경기에서 항상 홈이라는 뜻은 아니다.
+     * @param awayTeamId 두 번째 팀 ID. 실제 홈과 원정은 개별 경기에서 확인한다.
      * @return response 배열 JsonNode. 응답 없으면 null.
      */
     public JsonNode getHeadtoHeadRecord(long homeTeamId, long awayTeamId) {
@@ -142,20 +167,37 @@ public class ApiFootballClient {
         return fetchArray("/fixtures/headtohead?h2h=" + homeTeamId + "-" + awayTeamId);
     }
 
-    /** 특정 팀의 최근 6경기 또는 예정 6경기를 조회한다. */
+    /**
+     * 특정 팀의 최근 6경기 또는 예정 6경기를 조회한다.
+     *
+     * @param teamId 일정을 조회할 팀의 ID. 홈과 원정으로 참가한 경기를 모두 포함한다.
+     * @param upcoming {@code true}면 앞으로 열릴 6경기, {@code false}면 최근 6경기를 조회한다.
+     */
     public JsonNode getTeamFixtures(long teamId, boolean upcoming) {
         return getTeamFixtures(teamId, upcoming, false);
     }
 
-    // upcoming은 조회 방향이고 refresh는 캐시 정책이다. 직접 새로고침해도 최근 일정이 예정 일정으로 바뀌지 않는다.
-    // 예를 들어 지난 경기 명단에서 수동 새로고침을 누르면 upcoming=false, refresh=true다.
-    // 이때도 last를 요청해야 한다. 예정 경기 탭의 일반 조회는 upcoming=true, refresh=false로
-    // next를 요청하면서 아직 만료되지 않은 같은 주소의 응답을 재사용할 수 있다.
+    /**
+     * 조회 방향과 갱신 여부를 독립적으로 지정한다.
+     * 예를 들어 {@code getTeamFixtures(teamId, false, true)}는 최근 6경기를 다시 요청한다.
+     * 예정 경기 탭에서 {@code getTeamFixtures(teamId, true, false)}를 호출하면 다음 6경기의 캐시를 허용한다.
+     *
+     * @param teamId 일정을 조회할 팀의 ID. 홈과 원정으로 참가한 경기를 모두 포함한다.
+     * @param upcoming {@code true}면 앞으로 열릴 6경기, {@code false}면 최근 6경기를 조회한다.
+     * @param refresh {@code false}면 최근 또는 예정 일정에 대해 저장해 둔 유효한 응답을 재사용한다. {@code true}면 같은 주소로 CDN에 다시 요청한다.
+     */
     public JsonNode getTeamFixtures(long teamId, boolean upcoming, boolean refresh) {
         return teamFixtures(fetchRoot(refresh, "/fixtures?team=" + teamId + (upcoming ? "&next=6" : "&last=6")));
     }
 
-    /** 팀 단위 기간 조회에는 시즌이 필수이며 같은 날의 선후 관계는 호출자가 킥오프로 판정한다. */
+    /**
+     * 팀 단위 기간 조회에는 시즌이 필수이며 같은 날의 선후 관계는 호출자가 킥오프로 판정한다.
+     *
+     * @param teamId 일정을 조회할 팀의 ID. 홈과 원정으로 참가한 경기를 모두 포함한다.
+     * @param season 시즌 시작 연도. 예를 들어 2025/26 시즌은 2025를 넘긴다. 날짜 범위가 같더라도 시즌이 다르면 별도로 조회한다.
+     * @param through 기준 경기의 UTC 킥오프 날짜. 1년 전부터 이 날짜까지 양 끝 날짜를 포함한다.
+     * @param refresh {@code false}면 해당 시즌과 기간의 유효한 로컬 응답을 재사용한다. {@code true}면 같은 주소로 CDN에 다시 요청한다.
+     */
     public JsonNode getTeamHistory(long teamId, int season, LocalDate through, boolean refresh) {
         // 과거 경기도 그 경기 날짜부터 1년을 거슬러 조회한다. 오늘 날짜에 따라 검색 범위가 이동하지 않는다.
         return teamFixtures(fetchRoot(refresh, "/fixtures?team=" + teamId + "&season=" + season
@@ -184,6 +226,8 @@ public class ApiFootballClient {
      * 특정 리그+시즌의 팀 목록을 가져온다. (팀 정보 + 홈구장 정보 포함)
      * CsvUpdater에서 teams.csv / venues.csv 초기화에 사용.
      *
+     * @param leagueId 참가 팀을 확인할 대회의 ID
+     * @param season 시즌 시작 연도. 예를 들어 2025/26 시즌은 2025를 넘긴다.
      * @return response 배열 JsonNode. 응답 없으면 null.
      */
     public JsonNode getTeams(int leagueId, int season) {
@@ -212,6 +256,12 @@ public class ApiFootballClient {
         return getPlayerSquad(teamId, false);
     }
 
+    /**
+     * 결장자의 등번호를 찾기 위해 팀에 등록된 선수 목록을 가져온다.
+     *
+     * @param teamId 스쿼드를 가져올 팀 ID. 특정 경기의 출전 명단과는 별개다.
+     * @param refresh {@code false}면 이 팀 스쿼드의 유효한 로컬 응답을 재사용한다. {@code true}면 같은 주소로 CDN에 다시 요청한다.
+     */
     public JsonNode getPlayerSquad(long teamId, boolean refresh) {
         log.info("Fetching squad teamId={}", teamId);
         return fetchArray(refresh, "/players/squads?team=" + teamId);
@@ -221,6 +271,8 @@ public class ApiFootballClient {
      * 특정 선수의 상세 스탯을 가져온다.
      * CsvUpdater에서 /players/squads만으로는 얻을 수 없는 nationality 등을 보완하는 데 사용.
      *
+     * @param playerId 선수 고유 ID. 등번호와 구분한다.
+     * @param season 시즌 시작 연도. 예를 들어 2025/26 시즌은 2025를 넘긴다.
      * @return response 배열 JsonNode. 응답 없으면 null.
      */
     public JsonNode getPlayerStats(long playerId, int season) {
@@ -275,6 +327,12 @@ public class ApiFootballClient {
         return fetchArray(false, path);
     }
 
+    /**
+     * 응답 전체에서 response 배열만 추린다. 배열이 없으면 null을 반환한다.
+     *
+     * @param refresh {@code false}면 요청 주소의 유효한 로컬 응답을 재사용한다. {@code true}면 같은 주소로 CDN에 다시 요청한다.
+     * @param path CDN 기본 주소 뒤에 붙일 경로와 쿼리 문자열. 변수를 모두 채운 값을 넘긴다.
+     */
     private JsonNode fetchArray(boolean refresh, String path) {
         JsonNode root = fetchRoot(refresh, path);
         if (root == null) return null;
@@ -298,6 +356,11 @@ public class ApiFootballClient {
      * 경로와 변수로 만든 최종 URI가 캐시 키다. 같은 팀이어도 시즌이나 조회 날짜가
      * 다르면 별도 항목이다. 네트워크 요청과 깨진 문자 복구는 새 응답을 받는 경로에서
      * 처리하고, 개별 API가 response 배열을 꺼내기 전까지 paging과 errors를 보존한다.
+     *
+     * @param refresh {@code false}면 백엔드의 URI별 캐시를 먼저 확인한다. {@code true}면 이 캐시를 건너뛰고
+     *     CDN을 호출한다. 호출 한도는 그대로 적용하며 CDN의 저장 정책은 변경하지 않는다.
+     * @param path CDN 기본 주소에 붙이는 경로. 쿼리 값에 중괄호로 표시한 변수를 둘 수 있다.
+     * @param uriVariables 경로에 나온 순서대로 대입할 실제 값. 대입이 끝난 URI로 캐시 항목을 구분한다.
      */
     private JsonNode fetchRoot(boolean refresh, String path, Object... uriVariables) {
         try {

@@ -39,6 +39,9 @@ public class HeadtoheadService {
     /**
      * 두 팀 ID를 받아 상대 전적 목록을 반환.
      * 최신 경기가 앞으로 오도록 date 내림차순 정렬.
+     *
+     * @param teamA 맞대결을 조회할 첫 번째 팀 ID
+     * @param teamB 두 번째 팀 ID. 각 경기의 홈·원정은 당시 기록을 따른다.
      */
     public HthResponseDto getHeadtoHead(long teamA, long teamB) {
         // DEBUG 시작/종료 로그. 자세한 설계는 docs/logging.md.

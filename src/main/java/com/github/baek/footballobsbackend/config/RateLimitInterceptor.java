@@ -50,9 +50,10 @@ public class RateLimitInterceptor implements HandlerInterceptor {
      * 설정은 Spring이 주입하며 누락·잘못된 값은 시작 시 드러나게 한다.
      * Java의 @Value에 기본값을 중복하지 않아 YAML과 서로 다른 값을 갖지 않게 한다.
      *
-     * @param capacity 순간 허용량
-     * @param refillTokens 한 회복 기간에 충전할 토큰 수
-     * @param refillPeriodMs 회복 기간(밀리초)
+     * @param capacity 클라이언트 버킷이 보관할 수 있는 최대 토큰 수
+     * @param refillTokens 한 회복 기간에 보충할 토큰 수. 요청 하나에 토큰 하나를 사용한다.
+     * @param refillPeriodMs 지정한 토큰 수를 점진적으로 보충하는 기간(밀리초)
+     * @param clientIpResolver 요청에서 개인별 사용량을 구분할 클라이언트 주소를 얻는 객체
      */
     @Autowired
     public RateLimitInterceptor(@Value("${rate-limit.server.capacity}") long capacity,
@@ -66,7 +67,13 @@ public class RateLimitInterceptor implements HandlerInterceptor {
         this.clientIpResolver = clientIpResolver;
     }
 
-    /** Spring을 사용하지 않는 테스트에서는 전달 헤더를 신뢰하지 않는다. */
+    /**
+     * Spring을 사용하지 않는 테스트에서는 전달 헤더를 신뢰하지 않는다.
+     *
+     * @param capacity 클라이언트 버킷이 보관할 수 있는 최대 토큰 수
+     * @param refillTokens 한 회복 기간에 보충할 토큰 수. 요청 하나에 토큰 하나를 사용한다.
+     * @param refillPeriodMs 지정한 토큰 수를 점진적으로 보충하는 기간(밀리초)
+     */
     public RateLimitInterceptor(long capacity, long refillTokens, long refillPeriodMs) {
         this(capacity, refillTokens, refillPeriodMs, new ClientIpResolver(false));
     }

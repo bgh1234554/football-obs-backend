@@ -23,6 +23,12 @@ public class TeamFixturesService {
     private final ApiFootballClient apiClient;
     private final KoResolver koResolver;
 
+    /**
+     * 홈과 원정 일정을 합쳐 킥오프 순으로 정렬한다.
+     *
+     * @param teamId 일정을 조회할 팀의 ID. 홈과 원정으로 참가한 경기를 모두 포함한다.
+     * @param upcoming {@code true}면 가까운 예정 경기부터, {@code false}면 최근 경기부터 최대 6건을 반환한다.
+     */
     public TeamFixturesResponseDto getTeamFixtures(long teamId, boolean upcoming) {
         JsonNode entries = apiClient.getTeamFixtures(teamId, upcoming);
         if (entries == null || !entries.isArray()) {

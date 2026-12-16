@@ -65,6 +65,9 @@ class CsvUpdaterCsvHelper {
      * 파일 끝에 행 목록을 추가한다.
      * 파일이 개행으로 끝나지 않으면 먼저 개행을 삽입한다.
      * rows가 비어있으면 아무것도 하지 않는다.
+     *
+     * @param filePath 기존 내용을 유지하고 끝에 행을 추가할 CSV 경로
+     * @param rows 쉼표와 따옴표 처리가 끝난 CSV 문자열 목록. 비어 있으면 파일을 변경하지 않는다.
      */
     static void appendRows(String filePath, List<String> rows) throws IOException {
         if (rows.isEmpty()) return;
@@ -91,6 +94,9 @@ class CsvUpdaterCsvHelper {
     /**
      * CSV 전체를 읽어 헤더 + 행 목록으로 반환한다.
      * 큰따옴표 안의 콤마와 이스케이프된 따옴표를 해석한 뒤 컬럼 수를 맞춘다.
+     *
+     * @param filePath 헤더가 첫 줄인 UTF-8 CSV 파일 경로
+     * @param columnCount 헤더와 데이터 행을 맞출 열 개수. 짧은 행은 채우고 넘치는 열은 버린다.
      */
     static CsvTable loadCsvTable(String filePath, int columnCount) throws IOException {
         File file = new File(filePath);
@@ -116,6 +122,10 @@ class CsvUpdaterCsvHelper {
 
     /**
      * CSV 전체를 덮어쓴다.
+     *
+     * @param filePath 기존 내용을 교체할 CSV 경로
+     * @param header 첫 줄에 기록할 열 이름의 배열
+     * @param rows 헤더를 제외한 전체 행. 각 행의 필드 배열을 CSV로 변환해 순서대로 쓴다.
      */
     static void overwriteCsv(String filePath, String[] header, List<String[]> rows) throws IOException {
         File file = new File(filePath);
@@ -133,6 +143,10 @@ class CsvUpdaterCsvHelper {
     /**
      * CSV 첫 번째 컬럼(Long id) → 지정 컬럼 값 Map 로드. 헤더 건너뜀.
      * teams.csv(team_name), coaches.csv(name_short) 등에서 diff 비교용으로 사용.
+     *
+     * @param filePath 헤더가 첫 줄인 UTF-8 CSV 파일 경로
+     * @param valueColumnIdx 값으로 가져올 열 번호. 첫 번째 열은 0이다.
+     * @param splitLimit 현재 구현에서는 사용하지 않는다. 전달값과 관계없이 {@code parseCsvLine(line, 0)}으로 모든 열을 읽는다.
      */
     static Map<Long, String> loadIdToColumn(String filePath, int valueColumnIdx, int splitLimit) throws IOException {
         Map<Long, String> map = new HashMap<>();
@@ -157,6 +171,11 @@ class CsvUpdaterCsvHelper {
     /**
      * CSV 지정 컬럼(소문자 key) → 다른 컬럼 값 Map 로드. 헤더 건너뜀.
      * venues.csv에서 venue_name(소문자) → venue_city 비교용으로 사용.
+     *
+     * @param filePath 헤더가 첫 줄인 UTF-8 CSV 파일 경로
+     * @param keyColumnIdx 검색 키로 쓸 열 번호(0부터 시작). 앞뒤 공백을 제거한 뒤 소문자로 통일한다.
+     * @param valueColumnIdx 값으로 가져올 열 번호. 첫 번째 열은 0이다.
+     * @param splitLimit 현재 구현에서는 사용하지 않는다. 전달값과 관계없이 {@code parseCsvLine(line, 0)}으로 모든 열을 읽는다.
      */
     static Map<String, String> loadKeyToColumn(
             String filePath, int keyColumnIdx, int valueColumnIdx, int splitLimit) throws IOException {

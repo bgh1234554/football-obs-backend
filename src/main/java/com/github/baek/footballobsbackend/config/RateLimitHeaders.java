@@ -15,7 +15,7 @@ public final class RateLimitHeaders {
      * @param scope 적용 단계와 버킷 종류
      * @param limit 그 버킷의 순간 허용량
      * @param remaining 그 버킷의 잔여량, 외부 호출 거절은 0
-     * @param retryMillis 거절 시 대기시간, 정상 통과는 null
+     * @param retryMillis 거절 시 대기 시간(밀리초). Retry-After는 초로 올림하며 정상 통과 시 null이면 두 재시도 헤더를 생략한다.
      */
     public static void write(HttpServletResponse response, String scope, long limit, long remaining, Long retryMillis) {
         response.setHeader("X-RateLimit-Scope", scope);

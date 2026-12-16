@@ -117,6 +117,10 @@ public class KoResolver {
      * 1. logos.csv 커스텀 URL
      * 2. 연령대/여자부 접미사를 뗀 기준 팀의 logos.csv 커스텀 URL
      * 3. API URL을 Media CDN으로 치환 + [LOGO_NEEDED] 로그
+     *
+     * @param teamId 로고를 표시할 팀 ID
+     * @param apiLogoUrl 직접 등록한 로고를 찾지 못했을 때 사용할 API 로고 주소
+     * @param teamApiName API의 원문 팀명. 팀 ID만으로 찾지 못하면 연령대 표기를 이용해 기본 팀을 확인한다.
      */
     public String resolveLogoUrl(long teamId, String apiLogoUrl, String teamApiName) {
         String custom = csvLoader.getLogoUrl(teamId, teamApiName);
@@ -157,6 +161,12 @@ public class KoResolver {
         return apiName;
     }
 
+    /**
+     * 대회 ID가 생략될 수 있는 통계 응답을 처리한다.
+     *
+     * @param leagueId 대회 ID. {@code null}이면 ID가 없는 경우와 같은 경로로 원문 이름을 확인한다.
+     * @param apiName 대회 이름을 찾을 때 비교할 API 원문
+     */
     public String resolveLeagueName(Integer leagueId, String apiName) {
         return leagueId == null ? resolveLeagueName(0L, apiName) : resolveLeagueName(leagueId.longValue(), apiName);
     }
@@ -243,6 +253,8 @@ public class KoResolver {
     /**
      * API Football 심판 문자열("Anthony Taylor, England")을 표시용으로 변환.
      * 심판 정보 없으면 null 반환.
+     *
+     * @param refereeStr 이름만 있거나 이름 뒤에 쉼표와 국가가 붙은 원문. 예를 들어 {@code M. Oliver, England} 형식이다.
      */
     public String buildRefereeName(String refereeStr) {
         if (refereeStr == null || refereeStr.isBlank()) return null;
@@ -297,6 +309,9 @@ public class KoResolver {
      * 3. PersonNameFormatter로 API name 약식 변환
      *    - 실제로 약식화가 일어나면 longName은 (ko_long → csv long → API name) 순으로 채움
      *    - 이미 "A. Gomes" 같은 형태라 변환이 안 일어나면 longName은 ko_long 그대로 (없으면 null)
+     *
+     * @param playerId 선수 ID. 0이면 여러 선수가 같은 값을 쓸 수 있어 전체 이름으로 확인한다.
+     * @param apiName API에서 받은 표시 이름. ID가 없을 때의 검색 단서와 한글 이름이 없을 때의 표시값으로 사용한다.
      */
     public ResolvedName resolvePlayerName(long playerId, String apiName) {
         // id=0: 축약명으로 신원을 추정하지 않고 전체 이름 일치만 허용한다.
@@ -355,6 +370,9 @@ public class KoResolver {
      *
      * 반환된 Map에 없는 player_id는 원래 이름(csvLoader.getPlayerNameKo 그대로)을 쓰면 된다.
      * id=0(라인업 응답에 실제 id가 안 온 선수)은 대상에서 제외 — 별도의 이름 기반 매칭 경로를 탄다.
+     *
+     * @param fixturePlayerIds 양 팀 선발과 벤치에 표시할 선수 ID를 중복 없이 모은 값. 같은 ID를 두 번 넘기면
+     *     같은 선수를 동명이인 두 명으로 셀 수 있다. 0과 null은 검사에서 제외한다.
      */
     public Map<Long, String> computeInitialShrinkOverrides(Collection<Long> fixturePlayerIds) {
         // 여기서의 모집단은 CSV 전체가 아니라 FixtureService.lineupInitials가 모은 선수다.
@@ -398,6 +416,9 @@ public class KoResolver {
      * [id=0 또는 id 미제공 감독, 혹은 id는 왔지만 coaches.csv에 없는 감독] name_short/name_long
      * 이름 역매칭으로 한글화 시도. (API가 coach_id를 내려줬는데 CSV엔 그 id가 없는 경우도
      * id=0과 동일하게 취급 — 오타/미등록 id로 인해 ID 조회만으로는 못 찾는 경우 대응)
+     *
+     * @param coachId 감독 ID. 0이거나 CSV에 등록되지 않았으면 원문 이름으로 다시 찾는다.
+     * @param apiName API가 제공한 감독 이름. 이름 조회와 표기 보완에 사용한다.
      */
     public ResolvedName resolveCoachName(long coachId, String apiName) {
         // 감독은 양수 ID가 있어도 CSV에 그 ID가 없으면 이름으로 다시 찾는다.

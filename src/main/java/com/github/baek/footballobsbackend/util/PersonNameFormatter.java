@@ -33,6 +33,11 @@ public final class PersonNameFormatter {
      *
      * firstName/lastName이 비어 있으면 apiName을 공백 기준으로 나눠 보조적으로 사용한다.
      * 즉, 상세 프로필 정보가 부족해도 축약이 최대한 동작하도록 설계했다.
+     *
+     * @param apiName 원래 표시 이름. 이미 마침표가 있는 약칭이면 추가로 줄이지 않는다.
+     * @param firstName 성을 제외한 이름. 예를 들어 Min-Su처럼 하이픈을 포함할 수 있다.
+     * @param lastName 성에 해당하는 문자열
+     * @param nationality API의 영문 국적명. 성을 앞에 표시하는 이름인지 결정할 때 사용한다.
      */
     public static String buildNameShortAbbrev(String apiName, String firstName, String lastName, String nationality) {
         if (apiName == null || apiName.isBlank()) return apiName == null ? "" : apiName;
@@ -89,6 +94,10 @@ public final class PersonNameFormatter {
      *
      * short와 달리 long name은 축약하지 않고,
      * 국적에 따라 성-이름 / 이름-성 순서만 정리한다.
+     *
+     * @param firstName 성을 제외한 이름. 예를 들어 Min-Su처럼 하이픈을 포함할 수 있다.
+     * @param lastName 성에 해당하는 문자열
+     * @param nationality API의 영문 국적명. 성을 앞에 표시하는 이름인지 결정할 때 사용한다.
      */
     public static String buildLongName(String firstName, String lastName, String nationality) {
         String first = decodeHtmlEntities(firstName).trim();

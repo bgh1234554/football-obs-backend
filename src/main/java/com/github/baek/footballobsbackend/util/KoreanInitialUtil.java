@@ -37,6 +37,9 @@ public final class KoreanInitialUtil {
      * 이니셜의 첫 글자 + 성으로 만드는 동명이인 판별 키.
      * "Ju."와 "J."는 둘 다 "j|벨링엄"으로 수렴한다 — 2글자 이니셜을 1글자로 줄였을 때
      * 실제로 다른 누군가와 똑같아 보이게 되는지 확인하는 용도.
+     *
+     * @param initial 마침표를 제외한 비어 있지 않은 이니셜. 여러 글자여도 첫 글자만 비교한다.
+     * @param surname 이니셜을 떼어 낸 나머지 이름. 예를 들어 Ju. 벨링엄에서 벨링엄에 해당한다.
      */
     public static String reducedKey(String initial, String surname) {
         return initial.substring(0, 1).toLowerCase() + "|" + surname.toLowerCase();

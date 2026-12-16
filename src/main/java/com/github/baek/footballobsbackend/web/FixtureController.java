@@ -37,16 +37,18 @@ public class FixtureController {
     private final HeadtoheadService headtoheadService;
 
     /**
-     * 경기 ID 하나로 프론트에 필요한 모든 데이터를 조회.
-     * 내부적으로 API Football /fixtures, /injuries 두 엔드포인트를 호출해 조립함.
+     * 경기 상세와 부상 정보를 조립하고 공식 선발이 없는 팀의 직전 명단을 보충한다.
+     * 일반 폴링과 수동 새로고침은 같은 주소를 사용하며 요청 헤더로 구분한다.
      *
-     * @param fixtureId API Football 경기 ID (path variable)
+     * @param fixtureId 이번에 화면에서 열어 본 경기의 ID
+     * @param refresh {@code X-Force-Refresh} 요청 헤더 값. 생략하거나 {@code false}면 백엔드 캐시를 재사용한다.
+     *     {@code true}면 이번 응답에 필요한 자료를 CDN에 다시 요청한다. CDN 자체의 캐시까지 비우지는 않는다.
      * @return 200 OK + FixtureResponseDto | 404 Not Found (경기 없음)
      */
     @GetMapping("/fixtures/{fixtureId}")
     public ResponseEntity<FixtureResponseDto> getFixture(@PathVariable("fixtureId") long fixtureId,
             @RequestHeader(name = "X-Force-Refresh", defaultValue = "false") boolean refresh) {
-        // 1. FixtureService에 조립 위임 — null이면 해당 ID의 경기가 없는 것
+        // 경기 자체가 없으면 서비스에서 FIXTURE_NOT_FOUND 예외를 던진다.
         FixtureResponseDto dto = refresh ? fixtureService.getFixture(fixtureId, true) : fixtureService.getFixture(fixtureId);
         return ResponseEntity.ok()
                 .cacheControl(CacheControl.maxAge(15, TimeUnit.SECONDS))
@@ -67,7 +69,7 @@ public class FixtureController {
      */
     @GetMapping("/hth")
     public ResponseEntity<HthResponseDto> getHth(@RequestParam("teamA") long teamA, @RequestParam("teamB") long teamB) {
-        // 1. FixtureService에 조립 위임 — null이면 해당 ID의 경기가 없는 것
+        // 경기 자체가 없으면 서비스에서 FIXTURE_NOT_FOUND 예외를 던진다.
         HthResponseDto dto = headtoheadService.getHeadtoHead(teamA,teamB);
         return ResponseEntity.ok()
                 .cacheControl(CacheControl.maxAge(1, TimeUnit.HOURS))

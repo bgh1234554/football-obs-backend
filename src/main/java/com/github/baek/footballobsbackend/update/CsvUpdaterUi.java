@@ -553,6 +553,9 @@ class CsvUpdaterUi {
     /**
      * "id=123" 형식의 로그 붙여넣기 또는 콤마/공백 구분 숫자 목록을 Long ID 리스트로 파싱한다.
      * 중복 제거 후 입력 순서를 유지한다.
+     *
+     * @param rawInput 로그에서 복사한 id=숫자 형식 또는 쉼표·공백으로 구분한 ID 목록. 로그 패턴이 있으면 해당 ID만 모은다.
+     * @param label 잘못된 토큰이 있을 때 안내에 표시할 항목명. 예를 들어 player_id를 사용한다.
      */
     private static List<Long> parseLongIds(String rawInput, String label) {
         LinkedHashSet<Long> ids = new LinkedHashSet<>();

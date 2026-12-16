@@ -42,7 +42,15 @@ public class UpstreamRateLimiter {
     private final Cache<String, Bucket> clients = Caffeine.newBuilder()
             .expireAfterAccess(Duration.ofMinutes(10)).maximumSize(10_000).build();
 
-    /** 운영 생성자: 한도는 YAML에서 주입하고, 시간은 단조 증가하는 시스템 시간을 쓴다. */
+    /**
+     * 운영 생성자: 한도는 YAML에서 주입하고, 시간은 단조 증가하는 시스템 시간을 쓴다.
+     *
+     * @param ipCapacity 한 사용자 버킷에 쌓을 수 있는 최대 호출 횟수
+     * @param ipRefillMs 사용자 버킷에서 호출 1회분을 회복하는 간격(밀리초)
+     * @param globalCapacity 모든 사용자가 공유하는 버킷의 최대 호출 횟수
+     * @param globalRefillMs 공유 버킷이 호출 1회분을 회복하는 간격(밀리초)
+     * @param clientIpResolver 요청에서 개인별 사용량을 구분할 클라이언트 주소를 얻는 객체
+     */
     @Autowired
     public UpstreamRateLimiter(@Value("${rate-limit.upstream.ip-capacity}") long ipCapacity,
                                @Value("${rate-limit.upstream.ip-refill-period-ms}") long ipRefillMs,
@@ -52,15 +60,41 @@ public class UpstreamRateLimiter {
         this(ipCapacity, ipRefillMs, globalCapacity, globalRefillMs, TimeMeter.SYSTEM_NANOTIME, clientIpResolver);
     }
 
+    /**
+     * CDN에 실제로 요청을 보낼 때 적용할 개인별 한도와 전체 한도를 설정한다.
+     *
+     * @param ipCapacity 한 사용자 버킷에 쌓을 수 있는 최대 호출 횟수
+     * @param ipRefillMs 사용자 버킷에서 호출 1회분을 회복하는 간격(밀리초)
+     * @param globalCapacity 모든 사용자가 공유하는 버킷의 최대 호출 횟수
+     * @param globalRefillMs 공유 버킷이 호출 1회분을 회복하는 간격(밀리초)
+     */
     public UpstreamRateLimiter(long ipCapacity, long ipRefillMs, long globalCapacity, long globalRefillMs) {
         this(ipCapacity, ipRefillMs, globalCapacity, globalRefillMs, TimeMeter.SYSTEM_NANOTIME);
     }
 
-    /** 테스트 생성자: 가짜 시간으로 회복 속도와 두 버킷의 동시 승인을 검증한다. */
+    /**
+     * 테스트 생성자: 가짜 시간으로 회복 속도와 두 버킷의 동시 승인을 검증한다.
+     *
+     * @param ipCapacity 한 사용자 버킷에 쌓을 수 있는 최대 호출 횟수
+     * @param ipRefillMs 사용자 버킷에서 호출 1회분을 회복하는 간격(밀리초)
+     * @param globalCapacity 모든 사용자가 공유하는 버킷의 최대 호출 횟수
+     * @param globalRefillMs 공유 버킷이 호출 1회분을 회복하는 간격(밀리초)
+     * @param time 두 버킷의 경과 시간을 동일한 기준으로 측정할 시계
+     */
     UpstreamRateLimiter(long ipCapacity, long ipRefillMs, long globalCapacity, long globalRefillMs, TimeMeter time) {
         this(ipCapacity, ipRefillMs, globalCapacity, globalRefillMs, time, new ClientIpResolver(false));
     }
 
+    /**
+     * CDN에 실제로 요청을 보낼 때 적용할 개인별 한도와 전체 한도를 설정한다.
+     *
+     * @param ipCapacity 한 사용자 버킷에 쌓을 수 있는 최대 호출 횟수
+     * @param ipRefillMs 사용자 버킷에서 호출 1회분을 회복하는 간격(밀리초)
+     * @param globalCapacity 모든 사용자가 공유하는 버킷의 최대 호출 횟수
+     * @param globalRefillMs 공유 버킷이 호출 1회분을 회복하는 간격(밀리초)
+     * @param time 두 버킷에 공통으로 사용할 시계
+     * @param clientIpResolver 요청에서 개인별 사용량을 구분할 클라이언트 주소를 얻는 객체
+     */
     UpstreamRateLimiter(long ipCapacity, long ipRefillMs, long globalCapacity, long globalRefillMs,
                         TimeMeter time, ClientIpResolver clientIpResolver) {
         if (ipCapacity <= 0 || globalCapacity <= 0 || ipRefillMs <= 0 || globalRefillMs <= 0)
@@ -76,6 +110,9 @@ public class UpstreamRateLimiter {
     /**
      * 외부 호출 버킷은 refillMs 동안 1건씩 회복한다.
      * 기본값 15/4000은 처음 최대 15건, 이후 평균 4초마다 1건이며 분당 고정 창이 아니다.
+     *
+     * @param capacity 사용하지 않은 토큰을 보관할 수 있는 최대 개수
+     * @param refillMs 토큰 하나가 다시 생기는 데 걸리는 밀리초. 버킷 전체를 채우는 시간이 아니다.
      */
     private Bucket bucket(long capacity, long refillMs) {
         // capacity는 한꺼번에 보낼 수 있는 최대량이고 refillMs는 토큰 하나가 돌아오는 간격이다.
@@ -124,6 +161,8 @@ public class UpstreamRateLimiter {
      *
      * 이 잠금은 짧은 버킷 계산에만 걸린다. 캐시 로딩과 네트워크 응답 대기는
      * 이 메서드가 반환한 뒤 실행되므로 느린 외부 요청이 다른 호출의 승인을 막지 않는다.
+     *
+     * @param ip 사용자 버킷을 구분하는 키. 선수 조회는 주소에 전용 접미사를 붙이고 내부 호출은 internal을 사용한다.
      */
     synchronized void acquire(String ip) {
         // 조용한 동안 회복된 토큰도 다음 호출에서 관측해 경고 단계를 초기화한다.
@@ -159,6 +198,8 @@ public class UpstreamRateLimiter {
      * 토큰 단위가 커서 여러 구간을 한 번에 넘으면 가장 높은 도달 구간만 기록한다.
      * 회복과 소비가 경계 부근에서 반복돼 로그가 쏟아지지 않도록 60% 이하에서만 재무장한다.
      * 별도 타이머나 HTTP 호출 없이 acquire의 기존 잠금 안에서 현재 토큰만 관측한다.
+     *
+     * @param remaining 공유 버킷에 남은 토큰 개수. 사용률 계산에는 개인 한도가 아닌 전체 용량을 쓴다.
      */
     private void observeGlobalUsage(long remaining) {
         // 80%를 넘나들 때마다 똑같은 경고가 발생하지 않도록 이미 알린 가장 높은 구간을 기억한다.

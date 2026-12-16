@@ -69,6 +69,14 @@ class CdnTransportConfig {
         return routes(url, referer, configured, emergency);
     }
 
+    /**
+     * 기본 연결과 실패 시 차례로 시도할 보조 주소를 준비한다.
+     *
+     * @param url 기본 요청과 보조 경로에서 공유하는 CDN 기본 URL
+     * @param referer CDN 요청에 넣을 Referer 헤더 값
+     * @param configured 환경 설정의 보조 IP 목록. 쉼표로 구분하며 파일 목록보다 먼저 등록한다.
+     * @param emergency 비상용 파일에서 읽은 내용. 한 줄에 주소 하나를 넣고 중복 주소는 처음 나온 순서를 유지한다.
+     */
     static CdnRoutes routes(String url, String referer, String configured, String emergency) throws IOException {
         // 입력 순서와 최초 출처를 함께 보관한다. 같은 IP가 환경변수와 파일 양쪽에 있으면
         // 환경변수 순서에서 한 번만 시도하고, 사용 로그에도 environment로 기록한다.
@@ -90,6 +98,13 @@ class CdnTransportConfig {
         return new CdnRoutes(client(url, referer, factory(primaryHttp)), List.copyOf(preferred), List.copyOf(file),
                 fallbackHttp, List.of(primaryHttp, fallbackHttp), new AtomicInteger());
     }
+    /**
+     * IP 형식과 중복을 확인하고 요청 순서대로 등록한다.
+     *
+     * @param addresses 주소별 최초 등록 출처를 담는 맵. 처음 보는 주소를 끝에 추가한다.
+     * @param value 설정에서 꺼낸 IP 한 개. 공백뿐이면 건너뛴다.
+     * @param source 주소를 읽은 위치. 잘못된 값이 환경 설정과 파일 중 어디에서 왔는지 구분한다.
+     */
     private static void addAddress(LinkedHashMap<InetAddress, String> addresses, String value, String source)
             throws UnknownHostException {
         String ip = value.strip();

@@ -87,6 +87,10 @@ public class FixtureService {
      * 현재 경기 상세를 기준으로 부상, 명단, 경기 기록을 조합한다.
      * 강제 갱신은 현재 경기뿐 아니라 응답에 필요한 선수 정보와 직전 경기 조회에도 전달한다.
      * 지난 경기 기록은 해당 팀의 명단 아래에만 담아 현재 경기의 이벤트 집계에서 분리한다.
+     *
+     * @param fixtureId 이번에 화면에서 열어 본 경기의 ID
+     * @param refresh 일반 조회는 {@code false}로 유효한 캐시를 사용한다. 수동 새로고침은 {@code true}로
+     *     경기 상세, 결장자 정보와 필요한 보충 조회까지 갱신한다. 공식 선발이 있으면 직전 경기를 찾지 않는다.
      */
     public FixtureResponseDto getFixture(long fixtureId, boolean refresh) {
         // DEBUG 시작/종료 로그. 평소엔 root(INFO)에 가려 안 보이고, 특정 요청을 더 깊게
@@ -162,6 +166,10 @@ public class FixtureService {
      * 부상 선수 수만큼 /players/profiles를 개별 호출하던 것보다 훨씬 적은 API 호출로 끝난다.
      * 두 팀 다 해봐야 2회 호출이고, 스쿼드 구성은 자주 안 바뀌어 BunnyCDN players 캐시(24시간)
      * 재사용률도 개별 선수 프로필보다 높다(같은 팀이 다른 경기에서도 재사용됨).
+     *
+     * @param homeTeamId 현재 경기의 홈팀 ID
+     * @param awayTeamId 현재 경기의 원정팀 ID
+     * @param refresh {@code true}면 두 팀의 스쿼드를 CDN에 다시 요청한다. {@code false}면 팀별로 캐시가 없을 때만 요청한다.
      */
     private Map<Long, Integer> buildSquadNumberMap(long homeTeamId, long awayTeamId, boolean refresh) {
         // 결장자 한 명마다 팀 명단 전체를 검색하지 않도록 팀별 응답을 선수 ID로 다시 색인한다.
@@ -187,6 +195,13 @@ public class FixtureService {
      * 등번호는 우선 스쿼드 맵(knownNumber)에서 찾고, 이름은 CSV를 우선 사용 — 둘 다 이미
      * 확보됐으면 /players/profiles를 아예 호출하지 않는다. 스쿼드에도 없는 신규 이적생 등
      * 드문 경우에만 profile API로 폴백한다.
+     *
+     * @param playerId 결장자 목록의 선수 ID
+     * @param apiName 프로필에서도 이름을 얻지 못했을 때 사용할 결장자 목록의 원문 이름
+     * @param playerNameKoLong 이미 찾은 전체 이름. {@code null}이면 CSV에서 먼저 찾는다.
+     * @param knownNumber 스쿼드에서 얻은 등번호. 미제공은 {@code null}이고 0은 실제 번호로 취급한다.
+     * @param refresh 프로필이 필요한 경우에만 적용한다. {@code true}면 다시 요청하고 {@code false}면 캐시를 허용한다.
+     *     이름과 등번호가 모두 있으면 어느 경우에도 프로필을 요청하지 않는다.
      */
     private InjuryPlayerExtra fetchInjuryPlayerExtra(long playerId, String apiName, String playerNameKoLong, Integer knownNumber, boolean refresh) {
         // 결장자 보강에는 서로 독립적인 두 질문이 있다.
@@ -229,6 +244,9 @@ public class FixtureService {
     /**
      * player profile의 firstname/lastname/nationality만으로 풀네임을 만든다.
      * 이름 순서는 CSV 생성 시 사용하는 formatter 규칙과 동일하게 맞춘다.
+     *
+     * @param playerNode 프로필의 player 객체. 프로필 응답이 없으면 {@code null}일 수 있다.
+     * @param apiName 프로필에서 이름을 만들 수 없을 때 쓸 결장자 목록의 원문 이름
      */
     private String buildApiPlayerLongName(JsonNode playerNode, String apiName) {
         if (playerNode != null) {
@@ -249,6 +267,12 @@ public class FixtureService {
     /**
      * 해당 경기의 부상/결장 선수 목록을 조립.
      * API Football /injuries는 양팀 결장 선수를 하나의 배열로 반환함.
+     *
+     * @param fixtureId 이번에 화면에서 열어 본 경기의 ID
+     * @param homeTeamId 현재 경기의 홈팀 ID
+     * @param awayTeamId 현재 경기의 원정팀 ID
+     * @param refresh {@code true}면 결장 명단과 필요한 스쿼드·프로필을 다시 요청하고 {@code false}면 캐시를 허용한다.
+     *     한 응답 안에서 중복된 선수의 보충 정보는 두 경우 모두 한 번만 구한다.
      */
     private List<InjuryDto> buildInjuries(long fixtureId, long homeTeamId, long awayTeamId, boolean refresh) {
         // 1. BunnyCDN 경유 API Football /injuries 호출
@@ -324,6 +348,10 @@ public class FixtureService {
     /**
      * 경기 기본 정보(경기 상태, 점수, 팀 정보, 심판)를 MatchInfoDto로 조립.
      * 팀 색상은 lineups 섹션에서 추출하고, 로고는 logos.csv 우선 사용.
+     *
+     * @param data 현재 경기 상세 한 건. 직전 경기의 명단과 통계를 섞기 전 원본이다.
+     * @param homeTeamId 현재 경기의 홈팀 ID
+     * @param awayTeamId 현재 경기의 원정팀 ID
      */
     private MatchInfoDto buildMatchInfo(JsonNode data, long homeTeamId, long awayTeamId) {
         // 1. 자주 쓰는 최상위 노드 미리 꺼내기
@@ -445,6 +473,9 @@ public class FixtureService {
      * lineups 배열에서 홈/원정 팀의 유니폼 색상(player 컬러) JsonNode를 추출.
      * lineups[].team.colors.player 경로에 { primary, number, border } 필드가 있음.
      *
+     * @param lineups 현재 경기의 lineups 배열. 순서가 바뀌거나 한 팀만 들어올 수 있다.
+     * @param homeTeamId 현재 경기의 홈팀 ID
+     * @param awayTeamId 현재 경기의 원정팀 ID
      * @return [homeColors, awayColors] — 라인업이 아직 없는 경기(NS 등)면 null이 들어올 수 있음
      */
     private JsonNode[] extractTeamColors(JsonNode lineups, long homeTeamId, long awayTeamId) {
@@ -496,6 +527,9 @@ public class FixtureService {
     /**
      * colors JsonNode에서 특정 색상 값(hex 문자열)을 꺼냄.
      * colors 자체가 null이거나 key가 없으면 null 반환.
+     *
+     * @param colors 팀 유니폼 색상 객체. 자료가 없으면 {@code null}일 수 있다.
+     * @param key 읽을 색상 필드. primary는 배경, number는 등번호, border는 테두리 색이다.
      */
     private String colorOf(JsonNode colors, String key) {
         if (colors == null || colors.isMissingNode()) return null;
@@ -526,6 +560,13 @@ public class FixtureService {
     // primary와 number의 대비가 부족하면 border를 검사한다. border도 부족하면 검정/흰색 중 대비가
     // 더 좋은 색을 시도하고, 그마저 기준 미달이면(중간 톤 primary 등) 보색으로 대체한다.
     // primary가 없으면(대비를 판단할 기준이 없음) 후보를 그대로 다음 단계(resolveTeamColors)로 넘긴다.
+    /**
+     * 유니폼 배경 위에서 등번호가 구분되도록 글자 색을 고른다.
+     *
+     * @param primary 대비를 평가할 유니폼 배경색. 미제공이면 후보 색 자체를 우선한다.
+     * @param number API에서 받은 등번호 색. 배경과 충분히 구분되면 그대로 사용한다.
+     * @param border 원래 등번호 색을 쓸 수 없을 때 두 번째로 검토할 테두리 색
+     */
     private String resolveNumberColor(String primary, String number, String border) {
         if (primary == null) {
             if (number != null) return number;
@@ -581,6 +622,11 @@ public class FixtureService {
              + 0.0722 * linearizeSrgbChannel(c[2]);
     }
 
+    /**
+     * 상대 휘도 계산에 쓸 선형 채널 값으로 변환한다.
+     *
+     * @param channel8bit 빨강·초록·파랑 중 한 채널의 0~255 정수값. 0~1로 변환하기 전의 값이다.
+     */
     private double linearizeSrgbChannel(int channel8bit) {
         // 저장된 sRGB의 128은 최대 광량의 절반이 아니다. 0~255를 0~1로 정규화한 뒤
         // 어두운 구간은 직선으로, 나머지는 거듭제곱으로 풀어 광량에 비례하는 값으로 바꾼다.
@@ -605,6 +651,11 @@ public class FixtureService {
         return String.format("%02x%02x%02x", 255 - c[0], 255 - c[1], 255 - c[2]);
     }
 
+    /**
+     * 색상 문자열을 빨강·초록·파랑 순서의 정수 배열로 분리한다.
+     *
+     * @param hex 앞에 #을 붙이거나 생략한 여섯 자리 RGB 문자열. 세 자리 축약형은 지원하지 않는다.
+     */
     private int[] parseHex(String hex) {
         if (hex == null) return null;
         // 입력에 붙은 #은 제거하되 각 채널을 정확히 두 자리씩 읽는다.
@@ -634,6 +685,10 @@ public class FixtureService {
      * - "Card"  : player=카드받은 선수, assist=null
      * - "subst" : player=교체아웃 선수, assist=교체인 선수
      * - "Var"   : VAR 판정 (득점 취소 등)
+     *
+     * @param eventsNode 표시할 경기의 events 배열. 직전 기록을 변환할 때는 해당 팀의 이벤트만 넘긴다.
+     * @param homeTeamId 이번 경기의 홈팀 ID. 지난 기록을 변환할 때도 이번 화면에서 어느 쪽에 표시할지 결정한다.
+     * @param initialShrinkOverrides 이번에 표시할 양 팀 명단으로 계산한 선수 ID별 축약 이름. 키가 없으면 원래 표시 이름을 유지한다.
      */
     private List<EventDto> buildEvents(JsonNode eventsNode, long homeTeamId, Map<Long, String> initialShrinkOverrides) {
         List<EventDto> result = new ArrayList<>();
@@ -703,6 +758,15 @@ public class FixtureService {
         return result;
     }
 
+    /**
+     * 한글 이름이 없는 선수의 등록 정보를 로그에 남긴다.
+     *
+     * @param playerIds 이번 처리에서 이미 확인한 ID 집합. 새 ID를 직접 추가해 같은 선수를 한 번만 기록한다.
+     * @param playerId 선수 고유 ID. 등번호와 구분한다.
+     * @param playerNameKoLong CSV에서 찾은 한글 전체 이름. 없으면 null이다.
+     * @param playerApiName 누락된 선수를 CSV에 등록할 때 확인할 API 원문
+     * @param playerNameKo CSV에서 찾은 한글 약칭. 전체 이름과 약칭이 모두 없을 때만 누락으로 기록한다.
+     */
     private void printMissedPlayerLog(Set<Long> playerIds, Long playerId, String playerNameKoLong, String playerApiName, String playerNameKo) {
         // 한 선수가 득점과 교체에 모두 등장해도 같은 누락 로그를 반복하지 않는다.
         // Set.add의 반환값은 이번 집합에 처음 추가됐을 때만 참이다. 이벤트 자체는 모두 유지한다.
@@ -731,6 +795,9 @@ public class FixtureService {
      * [value 타입 주의]
      * 대부분은 Integer이지만 "Ball Possession", "Passes %" 는 "31%" 같은 String으로 옴.
      * 해당 필드는 String 타입으로 선언되어 있음.
+     *
+     * @param statsNode 현재 경기의 팀별 statistics 배열. 선수 개인 통계와 구조가 다르다.
+     * @param homeTeamId 팀별 통계를 홈과 원정으로 구분할 현재 경기의 홈팀 ID
      */
     private List<TeamStatsDto> buildTeamStats(JsonNode statsNode, long homeTeamId) {
         List<TeamStatsDto> result = new ArrayList<>();
@@ -801,6 +868,11 @@ public class FixtureService {
      * 응답 배열의 순서를 가정하지 않고 팀 ID로 현재 명단을 찾는다.
      * 한 명이라도 선발에 등록돼 있으면 공식 명단을 우선한다. 양 팀을 따로 판정하므로
      * 먼저 발표된 팀의 명단과 상대 팀의 지난 경기 명단을 동시에 표시할 수 있다.
+     *
+     * @param data 현재 경기의 상세 응답 한 건. 두 팀의 lineups와 킥오프 정보가 들어 있다.
+     * @param fixtureId 이번에 화면에서 열어 본 경기의 ID
+     * @param teamId 선발을 확인할 한 팀의 ID. 배열 순서 대신 이 값으로 해당 팀을 찾는다.
+     * @param refresh 현재 선발이 없을 때 {@code true}면 직전 명단을 다시 찾고 {@code false}면 기존 조회 결과를 재사용한다.
      */
     LineupSelection selectLineup(JsonNode data, long fixtureId, long teamId, boolean refresh) {
         JsonNode current = null;
@@ -811,6 +883,9 @@ public class FixtureService {
         }
         if (current != null && !current.path("startXI").isEmpty()) return new LineupSelection(current, null);
         try {
+            // 여기까지 왔다는 것은 이번 경기의 공식 선발이 아직 비었다는 뜻이다.
+            // 직전 명단이 늦게 등록된 경우에도 사용자가 누른 새로고침 한 번으로 확인할 수 있게
+            // 현재 경기 상세를 읽을 때 받은 refresh를 팀별 보충 조회까지 그대로 전달한다.
             return new LineupSelection(current, previousLineups.find(fixtureId, teamId, data.path("fixture"), refresh).orElse(null));
         } catch (RuntimeException ex) {
             log.warn("Previous lineup unavailable fixtureId={} teamId={}", fixtureId, teamId, ex);
@@ -819,6 +894,12 @@ public class FixtureService {
     }
 
     // 실제 노출할 선수만 모은 뒤 한 번 판정한 이름을 선발·벤치·이벤트에 공통으로 사용한다.
+    /**
+     * 선발과 벤치에 보이는 선수만 모아 이 경기에서 줄여 쓸 이니셜을 결정한다.
+     *
+     * @param home 홈에 실제로 표시할 선발과 벤치의 출처를 담은 선택 결과
+     * @param away 원정의 선택 결과. 홈 선수와 이름이 겹치는지도 함께 검사한다.
+     */
     Map<Long, String> lineupInitials(LineupSelection home, LineupSelection away) {
         // 지난 경기 선발이 이번 경기 벤치에도 있으면 같은 선수를 두 명으로 세지 않는다.
         Set<Long> ids = new HashSet<>();
@@ -836,6 +917,10 @@ public class FixtureService {
     /**
      * 선택한 명단을 화면에서 사용하는 형식으로 변환한다. 감독은 현재 경기 정보를 먼저 쓴다.
      * 직전 경기 기록의 홈·원정 표기도 이번 경기의 홈 팀 ID를 기준으로 다시 계산한다.
+     *
+     * @param team 한 팀의 현재 자료와 필요할 때 보충한 직전 자료. 선발과 벤치의 출처가 다를 수 있다.
+     * @param homeTeamId 이번 경기의 홈팀 ID. 지난 기록을 변환할 때도 이번 화면에서 어느 쪽에 표시할지 결정한다.
+     * @param names 이번에 표시할 양 팀 명단으로 계산한 선수 ID별 축약 이름. 키가 없으면 원래 표시 이름을 유지한다.
      */
     LineupDto resolveLineup(LineupSelection team, long homeTeamId, Map<Long, String> names) {
         JsonNode lineup = team.lineup();
@@ -867,6 +952,11 @@ public class FixtureService {
     }
 
     // 현재 경기와 지난 경기 모두 같은 한글 이름 및 긴 이름 규칙을 적용한다.
+    /**
+     * 감독 정보가 유효한지 확인한 뒤 표시 이름을 결정한다.
+     *
+     * @param coachNode 한 팀의 coach 객체. 이름과 ID가 모두 비어 있으면 감독 정보가 없는 것으로 처리한다.
+     */
     private CoachDto buildCoach(JsonNode coachNode) {
         long coachId = coachNode.path("id").asLong();
         String coachApiName = coachNode.path("name").asText("");
@@ -899,6 +989,9 @@ public class FixtureService {
      * startXI 또는 substitutes 배열을 PlayerDto 리스트로 변환.
      * 각 item은 { player: { id, name, number, pos, grid } } 구조.
      * grid는 선발만 있고 벤치는 null임 (ex. "2:3" = 2행 3열 포지션).
+     *
+     * @param listNode 선발과 별도로 선택한 substitutes 배열. 이번 경기의 벤치가 먼저 도착했으면 그것을 사용한다.
+     * @param initialShrinkOverrides 이번에 표시할 양 팀 명단으로 계산한 선수 ID별 축약 이름. 키가 없으면 원래 표시 이름을 유지한다.
      */
     private List<PlayerDto> buildSubstitutePlayerList(JsonNode listNode, Map<Long, String> initialShrinkOverrides) {
         List<PlayerDto> result = buildPlayerList(listNode, initialShrinkOverrides);
@@ -922,6 +1015,12 @@ public class FixtureService {
         };
     }
 
+    /**
+     * 포메이션과 명단에 표시할 선수 정보를 만든다.
+     *
+     * @param listNode 선발 또는 벤치의 선수 배열. 원본 순서를 유지하며 각 항목의 player 객체를 읽는다.
+     * @param initialShrinkOverrides 이번에 표시할 양 팀 명단으로 계산한 선수 ID별 축약 이름. 키가 없으면 원래 표시 이름을 유지한다.
+     */
     private List<PlayerDto> buildPlayerList(JsonNode listNode, Map<Long, String> initialShrinkOverrides) {
         List<PlayerDto> result = new ArrayList<>();
         if (!listNode.isArray()) return result;
@@ -980,6 +1079,10 @@ public class FixtureService {
      *   { team: {...}, players: [ ... ] }
      * ]
      * 홈팀 entry와 원정팀 entry 두 개가 배열로 오고, 각 팀의 선수 배열이 안에 있음.
+     *
+     * @param playersNode 팀별 players 배열. 각 팀 안에 다시 선수 목록과 개인 통계가 있다.
+     * @param homeTeamId 이번 경기의 홈팀 ID. 지난 기록을 변환할 때도 이번 화면에서 어느 쪽에 표시할지 결정한다.
+     * @param initialShrinkOverrides 이번에 표시할 양 팀 명단으로 계산한 선수 ID별 축약 이름. 키가 없으면 원래 표시 이름을 유지한다.
      */
     private List<PlayerStatsDto> buildPlayerStats(JsonNode playersNode, long homeTeamId, Map<Long, String> initialShrinkOverrides) {
         List<PlayerStatsDto> result = new ArrayList<>();
@@ -1074,6 +1177,9 @@ public class FixtureService {
      *
      * 승부차기 진행 중("P")은 PSO, 승부차기 포함 종료("PEN")는 FT.
      * 종료 상태를 FT로 통합해도 승부차기 점수는 별도 필드에 남으므로 결과 화면에서 구분할 수 있다.
+     *
+     * @param shortStatus API의 경기 상태 코드. 예를 들어 P는 승부차기 진행 중이고 PEN은 승부차기 종료다.
+     * @param elapsed 킥오프부터 센 경과 분. ET일 때 105분까지 연장 전반, 그 이후는 연장 후반으로 구분한다.
      */
     private String mapStatus(String shortStatus, int elapsed) {
         return switch (shortStatus) {
@@ -1134,6 +1240,9 @@ public class FixtureService {
     /**
      * 패스 성공률(%)을 성공 횟수/전체 횟수로 직접 계산. 둘 중 하나라도 없거나 전체가 0이면 null.
      * % 기호는 붙이지 않음 (프런트에서 표시 시 붙임).
+     *
+     * @param successful 성공한 패스 횟수. 이미 계산한 퍼센트 값이 아니다.
+     * @param total 전체 패스 시도 횟수. 0이거나 두 횟수 중 하나라도 없으면 비율을 계산하지 않는다.
      */
     private String calcPassAccuracyPercent(Integer successful, Integer total) {
         if (successful == null || total == null || total == 0) return null;
