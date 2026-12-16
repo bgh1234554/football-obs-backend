@@ -34,7 +34,13 @@ class TeamFixturesControllerTest {
     @Test
     void rejectsMissingNonpositiveNonNumericAndOverflowIds() throws Exception {
         mvc.perform(get("/api/fixtures/last"))
-                .andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value("INVALID_TEAM_ID"));
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.length()").value(5))
+                .andExpect(jsonPath("$.code").value("INVALID_TEAM_ID"))
+                .andExpect(jsonPath("$.message").isNotEmpty())
+                .andExpect(jsonPath("$.status").value(400))
+                .andExpect(jsonPath("$.path").value("/api/fixtures/last"))
+                .andExpect(jsonPath("$.timestamp").exists());
         for (String teamId : new String[]{"0", "-1", "abc", "9223372036854775808"}) {
             mvc.perform(get("/api/fixtures/next").param("teamId", teamId))
                     .andExpect(status().isBadRequest())
