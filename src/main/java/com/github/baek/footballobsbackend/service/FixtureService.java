@@ -21,6 +21,7 @@ import com.github.baek.footballobsbackend.dto.fixtures.Layer1.Layer2.PlayerDto;
 import com.github.baek.footballobsbackend.dto.fixtures.Layer1.LineupDto;
 import com.github.baek.footballobsbackend.dto.fixtures.Layer1.MatchInfoDto;
 import com.github.baek.footballobsbackend.dto.fixtures.Layer1.PlayerStatsDto;
+import com.github.baek.footballobsbackend.dto.fixtures.Layer1.PreviousFixtureDto;
 import com.github.baek.footballobsbackend.dto.fixtures.Layer1.TeamStatsDto;
 import com.github.baek.footballobsbackend.error.ApiException;
 import static com.github.baek.footballobsbackend.error.ErrorCode.FIXTURE_NOT_FOUND;
@@ -29,7 +30,6 @@ import com.github.baek.footballobsbackend.util.KoResolver;
 import com.github.baek.footballobsbackend.util.KoResolver.ResolvedName;
 import com.github.baek.footballobsbackend.util.PersonNameFormatter;
 
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
 /**
@@ -50,7 +50,6 @@ import lombok.extern.slf4j.Slf4j;
  */
 @Slf4j
 @Service
-@RequiredArgsConstructor
 public class FixtureService {
 
     private static final int UNKNOWN_POSITION_ORDER = 4;
@@ -58,6 +57,15 @@ public class FixtureService {
     private final ApiFootballClient apiClient;
     private final CsvLoader csvLoader;
     private final KoResolver koResolver;
+
+    private final PreviousLineupLookup previousLineups;
+
+    public FixtureService(ApiFootballClient apiClient, CsvLoader csvLoader, KoResolver koResolver) {
+        this.apiClient = apiClient;
+        this.csvLoader = csvLoader;
+        this.koResolver = koResolver;
+        this.previousLineups = new PreviousLineupLookup(apiClient);
+    }
 
     // ──────────────────────────────────────────────
     // Public API
@@ -103,21 +111,20 @@ public class FixtureService {
                 .filter(i -> i.getTeamId() != homeTeamId)
                 .toList();
 
-        // 3-1. 양 팀 선발+교체 전체 player_id를 먼저 모아, 이 경기 안에서는 동명이인 충돌이
-        //      없어서 name_ko_short 이니셜을 1글자로 줄여도 되는 선수를 미리 계산해둔다.
-        //      (예: CSV엔 "Ju. 벨링엄"/"Jo. 벨링엄" 둘 다 있어도 이번 경기에 한 명만 뛰면
-        //      "J. 벨링엄"으로 표시) — 라인업/이벤트/개인스탯 어디서 이름을 만들든 이 결과를
-        //      그대로 적용해야 화면 간 표기가 일관된다.
-        Map<Long, String> initialShrinkOverrides =
-                koResolver.computeInitialShrinkOverrides(collectLineupPlayerIds(data.path("lineups")));
+        // 이름을 줄이기 전에 양 팀에서 실제로 표시할 선발과 벤치를 확정한다.
+        var home = selectLineup(data, fixtureId, homeTeamId);
+        var away = selectLineup(data, fixtureId, awayTeamId);
+        Map<Long, String> initialShrinkOverrides = lineupInitials(home, away);
+        LineupDto homeLineup = resolveLineup(home, homeTeamId, initialShrinkOverrides);
+        LineupDto awayLineup = resolveLineup(away, homeTeamId, initialShrinkOverrides);
 
         // 4. 각 섹션별로 DTO 조립 후 한 번에 반환
         FixtureResponseDto result = FixtureResponseDto.builder()
                 .matchInfo(buildMatchInfo(data, homeTeamId, awayTeamId))        // 경기 기본 정보
                 .events(buildEvents(data.path("events"), homeTeamId, initialShrinkOverrides))            // 골/카드/교체 이벤트
                 .teamStats(buildTeamStats(data.path("statistics"), homeTeamId))  // 팀 스탯
-                .homeLineup(buildLineup(data.path("lineups"), homeTeamId, initialShrinkOverrides))       // 홈 라인업
-                .awayLineup(buildLineup(data.path("lineups"), awayTeamId, initialShrinkOverrides))       // 원정 라인업
+                .homeLineup(homeLineup)
+                .awayLineup(awayLineup)
                 .playerStats(buildPlayerStats(data.path("players"), homeTeamId, initialShrinkOverrides)) // 선수 개인 스탯
                 .homeInjuries(homeInjuries)                                      // 홈팀 부상/결장
                 .awayInjuries(awayInjuries)                                      // 원정팀 부상/결장
@@ -721,50 +728,98 @@ public class FixtureService {
     // lineups
     // ──────────────────────────────────────────────
 
-    /**
-     * lineups 배열에서 targetTeamId에 해당하는 팀의 라인업을 조립.
-     * 홈/원정 각각 한 번씩 호출됨.
-     *
-     * 경기 전(NS) 또는 라인업 미발표 상태이면 lineups 배열이 비어있어 null 반환.
-     */
-    private LineupDto buildLineup(JsonNode lineups, long targetTeamId, Map<Long, String> initialShrinkOverrides) {
-        if (!lineups.isArray()) return null;
-
-        for (JsonNode lu : lineups) {
-            // 1. 현재 entry가 대상 팀인지 확인
-            if (lu.path("team").path("id").asLong() != targetTeamId) continue;
-
-            // 2. 감독 이름 → 한글 우선
-            JsonNode coachNode = lu.path("coach");
-            long coachId = coachNode.path("id").asLong();
-            String coachApiName = coachNode.path("name").asText();
-            String coachKo = csvLoader.getCoachNameKo(coachId);
-            String coachKoLong = csvLoader.getCoachNameKoLong(coachId);
-
-            // 감독도 선수와 동일하게 "표시 이름 + long fallback"을 한 번에 계산한다.
-            ResolvedName resolvedCoachName = koResolver.resolveCoachName(coachId, coachApiName);
-
-            if (coachKo == null && coachKoLong == null) {
-                log.info("[KO_COACH_NAME_NEEDED] id={}, name={}", coachId, coachApiName);
-            } else if (coachKo == null) {
-                log.info("[KO_COACH_NAME_SHORT_NEEDED] id={}, name={}", coachId, coachApiName);
-            } else if (coachKoLong == null) {
-                log.info("[KO_COACH_NAME_LONG_NEEDED] id={}, name={}", coachId, coachApiName);
-            }
-
-            // 3. 선발 + 벤치 선수 리스트 조립 후 DTO 반환
-            return LineupDto.builder()
-                    .formation(lu.path("formation").asText(null))   // ex. "4-2-3-1"
-                    .startXi(buildPlayerList(lu.path("startXI"), initialShrinkOverrides))   // API 응답 키는 "startXI" (대문자)
-                    .substitutes(buildSubstitutePlayerList(lu.path("substitutes"), initialShrinkOverrides))
-                    .coach(CoachDto.builder()
-                            .coachId(coachId)
-                            .name(resolvedCoachName.displayName())
-                            .nameKoLong(resolvedCoachName.longName())
-                            .build())
-                    .build();
+    // 선발과 벤치의 출처를 한 번 결정하고 이름 중복 판정과 응답 생성에 함께 사용한다.
+    record LineupSelection(JsonNode current, PreviousLineupLookup.Source previous) {
+        JsonNode lineup() {
+            return previous == null ? current : previous.lineup();
         }
-        return null;
+
+        boolean previousBench() {
+            return previous != null && (current == null || current.path("substitutes").isEmpty());
+        }
+
+        JsonNode bench() {
+            return (previousBench() ? previous.lineup() : current).path("substitutes");
+        }
+    }
+
+    LineupSelection selectLineup(JsonNode data, long fixtureId, long teamId) {
+        JsonNode current = null;
+        for (JsonNode lineup : data.path("lineups")) {
+            if (lineup.path("team").path("id").asLong() != teamId) continue;
+            current = lineup;
+            break;
+        }
+        if (current != null && !current.path("startXI").isEmpty()) return new LineupSelection(current, null);
+        try {
+            return new LineupSelection(current, previousLineups.find(fixtureId, teamId, data.path("fixture")).orElse(null));
+        } catch (RuntimeException ex) {
+            log.warn("Previous lineup unavailable fixtureId={} teamId={}", fixtureId, teamId, ex);
+            return new LineupSelection(current, null);
+        }
+    }
+
+    Map<Long, String> lineupInitials(LineupSelection home, LineupSelection away) {
+        // 지난 경기 선발이 이번 경기 벤치에도 있으면 같은 선수를 두 명으로 세지 않는다.
+        Set<Long> ids = new HashSet<>();
+        for (var team : List.of(home, away)) {
+            if (team.lineup() == null) continue;
+            for (var rows : List.of(team.lineup().path("startXI"), team.bench())) {
+                for (JsonNode row : rows) ids.add(row.path("player").path("id").asLong());
+            }
+        }
+        return koResolver.computeInitialShrinkOverrides(ids);
+    }
+
+    LineupDto resolveLineup(LineupSelection team, long homeTeamId, Map<Long, String> names) {
+        JsonNode lineup = team.lineup();
+        if (lineup == null) return null;
+        var source = team.previous();
+        try {
+            CoachDto coach = team.current() == null ? null : buildCoach(team.current().path("coach"));
+            if (coach == null && source != null) coach = buildCoach(lineup.path("coach"));
+            var previous = source == null ? null : new PreviousFixtureDto(source.fixtureId(), team.previousBench(),
+                    buildEvents(source.events(), homeTeamId, names),
+                    buildPlayerStats(source.players(), homeTeamId, names).stream()
+                            .map(PreviousFixtureDto.PlayerStat::from).toList());
+            return LineupDto.builder()
+                    .formation(lineup.path("formation").asText(null))
+                    .startXi(buildPlayerList(lineup.path("startXI"), names))
+                    .substitutes(buildSubstitutePlayerList(team.bench(), names))
+                    .coach(coach)
+                    .previousFixture(previous)
+                    .build();
+        } catch (RuntimeException ex) {
+            if (source == null) throw ex;
+            log.warn("Previous lineup conversion failed fixtureId={}", source.fixtureId(), ex);
+            return resolveLineup(new LineupSelection(team.current(), null), homeTeamId, names);
+        }
+    }
+
+    // 현재 경기와 지난 경기 모두 같은 한글 이름 및 긴 이름 규칙을 적용한다.
+    private CoachDto buildCoach(JsonNode coachNode) {
+        long coachId = coachNode.path("id").asLong();
+        String coachApiName = coachNode.path("name").asText("");
+        if (coachId == 0 && (coachApiName.isBlank() || "-".equals(coachApiName))) return null;
+        String coachKo = csvLoader.getCoachNameKo(coachId);
+        String coachKoLong = csvLoader.getCoachNameKoLong(coachId);
+
+        // 감독도 선수와 동일하게 "표시 이름 + long fallback"을 한 번에 계산한다.
+        ResolvedName resolvedCoachName = koResolver.resolveCoachName(coachId, coachApiName);
+
+        if (coachKo == null && coachKoLong == null) {
+            log.info("[KO_COACH_NAME_NEEDED] id={}, name={}", coachId, coachApiName);
+        } else if (coachKo == null) {
+            log.info("[KO_COACH_NAME_SHORT_NEEDED] id={}, name={}", coachId, coachApiName);
+        } else if (coachKoLong == null) {
+            log.info("[KO_COACH_NAME_LONG_NEEDED] id={}, name={}", coachId, coachApiName);
+        }
+
+        return CoachDto.builder()
+                .coachId(coachId)
+                .name(resolvedCoachName.displayName())
+                .nameKoLong(resolvedCoachName.longName())
+                .build();
     }
 
     /**
@@ -790,25 +845,6 @@ public class FixtureService {
             case "F" -> 3;
             default -> UNKNOWN_POSITION_ORDER;
         };
-    }
-
-    /**
-     * lineups 배열(양 팀 startXI + substitutes)에서 실제로 등장하는 player_id 전체를 모은다.
-     * computeInitialShrinkOverrides에 넘길 "이 경기에 실제로 뛴 선수" 목록 — 이벤트/개인스탯에는
-     * 나오지만 라인업엔 없는 선수는 없으므로 라인업만 훑으면 충분하다. id=0(미제공)은
-     * KoResolver 쪽에서 걸러지므로 여기서는 그대로 모아도 무해하다.
-     */
-    private List<Long> collectLineupPlayerIds(JsonNode lineups) {
-        List<Long> ids = new ArrayList<>();
-        if (!lineups.isArray()) return ids;
-        for (JsonNode lu : lineups) {
-            for (String key : new String[]{"startXI", "substitutes"}) {
-                for (JsonNode item : lu.path(key)) {
-                    ids.add(item.path("player").path("id").asLong());
-                }
-            }
-        }
-        return ids;
     }
 
     private List<PlayerDto> buildPlayerList(JsonNode listNode, Map<Long, String> initialShrinkOverrides) {

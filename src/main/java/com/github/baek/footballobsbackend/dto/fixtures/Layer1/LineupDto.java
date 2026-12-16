@@ -18,4 +18,7 @@ public class LineupDto {
     private List<PlayerDto> startXi;
     private List<PlayerDto> substitutes;
     private CoachDto coach;
+
+    // 공식 선발이 있으면 null이고, 직전 경기 선발을 사용할 때만 출처와 기록을 함께 전달한다.
+    private PreviousFixtureDto previousFixture;
 }

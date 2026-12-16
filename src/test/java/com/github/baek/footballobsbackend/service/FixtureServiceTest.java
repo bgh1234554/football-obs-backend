@@ -13,6 +13,127 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 class FixtureServiceTest {
 
     @Test
+    void previousLineupUsesLastFinishedMatchByTeamAndYieldsToOfficialStarters() throws Exception {
+        var mapper = new ObjectMapper();
+        var client = org.mockito.Mockito.mock(com.github.baek.footballobsbackend.client.ApiFootballClient.class);
+        var csv = org.mockito.Mockito.mock(com.github.baek.footballobsbackend.util.CsvLoader.class);
+        var resolver = org.mockito.Mockito.mock(com.github.baek.footballobsbackend.util.KoResolver.class);
+        var name = new com.github.baek.footballobsbackend.util.KoResolver.ResolvedName("Player", null);
+        org.mockito.Mockito.when(resolver.resolvePlayerName(org.mockito.ArgumentMatchers.anyLong(), org.mockito.ArgumentMatchers.anyString())).thenReturn(name);
+        org.mockito.Mockito.when(resolver.resolveCoachName(org.mockito.ArgumentMatchers.anyLong(), org.mockito.ArgumentMatchers.anyString())).thenReturn(name);
+        org.mockito.Mockito.when(resolver.resolveCoachName(31L, "Previous"))
+                .thenReturn(new com.github.baek.footballobsbackend.util.KoResolver.ResolvedName("이전 감독", "이전 감독 전체"));
+        var service = new FixtureService(client, csv, resolver);
+        var current = mapper.readTree("""
+                {"fixture":{"timestamp":500},"teams":{"home":{"id":7},"away":{"id":8}},"lineups":[]}
+                """);
+        org.mockito.Mockito.when(client.getTeamFixtures(7L, false)).thenReturn(mapper.readTree("""
+                [
+                  {"fixture":{"id":1,"timestamp":100,"status":{"short":"FT"}},"teams":{"home":{"id":7}}},
+                  {"fixture":{"id":2,"timestamp":300,"status":{"short":"PEN"}},"teams":{"away":{"id":7}}},
+                  {"fixture":{"id":3,"timestamp":600,"status":{"short":"FT"}},"teams":{"home":{"id":7}}},
+                  {"fixture":{"id":4,"timestamp":400,"status":{"short":"NS"}},"teams":{"home":{"id":7}}},
+                  {"fixture":{"id":5,"timestamp":450,"status":{"short":"FT"}},"teams":{"home":{"id":7}}}
+                ]
+                """));
+        var detail = mapper.readTree("""
+                {"events":[{"type":"subst","team":{"id":7},"player":{"id":11},"assist":{"id":12,"name":"B"},"time":{"elapsed":60}},
+                 {"type":"Goal","team":{"id":8},"player":{"id":99}}],
+                 "players":[{"team":{"id":7},"players":[{"player":{"id":11},"statistics":[{"games":{"rating":"7.8"}}]}]}],
+                 "lineups":[{"team":{"id":8},"startXI":[{"player":{"id":99}}]},
+                  {"team":{"id":7},"coach":{"id":31,"name":"Previous"},"formation":"4-3-3","startXI":[{"player":{"id":11,"name":"A"}}],
+                  "substitutes":[{"player":{"id":12,"name":"B"}}]}]}
+                """);
+        org.mockito.Mockito.when(client.getFixture(2L)).thenReturn(detail);
+        var previous = service.resolveLineup(service.selectLineup(current, 5, 7), 7, java.util.Map.of());
+        var source = previous.getPreviousFixture();
+        assertThat(source.fixtureId()).isEqualTo(2L);
+        assertThat(previous.getStartXi().getFirst().getPlayerId()).isEqualTo(11L);
+        assertThat(previous.getSubstitutes().getFirst().getPlayerId()).isEqualTo(12L);
+        assertThat(previous.getCoach().getCoachId()).isEqualTo(31L);
+        assertThat(previous.getCoach().getName()).isEqualTo("이전 감독");
+        assertThat(previous.getCoach().getNameKoLong()).isEqualTo("이전 감독 전체");
+        assertThat(source.includesSubstitutes()).isTrue();
+        assertThat(source.events()).hasSize(1);
+        assertThat(source.events().getFirst().getSide()).isEqualTo("home");
+        assertThat(source.events().getFirst().getType()).isEqualTo("subst");
+        assertThat(source.playerStats().getFirst().playerId()).isEqualTo(11L);
+        assertThat(source.playerStats().getFirst().rating()).isEqualTo("7.8");
+        JsonNode jsonSource = mapper.valueToTree(previous).path("previousFixture");
+        assertThat(jsonSource.path("fixtureId").asLong()).isEqualTo(2L);
+        assertThat(jsonSource.has("startXi")).isFalse();
+        assertThat(jsonSource.path("playerStats").get(0).has("shotsTotal")).isFalse();
+
+        // 벤치만 먼저 공개되면 공식 교체 명단을 보존하고 선발에만 직전 경기 표시를 적용한다.
+        var partial = mapper.readTree("""
+                {"fixture":{"timestamp":500},"teams":{"home":{"id":7}},
+                 "lineups":[{"team":{"id":7},"startXI":[],"substitutes":[{"player":{"id":77,"name":"C"}}]}]}
+                """);
+        var mixed = service.resolveLineup(service.selectLineup(partial, 5, 7), 7, java.util.Map.of());
+        assertThat(mixed.getPreviousFixture().includesSubstitutes()).isFalse();
+        assertThat(mixed.getCoach().getCoachId()).isEqualTo(31L);
+        ((com.fasterxml.jackson.databind.node.ObjectNode) partial.path("lineups").get(0))
+                .putObject("coach").put("id", 32).put("name", "Current");
+        assertThat(service.resolveLineup(service.selectLineup(partial, 5, 7), 7, java.util.Map.of()).getCoach().getCoachId()).isEqualTo(32L);
+        assertThat(mixed.getSubstitutes().getFirst().getPlayerId()).isEqualTo(77L);
+        service.resolveLineup(service.selectLineup(current, 5, 7), 7, java.util.Map.of());
+        ((com.fasterxml.jackson.databind.node.ObjectNode) current).set("lineups", detail.path("lineups"));
+        assertThat(service.resolveLineup(service.selectLineup(current, 5, 7), 7, java.util.Map.of()).getPreviousFixture()).isNull();
+        org.mockito.Mockito.verify(client).getTeamFixtures(7L, false);
+        org.mockito.Mockito.verify(client).getFixture(2L);
+
+        // 캐시가 비어 있어도 양 팀에 선발이 있으면 지난 경기 일정과 상세를 전혀 요청하지 않는다.
+        var freshClient = org.mockito.Mockito.mock(com.github.baek.footballobsbackend.client.ApiFootballClient.class);
+        var freshService = new FixtureService(freshClient, csv, resolver);
+        for (long teamId : new long[]{7L, 8L}) {
+            var official = freshService.resolveLineup(freshService.selectLineup(current, 5, teamId), 7, java.util.Map.of());
+            assertThat(official.getStartXi()).hasSize(1);
+            JsonNode json = mapper.valueToTree(official);
+            assertThat(json.path("previousFixture").isNull()).isTrue();
+            assertThat(json.has("previousStartXi")).isFalse();
+        }
+        org.mockito.Mockito.verifyNoInteractions(freshClient);
+    }
+
+    @Test
+    void initialsUseBothDisplayedLineupsIncludingPreviousStartersAndOnlyTheSelectedBench() throws Exception {
+        var mapper = new ObjectMapper();
+        var client = org.mockito.Mockito.mock(com.github.baek.footballobsbackend.client.ApiFootballClient.class);
+        var csv = org.mockito.Mockito.mock(com.github.baek.footballobsbackend.util.CsvLoader.class);
+        org.mockito.Mockito.when(csv.getPlayerNameKo(284L)).thenReturn("Jo. 고메스");
+        org.mockito.Mockito.when(csv.hasKoShortInitialCollision(284L)).thenReturn(true);
+        org.mockito.Mockito.when(csv.getPlayerNameKo(285L)).thenReturn("Ju. 고메스");
+        var service = new FixtureService(client, csv, new com.github.baek.footballobsbackend.util.KoResolver(csv));
+        var previous = new PreviousLineupLookup.Source(1, mapper.readTree("""
+                {"startXI":[{"player":{"id":284}}],"substitutes":[{"player":{"id":285}}]}
+                """), mapper.createArrayNode(), mapper.createArrayNode());
+        var currentBench = mapper.readTree("""
+                {"substitutes":[{"player":{"id":284}}]}
+                """);
+        var home = new FixtureService.LineupSelection(currentBench, previous);
+        var away = new FixtureService.LineupSelection(null, null);
+        var names = service.lineupInitials(home, away);
+        assertThat(names).containsEntry(284L, "J. 고메스");
+        assertThat(service.resolveLineup(home, 7, names).getStartXi().getFirst().getName()).isEqualTo("J. 고메스");
+        var both = new FixtureService.LineupSelection(null, previous);
+        assertThat(service.lineupInitials(both, away)).doesNotContainKey(284L);
+        var opponent = new FixtureService.LineupSelection(previous.lineup(), null);
+        assertThat(service.lineupInitials(home, opponent)).doesNotContainKey(284L);
+    }
+
+    @Test
+    void unavailablePreviousMatchDoesNotFailCurrentFixture() throws Exception {
+        var client = org.mockito.Mockito.mock(com.github.baek.footballobsbackend.client.ApiFootballClient.class);
+        org.mockito.Mockito.when(client.getTeamFixtures(7L, false)).thenThrow(new IllegalStateException());
+        var data = new ObjectMapper().readTree("""
+                {"fixture":{"date":"2026-12-16T12:00:00+09:00"}}
+                """);
+        var service = new FixtureService(client, null, null);
+        assertThat(service.resolveLineup(service.selectLineup(data, 5, 7), 7, java.util.Map.of())).isNull();
+    }
+
+
+    @Test
     void missingFixtureThrowsNotFoundForNormalAndRefreshRequests() {
         var client = org.mockito.Mockito.mock(com.github.baek.footballobsbackend.client.ApiFootballClient.class);
         var service = new FixtureService(client, null, null);
