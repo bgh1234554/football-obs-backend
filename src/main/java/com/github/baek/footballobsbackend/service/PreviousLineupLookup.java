@@ -1,6 +1,8 @@
 package com.github.baek.footballobsbackend.service;
 
+import java.time.Instant;
 import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
 import java.time.format.DateTimeParseException;
 import java.util.Optional;
 import java.util.Set;
@@ -27,17 +29,27 @@ final class PreviousLineupLookup {
     private final Cache<Key, Optional<Source>> cache = Caffeine.newBuilder()
             .maximumSize(512).expireAfterWrite(5, TimeUnit.MINUTES).build();
 
-    Optional<Source> find(long fixtureId, long teamId, JsonNode fixture) {
+    Optional<Source> find(long fixtureId, long teamId, JsonNode fixture, boolean refresh) {
         long kickoff = kickoffSeconds(fixture);
         if (teamId <= 0 || kickoff <= 0) return Optional.empty();
-        return cache.get(new Key(fixtureId, teamId, kickoff), this::load);
+        Key key = new Key(fixtureId, teamId, kickoff);
+        return refresh ? cache.asMap().compute(key, (k, old) -> load(k, true))
+                : cache.get(key, k -> load(k, false));
     }
 
-    private Optional<Source> load(Key key) {
-        long id = latestFinishedId(key);
+    private Optional<Source> load(Key key, boolean refresh) {
+        JsonNode recent = apiClient.getTeamFixtures(key.teamId(), false, refresh);
+        long id = latestFinishedId(key, recent);
+        if (id == 0) {
+            // 연초의 리그와 컵은 시즌 시작 연도가 다를 수 있어 두 시즌을 함께 비교한다.
+            var date = Instant.ofEpochSecond(key.kickoff()).atOffset(ZoneOffset.UTC).toLocalDate();
+            id = latestFinishedId(key,
+                    apiClient.getTeamHistory(key.teamId(), date.getYear(), date, refresh),
+                    apiClient.getTeamHistory(key.teamId(), date.getYear() - 1, date, refresh));
+        }
         if (id == 0) return Optional.empty();
         // 상세 서비스로 재진입하면 과거 경기의 부상 정보와 그 이전 경기까지 연쇄 조회할 수 있다.
-        JsonNode detail = apiClient.getFixture(id);
+        JsonNode detail = apiClient.getFixture(id, refresh);
         if (detail == null) return Optional.empty();
         for (JsonNode lineup : detail.path("lineups")) {
             if (lineup.path("team").path("id").asLong() != key.teamId()) continue;
@@ -56,22 +68,23 @@ final class PreviousLineupLookup {
         return result;
     }
 
-    private long latestFinishedId(Key key) {
-        JsonNode matches = apiClient.getTeamFixtures(key.teamId(), false);
-        if (matches == null) return 0;
+    private long latestFinishedId(Key key, JsonNode... schedules) {
         long id = 0;
         long latest = 0;
-        for (JsonNode match : matches) {
-            JsonNode fixture = match.path("fixture");
-            long candidate = fixture.path("id").asLong();
-            long time = kickoffSeconds(fixture);
-            if (candidate <= 0 || candidate == key.fixtureId() || time >= key.kickoff() || time <= latest) continue;
-            if (!FINISHED.contains(fixture.path("status").path("short").asText())) continue;
-            JsonNode teams = match.path("teams");
-            if (teams.path("home").path("id").asLong() != key.teamId()
-                    && teams.path("away").path("id").asLong() != key.teamId()) continue;
-            latest = time;
-            id = candidate;
+        for (JsonNode matches : schedules) {
+            if (matches == null) continue;
+            for (JsonNode match : matches) {
+                JsonNode fixture = match.path("fixture");
+                long candidate = fixture.path("id").asLong();
+                long time = kickoffSeconds(fixture);
+                if (candidate <= 0 || candidate == key.fixtureId() || time >= key.kickoff() || time <= latest) continue;
+                if (!FINISHED.contains(fixture.path("status").path("short").asText())) continue;
+                JsonNode teams = match.path("teams");
+                if (teams.path("home").path("id").asLong() != key.teamId()
+                        && teams.path("away").path("id").asLong() != key.teamId()) continue;
+                latest = time;
+                id = candidate;
+            }
         }
         return id;
     }

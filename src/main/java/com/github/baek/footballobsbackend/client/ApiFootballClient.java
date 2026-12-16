@@ -1,6 +1,7 @@
 package com.github.baek.footballobsbackend.client;
 
 import java.net.SocketTimeoutException;
+import java.time.LocalDate;
 import java.util.concurrent.TimeUnit;
 import com.github.baek.footballobsbackend.config.UpstreamRateLimiter;
 import org.apache.hc.core5.http.ConnectionRequestTimeoutException;
@@ -143,7 +144,20 @@ public class ApiFootballClient {
 
     /** 특정 팀의 최근 6경기 또는 예정 6경기를 조회한다. */
     public JsonNode getTeamFixtures(long teamId, boolean upcoming) {
-        JsonNode root = fetchRoot("/fixtures?team=" + teamId + (upcoming ? "&next=6" : "&last=6"));
+        return getTeamFixtures(teamId, upcoming, false);
+    }
+
+    public JsonNode getTeamFixtures(long teamId, boolean upcoming, boolean refresh) {
+        return teamFixtures(fetchRoot(refresh, "/fixtures?team=" + teamId + (upcoming ? "&next=6" : "&last=6")));
+    }
+
+    /** 팀 단위 기간 조회에는 시즌이 필수이며 같은 날의 선후 관계는 호출자가 킥오프로 판정한다. */
+    public JsonNode getTeamHistory(long teamId, int season, LocalDate through, boolean refresh) {
+        return teamFixtures(fetchRoot(refresh, "/fixtures?team=" + teamId + "&season=" + season
+                + "&from=" + through.minusYears(1) + "&to=" + through));
+    }
+
+    private JsonNode teamFixtures(JsonNode root) {
         // 원본 API는 HTTP 200에도 errors를 담을 수 있으므로 빈 경기 목록과 구분한다.
         if (root == null || (!root.path("errors").isEmpty() && !root.path("errors").isMissingNode())) {
             throw new ApiException(ErrorCode.UPSTREAM_API_ERROR);

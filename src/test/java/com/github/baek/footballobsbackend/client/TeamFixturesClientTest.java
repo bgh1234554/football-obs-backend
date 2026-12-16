@@ -23,8 +23,11 @@ class TeamFixturesClientTest {
                 .andRespond(withSuccess("{\"errors\":[],\"response\":[]}", MediaType.APPLICATION_JSON));
         server.expect(requestTo("https://example.test/fixtures?team=85&next=6"))
                 .andRespond(withSuccess("{\"errors\":{\"requests\":\"quota\"},\"response\":[]}", MediaType.APPLICATION_JSON));
+        server.expect(requestTo("https://example.test/fixtures?team=85&season=2024&from=2024-02-01&to=2025-02-01"))
+                .andRespond(withSuccess("{\"errors\":[],\"response\":[]}", MediaType.APPLICATION_JSON));
         assertThat(client.getTeamFixtures(85, false)).isEmpty();
         assertThatThrownBy(() -> client.getTeamFixtures(85, true)).isInstanceOf(ApiException.class);
+        assertThat(client.getTeamHistory(85, 2024, java.time.LocalDate.of(2025, 2, 1), true)).isEmpty();
         server.verify();
     }
 }

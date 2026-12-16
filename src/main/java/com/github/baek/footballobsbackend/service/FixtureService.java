@@ -112,8 +112,8 @@ public class FixtureService {
                 .toList();
 
         // 이름을 줄이기 전에 양 팀에서 실제로 표시할 선발과 벤치를 확정한다.
-        var home = selectLineup(data, fixtureId, homeTeamId);
-        var away = selectLineup(data, fixtureId, awayTeamId);
+        var home = selectLineup(data, fixtureId, homeTeamId, refresh);
+        var away = selectLineup(data, fixtureId, awayTeamId, refresh);
         Map<Long, String> initialShrinkOverrides = lineupInitials(home, away);
         LineupDto homeLineup = resolveLineup(home, homeTeamId, initialShrinkOverrides);
         LineupDto awayLineup = resolveLineup(away, homeTeamId, initialShrinkOverrides);
@@ -743,7 +743,7 @@ public class FixtureService {
         }
     }
 
-    LineupSelection selectLineup(JsonNode data, long fixtureId, long teamId) {
+    LineupSelection selectLineup(JsonNode data, long fixtureId, long teamId, boolean refresh) {
         JsonNode current = null;
         for (JsonNode lineup : data.path("lineups")) {
             if (lineup.path("team").path("id").asLong() != teamId) continue;
@@ -752,7 +752,7 @@ public class FixtureService {
         }
         if (current != null && !current.path("startXI").isEmpty()) return new LineupSelection(current, null);
         try {
-            return new LineupSelection(current, previousLineups.find(fixtureId, teamId, data.path("fixture")).orElse(null));
+            return new LineupSelection(current, previousLineups.find(fixtureId, teamId, data.path("fixture"), refresh).orElse(null));
         } catch (RuntimeException ex) {
             log.warn("Previous lineup unavailable fixtureId={} teamId={}", fixtureId, teamId, ex);
             return new LineupSelection(current, null);

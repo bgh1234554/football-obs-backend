@@ -27,7 +27,7 @@ class FixtureServiceTest {
         var current = mapper.readTree("""
                 {"fixture":{"timestamp":500},"teams":{"home":{"id":7},"away":{"id":8}},"lineups":[]}
                 """);
-        org.mockito.Mockito.when(client.getTeamFixtures(7L, false)).thenReturn(mapper.readTree("""
+        org.mockito.Mockito.when(client.getTeamFixtures(7L, false, false)).thenReturn(mapper.readTree("""
                 [
                   {"fixture":{"id":1,"timestamp":100,"status":{"short":"FT"}},"teams":{"home":{"id":7}}},
                   {"fixture":{"id":2,"timestamp":300,"status":{"short":"PEN"}},"teams":{"away":{"id":7}}},
@@ -44,8 +44,8 @@ class FixtureServiceTest {
                   {"team":{"id":7},"coach":{"id":31,"name":"Previous"},"formation":"4-3-3","startXI":[{"player":{"id":11,"name":"A"}}],
                   "substitutes":[{"player":{"id":12,"name":"B"}}]}]}
                 """);
-        org.mockito.Mockito.when(client.getFixture(2L)).thenReturn(detail);
-        var previous = service.resolveLineup(service.selectLineup(current, 5, 7), 7, java.util.Map.of());
+        org.mockito.Mockito.when(client.getFixture(2L, false)).thenReturn(detail);
+        var previous = service.resolveLineup(service.selectLineup(current, 5, 7, false), 7, java.util.Map.of());
         var source = previous.getPreviousFixture();
         assertThat(source.fixtureId()).isEqualTo(2L);
         assertThat(previous.getStartXi().getFirst().getPlayerId()).isEqualTo(11L);
@@ -69,24 +69,24 @@ class FixtureServiceTest {
                 {"fixture":{"timestamp":500},"teams":{"home":{"id":7}},
                  "lineups":[{"team":{"id":7},"startXI":[],"substitutes":[{"player":{"id":77,"name":"C"}}]}]}
                 """);
-        var mixed = service.resolveLineup(service.selectLineup(partial, 5, 7), 7, java.util.Map.of());
+        var mixed = service.resolveLineup(service.selectLineup(partial, 5, 7, false), 7, java.util.Map.of());
         assertThat(mixed.getPreviousFixture().includesSubstitutes()).isFalse();
         assertThat(mixed.getCoach().getCoachId()).isEqualTo(31L);
         ((com.fasterxml.jackson.databind.node.ObjectNode) partial.path("lineups").get(0))
                 .putObject("coach").put("id", 32).put("name", "Current");
-        assertThat(service.resolveLineup(service.selectLineup(partial, 5, 7), 7, java.util.Map.of()).getCoach().getCoachId()).isEqualTo(32L);
+        assertThat(service.resolveLineup(service.selectLineup(partial, 5, 7, false), 7, java.util.Map.of()).getCoach().getCoachId()).isEqualTo(32L);
         assertThat(mixed.getSubstitutes().getFirst().getPlayerId()).isEqualTo(77L);
-        service.resolveLineup(service.selectLineup(current, 5, 7), 7, java.util.Map.of());
+        service.resolveLineup(service.selectLineup(current, 5, 7, false), 7, java.util.Map.of());
         ((com.fasterxml.jackson.databind.node.ObjectNode) current).set("lineups", detail.path("lineups"));
-        assertThat(service.resolveLineup(service.selectLineup(current, 5, 7), 7, java.util.Map.of()).getPreviousFixture()).isNull();
-        org.mockito.Mockito.verify(client).getTeamFixtures(7L, false);
-        org.mockito.Mockito.verify(client).getFixture(2L);
+        assertThat(service.resolveLineup(service.selectLineup(current, 5, 7, false), 7, java.util.Map.of()).getPreviousFixture()).isNull();
+        org.mockito.Mockito.verify(client).getTeamFixtures(7L, false, false);
+        org.mockito.Mockito.verify(client).getFixture(2L, false);
 
         // 캐시가 비어 있어도 양 팀에 선발이 있으면 지난 경기 일정과 상세를 전혀 요청하지 않는다.
         var freshClient = org.mockito.Mockito.mock(com.github.baek.footballobsbackend.client.ApiFootballClient.class);
         var freshService = new FixtureService(freshClient, csv, resolver);
         for (long teamId : new long[]{7L, 8L}) {
-            var official = freshService.resolveLineup(freshService.selectLineup(current, 5, teamId), 7, java.util.Map.of());
+            var official = freshService.resolveLineup(freshService.selectLineup(current, 5, teamId, false), 7, java.util.Map.of());
             assertThat(official.getStartXi()).hasSize(1);
             JsonNode json = mapper.valueToTree(official);
             assertThat(json.path("previousFixture").isNull()).isTrue();
@@ -122,14 +122,56 @@ class FixtureServiceTest {
     }
 
     @Test
+    void refreshReplacesEmptyPreviousLineupAcrossSeasonsAndPollingReusesIt() throws Exception {
+        var mapper = new ObjectMapper();
+        var client = org.mockito.Mockito.mock(com.github.baek.footballobsbackend.client.ApiFootballClient.class);
+        var resolver = org.mockito.Mockito.mock(com.github.baek.footballobsbackend.util.KoResolver.class);
+        var service = new FixtureService(client, org.mockito.Mockito.mock(com.github.baek.footballobsbackend.util.CsvLoader.class), resolver);
+        var fixture = mapper.readTree("""
+                {"fixture":{"id":5,"date":"2025-02-02T01:00:00+09:00","status":{"short":"NS"}},
+                 "teams":{"home":{"id":7},"away":{"id":8}},"lineups":[],"events":[],"statistics":[],"players":[]}
+                """);
+        var day = java.time.LocalDate.of(2025, 2, 1);
+        var recent = mapper.readTree("""
+                [{"fixture":{"id":9,"date":"2025-04-02T00:00:00Z","status":{"short":"FT"}},"teams":{"home":{"id":7}}}]
+                """);
+        var older = mapper.readTree("""
+                [{"fixture":{"id":2,"date":"2025-02-01T14:00:00Z","status":{"short":"AET"}},"teams":{"away":{"id":7}}},
+                 {"fixture":{"id":3,"date":"2025-02-01T17:00:00Z","status":{"short":"FT"}},"teams":{"home":{"id":7}}}]
+                """);
+        org.mockito.Mockito.when(client.getFixture(5)).thenReturn(fixture);
+        org.mockito.Mockito.when(client.getFixture(5, true)).thenReturn(fixture);
+        for (boolean refresh : new boolean[]{false, true}) {
+            org.mockito.Mockito.when(client.getTeamFixtures(7, false, refresh)).thenReturn(recent);
+            org.mockito.Mockito.when(client.getTeamHistory(7, 2025, day, refresh)).thenReturn(mapper.createArrayNode());
+            org.mockito.Mockito.when(client.getTeamHistory(7, 2024, day, refresh)).thenReturn(older);
+        }
+        org.mockito.Mockito.when(client.getFixture(2, false)).thenReturn(mapper.readTree("{\"lineups\":[]}"));
+        org.mockito.Mockito.when(client.getFixture(2, true)).thenReturn(mapper.readTree("""
+                {"lineups":[{"team":{"id":7},"formation":"4-3-3","startXI":[{"player":{"id":11,"name":"A"}}]}]}
+                """));
+        org.mockito.Mockito.when(resolver.resolvePlayerName(11, "A"))
+                .thenReturn(new com.github.baek.footballobsbackend.util.KoResolver.ResolvedName("A", null));
+        assertThat(service.getFixture(5).getHomeLineup()).isNull();
+        assertThat(service.getFixture(5).getHomeLineup()).isNull();
+        assertThat(service.getFixture(5, true).getHomeLineup().getPreviousFixture().fixtureId()).isEqualTo(2);
+        assertThat(service.getFixture(5).getHomeLineup().getPreviousFixture().fixtureId()).isEqualTo(2);
+        for (boolean refresh : new boolean[]{false, true}) {
+            org.mockito.Mockito.verify(client).getTeamFixtures(7, false, refresh);
+            org.mockito.Mockito.verify(client).getTeamHistory(7, 2024, day, refresh);
+            org.mockito.Mockito.verify(client).getFixture(2, refresh);
+        }
+    }
+
+    @Test
     void unavailablePreviousMatchDoesNotFailCurrentFixture() throws Exception {
         var client = org.mockito.Mockito.mock(com.github.baek.footballobsbackend.client.ApiFootballClient.class);
-        org.mockito.Mockito.when(client.getTeamFixtures(7L, false)).thenThrow(new IllegalStateException());
+        org.mockito.Mockito.when(client.getTeamFixtures(7L, false, false)).thenThrow(new IllegalStateException());
         var data = new ObjectMapper().readTree("""
                 {"fixture":{"date":"2026-12-16T12:00:00+09:00"}}
                 """);
         var service = new FixtureService(client, null, null);
-        assertThat(service.resolveLineup(service.selectLineup(data, 5, 7), 7, java.util.Map.of())).isNull();
+        assertThat(service.resolveLineup(service.selectLineup(data, 5, 7, false), 7, java.util.Map.of())).isNull();
     }
 
 
