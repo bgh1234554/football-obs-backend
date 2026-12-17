@@ -73,6 +73,28 @@ class ShootoutCacheTest {
 
     @Test
     @ExtendWith(OutputCaptureExtension.class)
+    void logsOnlyRestoredScoresAndSuppressesRepeatedPolls(CapturedOutput output) throws Exception {
+        var original = mapper.readTree("""
+                {"score":{"penalty":{"home":0,"away":1}},
+                 "events":[{"type":"Goal","comments":"Penalty Shootout","detail":"Penalty"}]}
+                """);
+        var scoresOnly = original.deepCopy();
+        ((com.fasterxml.jackson.databind.node.ObjectNode) scoresOnly).remove("events");
+        cache.resolve(1, original);
+        assertThat(cache.resolve(1, scoresOnly).events()).isEqualTo(original.path("events"));
+        cache.resolve(2, mapper.createObjectNode());
+        assertThat(output.getAll()).doesNotContain("[SHOOTOUT_RESTORED]");
+        cache.resolve(1, mapper.createObjectNode());
+        cache.resolve(1, mapper.createObjectNode());
+        String tag = "[SHOOTOUT_RESTORED] fixtureId=1 source=CAFFEINE home=0 away=1 events=1";
+        assertThat(output.getAll()).containsOnlyOnce(tag);
+        cache.resolve(1, original);
+        cache.resolve(1, mapper.createObjectNode());
+        assertThat(output.getAll().lines().filter(line -> line.contains(tag)).count()).isEqualTo(2);
+    }
+
+    @Test
+    @ExtendWith(OutputCaptureExtension.class)
     void unavailableRedisFallsBackToLocalCache(CapturedOutput output) throws Exception {
         var offline = new ShootoutCache("redis://127.0.0.1:1", mapper);
         try {
@@ -81,6 +103,7 @@ class ShootoutCacheTest {
                     """));
             assertThat(output.getAll()).doesNotContain("[SHOOTOUT_SAVED]");
             assertThat(offline.resolve(1, mapper.createObjectNode()).away()).isEqualTo(5);
+            assertThat(output.getAll()).contains("[SHOOTOUT_RESTORED] fixtureId=1 source=CAFFEINE home=4 away=5 events=-");
         } finally {
             offline.close();
         }
@@ -105,6 +128,9 @@ class ShootoutCacheTest {
                 first.resolve(id, original);
                 first.resolve(id, original);
                 second.resolve(id, mapper.createObjectNode());
+                second.resolve(id, mapper.createObjectNode());
+                String restoredTag = "[SHOOTOUT_RESTORED] fixtureId=" + id;
+                assertThat(output.getAll()).containsOnlyOnce(restoredTag + " source=REDIS home=4 away=5 events=1");
                 assertThat(output.getAll()).containsOnlyOnce(tag)
                         .contains(tag + " home=4 away=5 events=1 ttlSeconds=1209600")
                         .doesNotContain(url, "Penalty Shootout");
@@ -117,11 +143,15 @@ class ShootoutCacheTest {
                         {"score":{"penalty":{"home":0}}}
                         """));
                 assertThat(output.getAll()).contains(tag + " home=0 away=- events=- ttlSeconds=1209600");
+                assertThat(output.getAll()).contains(restoredTag + " source=REDIS home=- away=5 events=1");
                 assertThat(restored.home()).isZero();
                 assertThat(restored.away()).isEqualTo(5);
                 assertThat(restored.events()).isEqualTo(original.path("events"));
                 assertThat(client.ttl(prefix + "away")).isBetween(1L, 60L);
                 assertThat(client.get(prefix + "home")).isEqualTo("0");
+                client.del(prefix + "home");
+                second.resolve(id, mapper.createObjectNode());
+                assertThat(output.getAll()).contains(restoredTag + " source=CAFFEINE home=0 away=- events=-");
             } finally {
                 client.del(prefix + "home", prefix + "away", prefix + "events");
             }
