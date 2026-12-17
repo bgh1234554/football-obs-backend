@@ -6,6 +6,9 @@ import java.time.Duration;
 import java.util.concurrent.atomic.AtomicLong;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.springframework.boot.test.system.CapturedOutput;
+import org.springframework.boot.test.system.OutputCaptureExtension;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
@@ -69,12 +72,14 @@ class ShootoutCacheTest {
     }
 
     @Test
-    void unavailableRedisFallsBackToLocalCache() throws Exception {
+    @ExtendWith(OutputCaptureExtension.class)
+    void unavailableRedisFallsBackToLocalCache(CapturedOutput output) throws Exception {
         var offline = new ShootoutCache("redis://127.0.0.1:1", mapper);
         try {
             offline.resolve(1, mapper.readTree("""
                     {"score":{"penalty":{"home":4,"away":5}}}
                     """));
+            assertThat(output.getAll()).doesNotContain("[SHOOTOUT_SAVED]");
             assertThat(offline.resolve(1, mapper.createObjectNode()).away()).isEqualTo(5);
         } finally {
             offline.close();
@@ -83,7 +88,8 @@ class ShootoutCacheTest {
 
     @Test
     @org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable(named = "TEST_REDIS_PORT", matches = "[0-9]+")
-    void newInstanceRestoresFromLocalRedisWithIndependentExpiry() throws Exception {
+    @ExtendWith(OutputCaptureExtension.class)
+    void newInstanceRestoresFromLocalRedisWithIndependentExpiry(CapturedOutput output) throws Exception {
         String url = "redis://127.0.0.1:" + System.getenv("TEST_REDIS_PORT");
         long id = java.util.concurrent.ThreadLocalRandom.current().nextLong(1, Long.MAX_VALUE);
         String prefix = "shootout:" + id + ":";
@@ -95,12 +101,22 @@ class ShootoutCacheTest {
                         {"score":{"penalty":{"home":4,"away":5}},
                          "events":[{"type":"Goal","comments":"Penalty Shootout","detail":"Penalty"}]}
                         """);
+                String tag = "[SHOOTOUT_SAVED] fixtureId=" + id;
                 first.resolve(id, original);
+                first.resolve(id, original);
+                second.resolve(id, mapper.createObjectNode());
+                assertThat(output.getAll()).containsOnlyOnce(tag)
+                        .contains(tag + " home=4 away=5 events=1 ttlSeconds=1209600")
+                        .doesNotContain(url, "Penalty Shootout");
+                original.at("/events/0").withObject("").put("detail", "Missed Penalty");
+                first.resolve(id, original);
+                assertThat(output.getAll().lines().filter(line -> line.contains(tag)).count()).isEqualTo(2);
                 assertThat(client.ttl(prefix + "home")).isBetween(1209590L, 1209600L);
                 client.expire(prefix + "away", 60);
                 var restored = second.resolve(id, mapper.readTree("""
                         {"score":{"penalty":{"home":0}}}
                         """));
+                assertThat(output.getAll()).contains(tag + " home=0 away=- events=- ttlSeconds=1209600");
                 assertThat(restored.home()).isZero();
                 assertThat(restored.away()).isEqualTo(5);
                 assertThat(restored.events()).isEqualTo(original.path("events"));

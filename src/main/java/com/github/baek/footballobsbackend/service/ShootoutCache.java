@@ -31,7 +31,7 @@ final class ShootoutCache {
         this(ticker, null);
     }
 
-    private ShootoutCache(Ticker ticker, ShootoutRedis redis) {
+    ShootoutCache(Ticker ticker, ShootoutRedis redis) {
         this.redis = redis;
         local = Caffeine.newBuilder().ticker(ticker).maximumSize(6144).expireAfterWrite(TTL).build();
     }
@@ -65,7 +65,7 @@ final class ShootoutCache {
                 local.put(keys[i], values[i]);
             }
         }
-        if (redis != null) redis.sync(keys, values);
+        if (redis != null) redis.sync(fixtureId, keys, values);
         for (int i = 0; i < keys.length; i++) {
             if (values[i] == null) values[i] = local.getIfPresent(keys[i]);
         }
