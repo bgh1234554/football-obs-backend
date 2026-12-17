@@ -9,10 +9,12 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.github.baek.footballobsbackend.client.ApiFootballClient;
+import com.github.benmanes.caffeine.cache.Ticker;
 import com.github.baek.footballobsbackend.dto.fixtures.FixtureResponseDto;
 import com.github.baek.footballobsbackend.dto.fixtures.Layer1.EventDto;
 import com.github.baek.footballobsbackend.dto.fixtures.Layer1.InjuryDto;
@@ -59,8 +61,15 @@ public class FixtureService {
     private final KoResolver koResolver;
 
     private final PreviousLineupLookup previousLineups;
+    private final ShootoutCache shootouts;
 
     public FixtureService(ApiFootballClient apiClient, CsvLoader csvLoader, KoResolver koResolver) {
+        this(apiClient, csvLoader, koResolver, new ShootoutCache(Ticker.systemTicker()));
+    }
+
+    @Autowired
+    FixtureService(ApiFootballClient apiClient, CsvLoader csvLoader, KoResolver koResolver, ShootoutCache shootouts) {
+        this.shootouts = shootouts;
         this.apiClient = apiClient;
         this.csvLoader = csvLoader;
         this.koResolver = koResolver;
@@ -118,6 +127,8 @@ public class FixtureService {
             throw new ApiException(FIXTURE_NOT_FOUND);
         }
 
+        var shootout = shootouts.resolve(fixtureId, data);
+
         // 2. 홈/원정 팀 ID 추출 (이후 여러 메서드에서 side 구분에 사용)
         long homeTeamId = data.path("teams").path("home").path("id").asLong();
         long awayTeamId = data.path("teams").path("away").path("id").asLong();
@@ -140,8 +151,8 @@ public class FixtureService {
 
         // 4. 각 섹션별로 DTO 조립 후 한 번에 반환
         FixtureResponseDto result = FixtureResponseDto.builder()
-                .matchInfo(buildMatchInfo(data, homeTeamId, awayTeamId))        // 경기 기본 정보
-                .events(buildEvents(data.path("events"), homeTeamId, initialShrinkOverrides))            // 골/카드/교체 이벤트
+                .matchInfo(buildMatchInfo(data, homeTeamId, awayTeamId, shootout))        // 경기 기본 정보
+                .events(buildEvents(shootout.events(), homeTeamId, initialShrinkOverrides))            // 골/카드/교체 이벤트
                 .teamStats(buildTeamStats(data.path("statistics"), homeTeamId))  // 팀 스탯
                 .homeLineup(homeLineup)
                 .awayLineup(awayLineup)
@@ -353,12 +364,12 @@ public class FixtureService {
      * @param homeTeamId 현재 경기의 홈팀 ID
      * @param awayTeamId 현재 경기의 원정팀 ID
      */
-    private MatchInfoDto buildMatchInfo(JsonNode data, long homeTeamId, long awayTeamId) {
+    private MatchInfoDto buildMatchInfo(JsonNode data, long homeTeamId, long awayTeamId,
+            ShootoutCache.Result shootout) {
         // 1. 자주 쓰는 최상위 노드 미리 꺼내기
         JsonNode fixture = data.path("fixture");
         JsonNode teams = data.path("teams");
         JsonNode goals = data.path("goals");
-        JsonNode score = data.path("score");
         JsonNode status = fixture.path("status");
         JsonNode league = data.path("league");
 
@@ -379,13 +390,7 @@ public class FixtureService {
         JsonNode extraNode = status.path("extra");
         Integer extra = extraNode.isNull() ? null : extraNode.asInt();
 
-        // 4. 페널티 슛아웃 점수 추출 — score.penalty가 null인 경기(정규/연장 종료)는 null
-        //    연장전 점수(score.extratime)는 goals.home/away에 이미 합산되어 있으므로 별도 추출 불필요
-        //    API 응답: score.penalty = { home: 4, away: 1 } 또는 { home: null, away: null }
-        JsonNode penaltyNode = score.path("penalty");
-        Integer homePenaltyScore = penaltyNode.path("home").isNull() ? null : penaltyNode.path("home").asInt();
-        Integer awayPenaltyScore = penaltyNode.path("away").isNull() ? null : penaltyNode.path("away").asInt();
-
+        // 4. 양 팀 정보를 추출한다.
         JsonNode homeTeam = teams.path("home");
         JsonNode awayTeam = teams.path("away");
 
@@ -445,7 +450,7 @@ public class FixtureService {
                 .homeTeamLogo(koResolver.resolveLogoUrl(homeTeamId, homeTeam.path("logo").asText(), homeApiName))
                 .homeTeamFaUrl(csvLoader.getFaUrl(homeTeamId, homeApiName))  // 클럽팀이면 null
                 .homeScore(goals.path("home").asInt())              // 정규+연장 득점 합계 (goals 필드)
-                .homePenaltyScore(homePenaltyScore)                 // 페널티 슛아웃 점수, 비해당 경기는 null
+                .homePenaltyScore(shootout.home())                 // 페널티 슛아웃 점수, 비해당 경기는 null
                 .homePrimaryColor(homePrimaryColor)   // 유니폼 바탕색
                 .homeNumberColor(homeNumberColor)     // 등번호 색
                 .awayTeamId(awayTeamId)
@@ -454,7 +459,7 @@ public class FixtureService {
                 .awayTeamLogo(koResolver.resolveLogoUrl(awayTeamId, awayTeam.path("logo").asText(), awayApiName))
                 .awayTeamFaUrl(csvLoader.getFaUrl(awayTeamId, awayApiName))
                 .awayScore(goals.path("away").asInt())              // 정규+연장 득점 합계 (goals 필드)
-                .awayPenaltyScore(awayPenaltyScore)                 // 페널티 슛아웃 점수, 비해당 경기는 null
+                .awayPenaltyScore(shootout.away())                 // 페널티 슛아웃 점수, 비해당 경기는 null
                 .awayPrimaryColor(awayPrimaryColor)
                 .awayNumberColor(awayNumberColor)
                 .refereeName(refereeName)
