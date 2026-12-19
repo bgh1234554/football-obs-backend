@@ -138,7 +138,7 @@ team_id,team_name,ko_name,ko_name_short,primary_color_override,number_color_over
 46,Leicester City,레스터 시티,레스터,0053a0,ffffff
 54,Birmingham City,버밍엄 시티,버밍엄,1e3d8f,ffffff
 56,Bristol City,브리스톨 시티,브리스톨C,e2001d,ffffff
-57,Ipswich Town,입스위치 타운,입스위치,3a64a3,ffffff
+57,Ipswich Town,입스위치 타운,입스위치,0032a5,ffffff
 58,Millwall,밀월,밀월,00194a,ffffff
 59,Preston North End,프레스턴 노스 엔드,프레스턴,ffffff,002055
 60,West Bromwich Albion,웨스트 브롬위치 알비온,웨스트 브롬,ffffff,091453
@@ -252,7 +252,7 @@ team_id,team_name,ko_name,ko_name_short,primary_color_override,number_color_over
 28,Tunisia,튀니지,,c9000a,ffffff
 31,Morocco,모로코,,db2017,ffffff
 32,Egypt,이집트,,c9082a,ffffff
-770,Czech Republic,체코,,97102a,ffffff
+770,Czech Republic,체코,,e92b1e,ffffff
 775,Austria,오스트리아,,c8102e,ffffff
 777,Türkiye,튀르키예,,ffffff,e00310
 777,Turkey,튀르키예,,ffffff,e00310
@@ -1022,7 +1022,7 @@ team_id,team_name,ko_name,ko_name_short,primary_color_override,number_color_over
 1519,Uganda,우간다,,cb0000,edd000
 1520,Botswana,보츠와나,,6da9d2,000000
 1521,Equatorial Guinea,적도 기니,,e32118,ffffff
-1522,Zimbabwe,짐바브웨,,dfb900,000000
+1522,Zimbabwe,짐바브웨,,ffd200,000000
 1524,Comoros,코모로,,009736,ffffff
 1529,Angola,앙골라,,cd022b,fac700
 1530,Cameroon,카메룬,,00723a,f8d80a
@@ -1030,7 +1030,7 @@ team_id,team_name,ko_name,ko_name_short,primary_color_override,number_color_over
 21,Denmark,덴마크,,ce1118,ffffff
 24,Poland,폴란드,,ffffff,db143c
 769,Hungary,헝가리,,a91f23,ffffff
-772,Ukraine,우크라이나,,f6de30,3666a3
+772,Ukraine,우크라이나,,f9e733,036bc6
 773,Slovakia,슬로바키아,,042e86,ffffff
 774,Romania,루마니아,,ffcc01,054aa1
 778,Albania,알바니아,,ff0000,000000
@@ -1303,7 +1303,7 @@ team_id,team_name,ko_name,ko_name_short,primary_color_override,number_color_over
 1491,Mauritania,모리타니,,,
 1116,Israel,이스라엘,,ffffff,0038b8
 5538,Brunei,브루나이,,,
-1112,Malta,몰타,,f00b2a,ffffff
+1112,Malta,몰타,,ce132d,ffffff
 1100,Belarus,벨라루스,,600020,d9ff00
 1099,Finland,핀란드,,ffffff,00308c
 1093,Gibraltar,지브롤터,,dc0d1d,ffffff
